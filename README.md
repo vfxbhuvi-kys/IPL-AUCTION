@@ -4,7 +4,9 @@ A friends-only IPL-style fantasy player auction. Built with React, TypeScript, V
 
 ## Current starter status
 
-This first code drop provides the responsive auction-room interface, franchise purse dashboard, player lot view, bid controls, auction activity feed, rules panel and a small clearly labelled sample player list. It is a starter prototype, **not yet production-ready multiplayer**: shared room authentication, server-authoritative bidding and host countdown finalization still need implementation and testing.
+The current build provides a responsive auction-room interface, franchise purse dashboard, player lot view, per-franchise local bid buttons, bid activity feed, rules panel and a small sample player list. The countdown now starts after the first bid and automatically awards the lot to the leading franchise when it reaches zero. SOLD/UNSOLD results update the local browser state and franchise purse/squad totals.
+
+**Important:** this is still a single-browser demo, not a multiplayer product. Room codes are labels only; friends cannot join across devices, and bids are not synchronized or stored in Supabase. Do not use it for a real-money auction.
 
 ## Run locally
 
@@ -49,7 +51,7 @@ The host must validate these settings for the chosen custom-auction format. Acce
 
 - Import and validate the complete official player pool.
 - Implement authenticated room creation, invite codes and secure membership.
-- Make bids, purse checks, squad limits, SOLD/UNSOLD and countdown server-authoritative.
+- Make bids, purse checks, squad limits, SOLD/UNSOLD and countdown server-authoritative; add authenticated room membership and Realtime sync.
 - Add accelerated/unsold re-entry, reconnect recovery and multi-device Realtime tests.
 - Add editable host rules, complete squad management, auction history and CSV export.
 
