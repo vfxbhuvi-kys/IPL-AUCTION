@@ -11,7 +11,7 @@ A friends-only IPL-style fantasy auction built with React, TypeScript, Vite and 
 - Realtime room, member, player and bid updates across devices.
 - Server-side bid validation and atomic purse/squad/overseas-limit checks.
 - 20-second bid timer that resets after each accepted bid.
-- Correctly isolated bid rounds for one unsold re-entry pass.
+- Correctly isolated bid rounds for one unsold re-entry pass (server-side validation).
 - Live purse, squad and overseas-player standings.
 - Room recovery after refresh using the same browser session.
 - CSV export of completed auction results.
@@ -43,7 +43,7 @@ Enable **Anonymous Sign-ins** in Supabase Authentication settings. The app displ
 
 ## Database
 
-The separate IPL-AUCTION Supabase project is `owdldiazokjqrjejuqdg`. Migrations are in `supabase/migrations/` and are applied in sequence. RLS restricts room reads to members. State-changing operations run through authenticated PostgreSQL functions; browser clients cannot directly write bids or sold results. Realtime is enabled for rooms, members, players and bids.
+The separate IPL-AUCTION Supabase project is `owdldiazokjqrjejuqdg`. Migrations are in `supabase/migrations/` and are applied in sequence (including the round-isolation fix in migration 0004). RLS restricts room reads to members. State-changing operations run through authenticated PostgreSQL functions; browser clients cannot directly write bids or sold results. Realtime is enabled for rooms, members, players and bids.
 
 ## Auction defaults
 
