@@ -7,3 +7,32 @@
 .team-bid-btn{display:block;width:100%;margin-top:11px;padding:8px 9px;border:1px solid #e5b34b55;border-radius:5px;background:#e5b34b0d;color:#e5b34b;font-size:9px;font-weight:800;letter-spacing:.8px;text-align:center;transition:background .18s ease,border-color .18s ease,transform .18s ease}
 .team-bid-btn:hover:not(:disabled){background:#e5b34b22;border-color:#e5b34b;transform:translateY(-1px)}
 .team-bid-btn:disabled{opacity:.32;cursor:not-allowed}
+
+/* Multiplayer room and lobby */
+.connection{display:flex;align-items:center;gap:6px;color:#8d8c95;font-size:9px;letter-spacing:1px}.connection svg{color:#62d69a}
+.entry-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;max-width:920px;margin:10px auto 34px}
+.entry-card,.lobby-panel{border:1px solid #ffffff18;background:linear-gradient(145deg,#191925,#10121a);border-radius:11px;padding:25px;box-shadow:0 20px 60px #0003}
+.entry-icon{width:40px;height:40px;border:1px solid #e5b34b55;background:#e5b34b12;color:#e5b34b;border-radius:9px;display:grid;place-items:center;margin-bottom:18px}
+.entry-card h2{font-family:'Barlow Condensed',sans-serif;font-size:29px;margin:7px 0}.entry-card>p{font-size:11px;color:#92919b;line-height:1.6;margin:0 0 20px}
+.field-label{display:block;color:#9998a1;font-size:9px;letter-spacing:1.2px;font-weight:700;margin:13px 0}
+.field-label input,.field-label select{display:block;width:100%;height:42px;margin-top:7px;padding:0 12px;border:1px solid #ffffff20;border-radius:5px;background:#090b12;color:#f4f3ef;outline:none;font:500 12px 'DM Sans',sans-serif}
+.field-label input:focus,.field-label select:focus{border-color:#e5b34b99;box-shadow:0 0 0 3px #e5b34b12}.field-label select{color-scheme:dark}
+.code-input{text-transform:uppercase;letter-spacing:3px;font-weight:800}.full{width:100%;justify-content:center;margin-top:10px;min-height:42px}
+.full:disabled,.start-auction:disabled{opacity:.4;cursor:not-allowed}
+.join-card{background:linear-gradient(145deg,#151a25,#10121a)}
+.feature-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;max-width:920px;margin:0 auto 45px}
+.feature-strip>div{border:1px solid #ffffff12;background:#ffffff05;border-radius:8px;padding:16px;display:grid;grid-template-columns:28px 1fr;align-items:center;column-gap:8px}
+.feature-strip svg{grid-row:span 2;color:#e5b34b;width:18px}.feature-strip b{font-size:10px}.feature-strip small{font-size:9px;color:#85848e;margin-top:3px}
+.room-hero{align-items:center}.hero-actions{display:flex;gap:8px;align-items:center}.invite-inline{color:#e5b34b;letter-spacing:2px}
+.lobby-panel{margin:32px 0 50px}.lobby-panel .team-grid{margin-top:18px}
+.taken-label{font-size:9px;color:#83d8a9;letter-spacing:.6px;max-width:130px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.start-auction{margin-top:20px;padding:13px 18px}.modal-note{font-size:10px;color:#92919b;line-height:1.7;margin:18px 0 0}
+.squad-mini{display:flex;flex-direction:column;gap:4px;margin-top:9px;padding-top:8px;border-top:1px solid #ffffff12}.squad-mini span{font-size:9px;color:#aaa8b2}
+.next-lot{margin:14px auto 0}
+.notice{position:fixed;z-index:30;bottom:22px;left:50%;transform:translateX(-50%);max-width:min(560px,calc(100vw - 28px));padding:13px 17px;border:1px solid #e5b34b66;border-radius:8px;background:#1b1a22;color:#f4f3ef;box-shadow:0 15px 50px #0009;font-size:11px;display:flex;gap:18px;align-items:center}
+.notice button{border:0;background:none;color:#e5b34b;font-size:18px}
+.setup-screen{max-width:620px;margin:90px auto;padding:35px;border:1px solid #ffffff18;background:#171722;border-radius:12px}
+.setup-screen h1{font-family:'Barlow Condensed';font-size:44px}.setup-screen h1 em{font-style:normal;color:#e5b34b}
+.setup-screen p{color:#aaa;font-size:13px;line-height:1.7}.setup-screen code{display:block;margin-top:10px;padding:10px;border:1px solid #ffffff18;background:#090b12;border-radius:5px;color:#e5b34b}
+@media(max-width:760px){.entry-grid{grid-template-columns:1fr}.feature-strip{grid-template-columns:1fr}.hero-actions{flex-wrap:wrap;justify-content:flex-end}.room-hero{align-items:flex-start}.lobby-panel{padding:16px}.entry-card{padding:20px}}
+@media(max-width:420px){.hero-actions .pass-btn,.hero-actions .outline-btn{padding:9px;font-size:8px}.room-hero{flex-direction:column;align-items:flex-start;gap:15px}.entry-card h2{font-size:26px}}
