@@ -39,7 +39,7 @@ npm run dev
 
 Set `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` in Vercel Production and Preview environments. The publishable key is safe for browser use; never put a Supabase secret/service-role key in Vite variables.
 
-Enable **Anonymous Sign-ins** in Supabase Authentication settings. The app displays a direct setup link and retry control if the provider is disabled. Anonymous sessions are device/browser-specific: clearing browser data or switching devices creates a new identity. Friends should stay on the same device/browser for the duration of their room session.
+The app first attempts anonymous guest sign-in. If the provider is disabled, it now offers passwordless email-code sign-in as a fallback, so users can still create and join rooms without enabling Anonymous Sign-ins. Anonymous sessions are device/browser-specific: clearing browser data or switching devices creates a new identity. Email-code users can recover access by signing in with the same email.
 
 ## Database
 
