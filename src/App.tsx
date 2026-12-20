@@ -82,7 +82,7 @@ export default function App() {
       .on('postgres_changes',{event:'*',schema:'public',table:'auction_bids',filter:'room_id=eq.'+roomId},()=>{if(activeChannel)refresh(roomId).catch(()=>{});})
       .subscribe(s=>setOnline(s==='SUBSCRIBED'));
     return ()=>{activeChannel=false;supabase.removeChannel(channel);setOnline(false);};
-  },[roomId,refresh]);
+  },[roomId,refresh,authReady,userId]);
   useEffect(()=>{if(roomId)localStorage.setItem('auction-room-id',roomId);else localStorage.removeItem('auction-room-id');},[roomId]);
   useEffect(()=>{const t=window.setInterval(()=>setNow(Date.now()),500);return()=>window.clearInterval(t);},[]);
   const action = async(fn:()=>Promise<void>)=>{
