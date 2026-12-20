@@ -1,12 +1,19 @@
 # Auction Arena
 
-A friends-only IPL-style fantasy player auction. Built with React, TypeScript, Vite and Supabase foundations.
+A friends-only IPL-style fantasy auction built with React, TypeScript, Vite and Supabase.
 
-## Current starter status
+## Multiplayer features
 
-The current build provides a responsive auction-room interface, franchise purse dashboard, player lot view, per-franchise local bid buttons, bid activity feed, rules panel and a small sample player list. The countdown now starts after the first bid and automatically awards the lot to the leading franchise when it reaches zero. SOLD/UNSOLD results update the local browser state and franchise purse/squad totals.
-
-**Important:** this is still a single-browser demo, not a multiplayer product. Room codes are labels only; friends cannot join across devices, and bids are not synchronized or stored in Supabase. Do not use it for a real-money auction.
+- Private rooms with shareable 8-character invite codes.
+- Anonymous Supabase Auth sessions so friends can join without an account form.
+- One franchise assignment per manager, with unique franchise ownership in each room.
+- Realtime room, member, player and bid updates across devices.
+- Host controls for starting the auction, marking no-bid lots unsold, closing expired lots and advancing to the next player.
+- Server-side bid validation and atomic purse/squad/overseas-limit checks.
+- 20-second bid timer that resets after each accepted bid.
+- One accelerated re-entry pass for unsold players.
+- Live purse, squad and overseas-player standings.
+- Fantasy auction results are isolated per private room and never overwrite official IPL data.
 
 ## Run locally
 
@@ -16,44 +23,39 @@ cp .env.example .env.local
 npm run dev
 ```
 
-For local preview without Supabase configuration, leave `.env.local` unset. Local preview state is not shared between devices.
+## Environment
 
-## Supabase setup
+Set `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` in Vercel Production and Preview environments. The publishable key is safe for browser use; never put a Supabase secret/service-role key in Vite variables.
 
-1. Create a Supabase project and enable Anonymous Sign-ins (or choose another authentication method).
-2. Apply `supabase/migrations/0001_initial.sql` in the SQL Editor.
-3. Set `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` in `.env.local`.
-4. Complete and test the client auth, invite-code membership and RPC/realtime wiring before using a live auction.
+Enable **Anonymous Sign-ins** in Supabase Authentication settings. Anonymous sessions are device/browser-specific: clearing browser data or switching devices creates a new identity. Users should stay on the same device/browser during a room session.
 
-Never expose a Supabase service-role key in browser code.
+## Database
+
+The live project is `owdldiazokjqrjejuqdg`. Apply migrations in order:
+
+1. `supabase/migrations/0001_initial.sql`
+2. `supabase/migrations/0002_multiplayer_auction.sql`
+
+The multiplayer schema and RPCs are deployed to the separate IPL-AUCTION Supabase project. RLS restricts reads to room members. Mutations go through authenticated server-side PostgreSQL functions; browser clients cannot write bids or sold results directly. Realtime is enabled for room, member, player and bid tables.
 
 ## Player data
 
-`public/data/players-sample.csv` and the in-app sample list are a small starter sample, **not the complete official IPL 2027 player pool**. Do not treat this sample as complete or infer missing player statistics or photos. Import and validate the final official list before running a full-pool auction.
+The bundled pool in `src/auction.ts` is a small 8-player demo pool, not the complete official IPL 2027 auction list. Replace/import the verified official player list before a full-length auction; do not invent missing player details or photos.
 
 Official references:
 - https://www.iplt20.com/auction/2027
-- https://www.iplt20.com/cms/files/jot2qw8s50z1/1C2rzkzPKzoAooxX6DUxJ2/315745fb3787fc1463c336b0e14e108b/TATA_IPL_2027_Auction_List_15th_December.pdf
+- https://www.iplt20.com/news/article/tata-ipl-2027-player-auction-list-announced
 
-Official IPL player-pool information is a reference only. Fantasy results created by friends in this app are separate and must never overwrite official IPL results. This fan-made project is not affiliated with BCCI, IPL or any franchise.
+This is a fan-made fantasy simulation, not affiliated with BCCI, IPL or any franchise. Fantasy results created in this app are independent from official IPL auction results.
 
-## Starter auction defaults
+## Auction defaults
 
-- Opening bid: player base price.
-- Increments: ₹5 lakh below ₹1 Cr; ₹10 lakh from ₹1–2 Cr; ₹20 lakh from ₹2–5 Cr; ₹25 lakh above ₹5 Cr.
-- Default purse: ₹130 Cr.
-- Default squad cap: 25 players.
-- Default overseas cap: 8 players.
-
-The host must validate these settings for the chosen custom-auction format. Accelerated/unsold re-entry and full rules enforcement remain roadmap work.
-
-## Roadmap
-
-- Import and validate the complete official player pool.
-- Implement authenticated room creation, invite codes and secure membership.
-- Make bids, purse checks, squad limits, SOLD/UNSOLD and countdown server-authoritative; add authenticated room membership and Realtime sync.
-- Add accelerated/unsold re-entry, reconnect recovery and multi-device Realtime tests.
-- Add editable host rules, complete squad management, auction history and CSV export.
+- Purse: ₹130 Cr per franchise
+- Squad cap: 25 players
+- Overseas cap: 8 players
+- Increments: ₹5 lakh below ₹1 Cr; ₹10 lakh from ₹1–2 Cr; ₹20 lakh from ₹2–5 Cr; ₹25 lakh above ₹5 Cr
+- Timer: 20 seconds, reset on every valid bid
+- Unsold players receive one re-entry pass after the initial player queue
 
 ## Development checks
 
