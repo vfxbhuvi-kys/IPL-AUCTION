@@ -36,3 +36,9 @@
 .setup-screen p{color:#aaa;font-size:13px;line-height:1.7}.setup-screen code{display:block;margin-top:10px;padding:10px;border:1px solid #ffffff18;background:#090b12;border-radius:5px;color:#e5b34b}
 @media(max-width:760px){.entry-grid{grid-template-columns:1fr}.feature-strip{grid-template-columns:1fr}.hero-actions{flex-wrap:wrap;justify-content:flex-end}.room-hero{align-items:flex-start}.lobby-panel{padding:16px}.entry-card{padding:20px}}
 @media(max-width:420px){.hero-actions .pass-btn,.hero-actions .outline-btn{padding:9px;font-size:8px}.room-hero{flex-direction:column;align-items:flex-start;gap:15px}.entry-card h2{font-size:26px}}
+
+.actual-reference{margin-top:10px;color:#a9a7b0;font-size:9px;letter-spacing:.65px;line-height:1.6}
+.actual-reference:before{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:#e5b34b;margin:0 7px 1px 0}
+.auth-warning{max-width:920px;margin:0 auto 20px;padding:13px 15px;border:1px solid #e5b34b55;background:#e5b34b0d;border-radius:8px;display:flex;align-items:center;gap:12px;color:#e7c77d;font-size:11px;line-height:1.6}
+.auth-warning span{flex:1}.auth-warning a{color:#f2ca70;text-decoration:underline;text-underline-offset:3px}
+.auth-warning button{white-space:nowrap}
