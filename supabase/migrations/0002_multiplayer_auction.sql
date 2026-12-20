@@ -159,3 +159,35 @@ grant execute on function public.start_auction(uuid) to authenticated;
 grant execute on function public.place_auction_bid(uuid,uuid) to authenticated;
 grant execute on function public.close_auction_lot(uuid,boolean) to authenticated;
 grant execute on function public.next_auction_lot(uuid) to authenticated;
+
+-- Final RLS hardening: avoid recursive room_members policies and qualify pgcrypto calls.
+create or replace function private.is_room_member(p_room_id uuid)
+returns boolean language sql stable security definer set search_path='' as $$
+ select exists(select 1 from public.room_members m where m.room_id=p_room_id and m.user_id=auth.uid())
+$$;
+revoke all on function private.is_room_member(uuid) from public,anon;
+grant execute on function private.is_room_member(uuid) to authenticated;
+drop policy if exists "room participants read rooms" on public.auction_rooms;
+drop policy if exists "room participants read members" on public.room_members;
+drop policy if exists "room participants read players" on public.auction_players;
+drop policy if exists "room participants read bids" on public.auction_bids;
+create policy "room participants read rooms" on public.auction_rooms for select to authenticated using (host_user_id=(select auth.uid()) or (select private.is_room_member(auction_rooms.id)));
+create policy "room participants read members" on public.room_members for select to authenticated using (user_id=(select auth.uid()) or (select private.is_room_member(room_members.room_id)));
+create policy "room participants read players" on public.auction_players for select to authenticated using ((select private.is_room_member(auction_players.room_id)));
+create policy "room participants read bids" on public.auction_bids for select to authenticated using ((select private.is_room_member(auction_bids.room_id)));
+create or replace function private.create_auction_room(p_name text,p_display_name text,p_players jsonb,p_purse numeric default 130,p_squad_limit integer default 25,p_overseas_limit integer default 8)
+returns jsonb language plpgsql security definer set search_path='' as $$
+declare v_uid uuid:=auth.uid(); v_room public.auction_rooms; v_code text;
+begin
+ if v_uid is null then raise exception 'Sign in before creating a room'; end if;
+ if coalesce(length(trim(p_display_name)),0) not between 1 and 32 then raise exception 'Enter a display name (1–32 characters)'; end if;
+ if jsonb_typeof(p_players)<>'array' or jsonb_array_length(p_players)<1 or jsonb_array_length(p_players)>500 then raise exception 'Player pool must contain 1–500 players'; end if;
+ if p_purse<=0 or p_squad_limit not between 1 and 30 or p_overseas_limit not between 0 and 10 then raise exception 'Invalid auction settings'; end if;
+ v_code:=upper(substr(encode(public.gen_random_bytes(5),'hex'),1,8));
+ insert into public.auction_rooms(invite_code,name,host_user_id,purse_cr,squad_limit,overseas_limit) values(v_code,coalesce(nullif(trim(p_name),''),'Auction Arena'),v_uid,p_purse,p_squad_limit,p_overseas_limit) returning * into v_room;
+ insert into public.room_members(room_id,user_id,display_name) values(v_room.id,v_uid,trim(p_display_name));
+ insert into public.auction_players(room_id,source_player_id,player_name,country,role,base_price_cr,is_overseas,batting,bowling,player_order)
+ select v_room.id,coalesce(nullif(x->>'id',''),row_number() over()::text),trim(x->>'name'),coalesce(nullif(x->>'country',''),'Unknown'),coalesce(nullif(x->>'role',''),'All-rounder'),(x->>'base')::numeric,coalesce((x->>'overseas')::boolean,false),coalesce(x->>'batting',''),coalesce(x->>'bowling',''),row_number() over() from jsonb_array_elements(p_players) x where coalesce(length(trim(x->>'name')),0)>0 and coalesce((x->>'base')::numeric,0)>0;
+ if not exists(select 1 from public.auction_players p where p.room_id=v_room.id) then raise exception 'No valid players were supplied'; end if;
+ return jsonb_build_object('room_id',v_room.id,'invite_code',v_room.invite_code,'host_user_id',v_uid);
+end $$;
