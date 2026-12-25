@@ -5,7 +5,7 @@ A friends-only IPL-style fantasy auction built with React, TypeScript, Vite and 
 ## Multiplayer features
 
 - Private rooms with 12-character invite codes.
-- Anonymous Supabase Auth sessions so friends can join without an account form.
+- Username and password accounts through Supabase Auth.
 - Up to 10 managers per room, with one unique franchise per manager.
 - Host-only auction start and lot controls; at least two managers are required to start.
 - Realtime room, member, player and bid updates across devices.
@@ -14,18 +14,17 @@ A friends-only IPL-style fantasy auction built with React, TypeScript, Vite and 
 - Correctly isolated bid rounds for one unsold re-entry pass (server-side validation).
 - Live purse, squad and overseas-player standings.
 - Room recovery after refresh using the same browser session.
+- If the host is away, any manager's device settles a lot whose timer has run out.
 - CSV export of completed auction results.
 - Fantasy results remain isolated per room and never overwrite official IPL data.
 
-## Verified 2027 player data
+## Player data
 
-The default pool contains **68 players who were actually sold at the TATA IPL 2027 auction**, with their country, playing role, batting hand, bowling style, official reserve/base price, actual sold price and winning franchise reference. This is not the full 282-player candidate register; unsold and withdrawn candidates are not included in this 68-player pool.
+The pool holds **249 players from the ten IPL 2027 squads** (retained, traded and bought at auction; retired and withdrawn players are left out), each with their real 2027 price and team and their 2026 season figures. The host chooses the top 50, top 100 or all of them.
 
-The player and auction-sale fields are sourced from the open IPL auction dataset by **iplt20players.com**, released under **CC BY 4.0**. Credit: https://iplt20players.com/data. The official IPL auction page confirms the 2027 auction concluded with 68 players sold: https://www.iplt20.com/auction/2027.
+Players bought at the auction keep their real base price. Retained and traded players had none, so the game sets an opening price from their real salary (₹0.3 to ₹2 Cr).
 
-The dataset is stored in:
-- `src/auction.ts` — room creation data.
-- `public/data/ipl-2027-sold-players.csv` — downloadable source snapshot.
+Data: [iplt20players.com](https://iplt20players.com/data), CC BY 4.0; match figures from [Cricsheet](https://cricsheet.org), ODC-BY. It is a snapshot dated 2026-12-16. To refresh it, download the dataset and run `node scripts/build-players.cjs <folder>`.
 
 ## Run locally
 
@@ -39,11 +38,11 @@ npm run dev
 
 Set `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` in Vercel Production and Preview environments. The publishable key is safe for browser use; never put a Supabase secret/service-role key in Vite variables.
 
-The app first attempts anonymous guest sign-in. If the provider is disabled, it now offers passwordless email-code sign-in as a fallback, so users can still create and join rooms without enabling Anonymous Sign-ins. Anonymous sessions are device/browser-specific: clearing browser data or switching devices creates a new identity. Email-code users can recover access by signing in with the same email.
+Players register and log in with a username and password. The `register` Edge Function (`supabase/functions/register`, deployed with JWT verification off) creates each account, so no email or provider setup is needed. There is no self-service password reset; the project owner can set a new one from Supabase.
 
 ## Database
 
-The separate IPL-AUCTION Supabase project is `owdldiazokjqrjejuqdg`. Migrations are in `supabase/migrations/` and are applied in sequence (including the round-isolation fix in migration 0004). RLS restricts room reads to members. State-changing operations run through authenticated PostgreSQL functions; browser clients cannot directly write bids or sold results. Realtime is enabled for rooms, members, players and bids.
+The separate IPL-AUCTION Supabase project is `owdldiazokjqrjejuqdg`. Migrations are in `supabase/migrations/` and are applied in sequence (0005 fixes room creation and lot closing). RLS restricts room reads to members. State-changing operations run through authenticated PostgreSQL functions; browser clients cannot directly write bids or sold results. Realtime is enabled for rooms, members, players and bids.
 
 ## Auction defaults
 
