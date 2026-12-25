@@ -4,17 +4,20 @@ A friends-only IPL-style fantasy auction built with React, TypeScript, Vite and 
 
 ## Multiplayer features
 
-- Private rooms with 12-character invite codes.
+- Private rooms with 4-character invite codes (letters and numbers).
 - Username and password accounts through Supabase Auth.
 - Up to 10 managers per room, with one unique franchise per manager.
 - Host-only auction start and lot controls; at least two managers are required to start.
 - Realtime room, member, player and bid updates across devices.
 - Server-side bid validation and atomic purse/squad/overseas-limit checks.
-- 20-second bid timer that resets after each accepted bid.
+- 7-second bid timer that starts as each player appears and resets after each accepted bid.
+- Sold, unsold and next player happen automatically.
+- Lots run in sets: batters, fast bowlers, keepers, all-rounders, spinners.
+- Player photos from Wikimedia Commons with credits (`node scripts/fetch-photos.cjs` rebuilds the list).
 - Correctly isolated bid rounds for one unsold re-entry pass (server-side validation).
 - Live purse, squad and overseas-player standings.
 - Room recovery after refresh using the same browser session.
-- If the host is away, any manager's device settles a lot whose timer has run out.
+- If the host is away, any manager's device closes an expired lot and calls the next player.
 - CSV export of completed auction results.
 - Fantasy results remain isolated per room and never overwrite official IPL data.
 
@@ -42,7 +45,7 @@ Players register and log in with a username and password. The `register` Edge Fu
 
 ## Database
 
-The separate IPL-AUCTION Supabase project is `owdldiazokjqrjejuqdg`. Migrations are in `supabase/migrations/` and are applied in sequence (0005 fixes room creation and lot closing). RLS restricts room reads to members. State-changing operations run through authenticated PostgreSQL functions; browser clients cannot directly write bids or sold results. Realtime is enabled for rooms, members, players and bids.
+The separate IPL-AUCTION Supabase project is `owdldiazokjqrjejuqdg`. Migrations are in `supabase/migrations/` and are applied in sequence (0006 adds short codes and the automatic auction). RLS restricts room reads to members. State-changing operations run through authenticated PostgreSQL functions; browser clients cannot directly write bids or sold results. Realtime is enabled for rooms, members, players and bids.
 
 ## Auction defaults
 
@@ -50,7 +53,7 @@ The separate IPL-AUCTION Supabase project is `owdldiazokjqrjejuqdg`. Migrations 
 - Squad cap: 25 players
 - Overseas cap: 8 players
 - Increments: ₹5 lakh below ₹1 Cr; ₹10 lakh from ₹1–2 Cr; ₹20 lakh from ₹2–5 Cr; ₹25 lakh above ₹5 Cr
-- Timer: 20 seconds, reset on every valid bid
+- Timer: 7 seconds, reset on every valid bid; 3 seconds between players
 - Unsold players receive one re-entry pass after the initial player queue
 
 ## Important

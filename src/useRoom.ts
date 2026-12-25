@@ -2,9 +2,9 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { supabase } from './supabase';
 import type { Bid, LotPlayer, Member, Room, RoomData } from './types';
 
-const POLL_MS = 4000;
+const POLL_MS = 2000; // the clock is only 7 seconds, so a dropped realtime message must not linger
 
-/** Keeps one room in sync (realtime, with polling as a fallback) and settles expired lots. */
+/** Keeps one room in sync (realtime, with polling as a fallback) and drives the auction: closes expired lots and calls the next one. */
 export function useRoom(roomId: string, userId: string, onError: (message: string) => void, onGone: () => void) {
   const [data, setData] = useState<RoomData | null>(null);
   const [online, setOnline] = useState(false);
@@ -12,6 +12,7 @@ export function useRoom(roomId: string, userId: string, onError: (message: strin
   const clockOffset = useRef(0);
   const request = useRef(0);
   const lastClose = useRef(0);
+  const lastNext = useRef(0);
 
   const refresh = useCallback(async () => {
     if (!supabase || !roomId) return;
@@ -83,5 +84,18 @@ export function useRoom(roomId: string, userId: string, onError: (message: strin
       .then(() => refresh().catch(() => {}));
   }, [now, msLeft, deadline, data, userId, refresh]);
 
-  return { data, online, msLeft, refresh };
+  const nextAt = data?.room.next_lot_at ? new Date(data.room.next_lot_at).getTime() : null;
+  const msToNext = nextAt === null ? null : Math.max(0, nextAt - (now + clockOffset.current));
+
+  // Once the result has been on screen, the host calls the next player; others cover an absent host.
+  useEffect(() => {
+    if (!supabase || !data || data.room.status !== 'live' || data.room.current_player_id || msToNext !== 0) return;
+    const isHost = data.room.host_user_id === userId;
+    if (!isHost && now + clockOffset.current - nextAt! < 2000) return;
+    if (now - lastNext.current < 2000) return;
+    lastNext.current = now;
+    supabase.rpc('next_auction_lot', { p_room_id: data.room.id }).then(() => refresh().catch(() => {}));
+  }, [now, msToNext, nextAt, data, userId, refresh]);
+
+  return { data, online, msLeft, msToNext, refresh };
 }

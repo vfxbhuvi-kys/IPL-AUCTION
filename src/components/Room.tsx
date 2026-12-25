@@ -1,18 +1,17 @@
 import { useRef, useState } from 'react';
-import { franchises, nextBid, playerById, type Franchise } from '../auction';
+import { BID_SECONDS, franchises, nextBid, playerById, RESULT_SECONDS } from '../auction';
 import type { LotPlayer, Member, RoomData } from '../types';
 import { Confetti, Gavel } from './Effects';
 import { Paddle, teamStyle } from './Paddle';
+import { PlayerPhoto } from './PlayerPhoto';
+import { MyTeam, Rivals } from './Teams';
 
-const BID_SECONDS = 20;
-export const cr = (value: number) => `₹${Number(value || 0).toFixed(2)} Cr`;
-const teamOf = (member?: Member) => franchises.find((f) => f.short === member?.franchise_code);
-const total = (players: LotPlayer[]) => players.reduce((sum, p) => sum + Number(p.sold_price_cr ?? 0), 0);
+import { cr, teamOf, total } from '../format';
 
 type Props = {
-  data: RoomData; userId: string; msLeft: number | null; busy: boolean;
+  data: RoomData; userId: string; msLeft: number | null; msToNext: number | null; busy: boolean;
   onStart: () => void; onBid: (playerId: string, amount: number) => void;
-  onUnsold: () => void; onNext: () => void; onCopy: () => void; onExit: () => void;
+  onUnsold: () => void; onCopy: () => void; onExit: () => void;
 };
 
 export function Room(props: Props) {
@@ -67,15 +66,20 @@ function Floor(props: Props) {
   const live = players.find((p) => p.id === room.current_player_id);
   const lastLive = useRef('');
   if (live) lastLive.current = live.id;
+  const leaderId = data.bids.filter((b) => b.player_id === live?.id && b.round_no === live.reauction_count)
+    .sort((a, b) => Number(b.amount_cr) - Number(a.amount_cr))[0]?.bidder_user_id;
   return (
-    <div className="floor">
-      <div className="floor-main">
-        {live ? <Lot key={`${live.id}-${live.reauction_count}`} player={live} {...props} />
-          : room.status === 'completed' ? <Finished {...props} /> : <Between {...props} lastId={lastLive.current} />}
-        <Purses data={data} userId={userId} />
+    <>
+      <div className="floor">
+        <MyTeam data={data} userId={userId} />
+        <div className="stage">
+          {live ? <Lot key={`${live.id}-${live.reauction_count}`} player={live} {...props} />
+            : room.status === 'completed' ? <Finished {...props} /> : <Between {...props} lastId={lastLive.current} />}
+        </div>
+        <Rivals data={data} userId={userId} leaderId={leaderId} />
       </div>
       <Catalogue data={data} />
-    </div>
+    </>
   );
 }
 
@@ -100,7 +104,8 @@ function Lot({ player, data, userId, msLeft, busy, onBid, onUnsold }: Props & { 
     squad.length >= room.squad_limit ? 'Squad full' :
     player.is_overseas && squad.filter((p) => p.is_overseas).length >= room.overseas_limit ? 'Overseas limit reached' :
     Math.round((total(squad) + ask) * 100) > Math.round(Number(room.purse_cr) * 100) ? 'Not enough purse' : '';
-  const secondsLeft = msLeft === null ? null : Math.ceil(msLeft / 1000);
+  const secondsLeft = msLeft === null ? BID_SECONDS : Math.ceil(msLeft / 1000);
+  const fraction = msLeft === null ? 1 : Math.min(1, msLeft / (BID_SECONDS * 1000));
   const leadTeam = teamOf(leaderMember);
   const real = playerById.get(player.source_player_id);
   const form = real?.form;
@@ -111,41 +116,58 @@ function Lot({ player, data, userId, msLeft, busy, onBid, onUnsold }: Props & { 
         <span>Lot {player.player_order} of {players.length}{player.reauction_count > 0 && ', second time round'}</span>
         <span>{player.role}, {player.country}{player.is_overseas && ' (overseas)'}</span>
       </header>
-      <h2>{player.player_name}</h2>
-      <p className="style-line">
-        {[player.batting === 'LHB' ? 'Left-hand bat' : player.batting === 'RHB' ? 'Right-hand bat' : '',
-          player.bowling && player.bowling !== '—' ? player.bowling.toLowerCase() : ''].filter(Boolean).join(', ')}. Base price {cr(player.base_price_cr)}.
-      </p>
 
-      {form ? (
-        <dl className="form" aria-label="IPL 2026 season">
-          <div><dt>Matches in 2026</dt><dd>{form.matches}</dd></div>
-          {(form.runs > 0 || player.role !== 'Bowler') && <div><dt>Runs</dt><dd>{form.runs}</dd></div>}
-          {form.runs > 0 && <div><dt>Strike rate</dt><dd>{form.strikeRate.toFixed(1)}</dd></div>}
-          {(form.wickets > 0 || player.role === 'Bowler') && <div><dt>Wickets</dt><dd>{form.wickets}</dd></div>}
-          {form.economy > 0 && <div><dt>Economy</dt><dd>{form.economy.toFixed(2)}</dd></div>}
-        </dl>
-      ) : <p className="style-line">Did not play in IPL 2026.</p>}
-
-      <div className="price" style={leadTeam && teamStyle(leadTeam)}>
-        <span>{leader ? 'Highest bid' : 'Opens at'}</span>
-        {leadTeam && <span className="raised" key={leader.id}><Paddle team={leadTeam} /></span>}
-        <strong key={price}>{cr(price)}</strong>
-        <span className="holder">{leaderMember ? `${leaderMember.display_name} (${leaderMember.franchise_code})` : 'No bids yet'}</span>
-      </div>
-
-      <div className={`clock ${secondsLeft !== null && secondsLeft <= 5 ? 'urgent' : ''}`}>
-        <div className="balls" aria-hidden="true">
-          {Array.from({ length: BID_SECONDS }, (_, i) => <i key={i} className={secondsLeft === null || i < secondsLeft ? 'left' : ''} />)}
+      <div className="showcase">
+        <PlayerPhoto player={player} />
+        <div className="profile">
+          <h2>{player.player_name}</h2>
+          <p className="style-line">
+            {[player.batting === 'LHB' ? 'Left-hand bat' : player.batting === 'RHB' ? 'Right-hand bat' : '',
+              player.bowling && player.bowling !== '—' ? player.bowling.toLowerCase() : ''].filter(Boolean).join(', ')}
+          </p>
+          <p className="style-line">Base price <b>{cr(player.base_price_cr)}</b></p>
+          {form ? (
+            <dl className="form" aria-label="IPL 2026 season">
+              <div><dt>Matches</dt><dd>{form.matches}</dd></div>
+              <div><dt>Runs</dt><dd>{form.runs}</dd></div>
+              <div><dt>Strike rate</dt><dd>{form.runs > 0 ? form.strikeRate.toFixed(1) : '–'}</dd></div>
+              <div><dt>Wickets</dt><dd>{form.wickets}</dd></div>
+              <div><dt>Economy</dt><dd>{form.economy > 0 ? form.economy.toFixed(2) : '–'}</dd></div>
+            </dl>
+          ) : <p className="style-line">Did not play in IPL 2026, so there are no season figures.</p>}
+          {form && <small className="season">IPL 2026 season</small>}
         </div>
-        <span role="timer">{secondsLeft === null ? 'Clock starts with the first bid' : secondsLeft === 0 ? 'Hammer down' : `${secondsLeft}s left`}</span>
       </div>
+
+      <div className="bidding">
+        <div className="price" style={leadTeam && teamStyle(leadTeam)}>
+          {leader && <i className="flash" key={leader.id} aria-hidden="true" />}
+          <span>{leader ? 'Highest bid' : 'Opens at'}</span>
+          {leadTeam && <span className="raised" key={leader.id}><Paddle team={leadTeam} /></span>}
+          <strong key={price}>{cr(price)}</strong>
+          <span className="holder">{leaderMember ? `${leaderMember.display_name} (${leaderMember.franchise_code})` : 'No bids yet'}</span>
+        </div>
+        <div className={`clock ${secondsLeft <= 3 ? 'urgent' : ''}`} role="timer" aria-label={`${secondsLeft} seconds left`}>
+          <svg viewBox="0 0 100 100" aria-hidden="true">
+            <circle cx="50" cy="50" r="44" />
+            <circle className="run" cx="50" cy="50" r="44" pathLength="100" strokeDasharray="100" strokeDashoffset={100 - fraction * 100} />
+          </svg>
+          <b key={secondsLeft}>{secondsLeft}</b>
+        </div>
+      </div>
+
+      <ol className="trail" aria-label="Recent bids">
+        {lotBids.slice(0, 4).map((bid) => {
+          const team = teamOf(members.find((m) => m.user_id === bid.bidder_user_id));
+          return <li key={bid.id} style={team && teamStyle(team)}><b>{team?.short}</b> {cr(Number(bid.amount_cr))}</li>;
+        })}
+      </ol>
 
       <div className="actions">
         <button className="bid" style={myTeam && teamStyle(myTeam)} disabled={busy || !!blocked} onClick={() => onBid(player.id, ask)}>
           {blocked || <><span>Bid</span> <b>{cr(ask)}</b></>}
         </button>
-        {room.host_user_id === userId && !leader && <button className="quiet" disabled={busy} onClick={onUnsold}>Mark unsold</button>}
+        {room.host_user_id === userId && !leader && <button className="quiet" disabled={busy} onClick={onUnsold}>Skip: mark unsold</button>}
       </div>
 
       {player.actual_sold_price_cr !== null && (
@@ -158,27 +180,27 @@ function Lot({ player, data, userId, msLeft, busy, onBid, onUnsold }: Props & { 
   );
 }
 
-/** Shown after the hammer falls: the last result, stamped, until the host calls the next player. */
-function Between({ data, userId, busy, onNext, lastId }: Props & { lastId: string }) {
-  const { room, members, players, bids } = data;
+/** The last result, stamped, while the next player is on the way. */
+function Between({ data, msToNext, lastId }: Props & { lastId: string }) {
+  const { members, players, bids } = data;
   // After a page reload nothing was seen live, so fall back to the most recent sale.
   const lastSale = bids.map((bid) => players.find((p) => p.id === bid.player_id)).find((p) => p?.status === 'sold');
   const last = players.find((p) => p.id === lastId) ?? lastSale;
   const buyer = members.find((m) => m.user_id === last?.sold_to);
   const team = teamOf(buyer);
+  const seconds = Math.min(RESULT_SECONDS, Math.ceil((msToNext ?? 0) / 1000));
   return (
     <article className="lot result">
       {last ? (
         <>
           {last.status === 'sold' && <><Gavel /><Confetti color={team?.color ?? '#ffd23f'} /></>}
           <span className={`stamp ${last.status}`}>{last.status === 'sold' ? 'Sold' : 'Unsold'}</span>
+          <PlayerPhoto player={last} />
           <h2>{last.player_name}</h2>
           <p>{last.status === 'sold' ? `To ${buyer?.display_name} (${buyer?.franchise_code}) for ${cr(Number(last.sold_price_cr))}.` : 'No bids.'}</p>
         </>
       ) : <h2>Ready for the next player</h2>}
-      {room.host_user_id === userId
-        ? <button className="primary" disabled={busy} onClick={onNext}>Call the next player</button>
-        : <p className="hint">Waiting for the host to call the next player.</p>}
+      <p className="hint" role="status">{seconds > 0 ? `Next player in ${seconds}…` : 'Bringing out the next player…'}</p>
     </article>
   );
 }
@@ -204,35 +226,6 @@ function Finished({ data }: Props) {
       <p>{sold.length} players sold for {cr(total(sold))}.</p>
       <button className="primary" onClick={exportCsv}>Download results (CSV)</button>
     </article>
-  );
-}
-
-function Purses({ data, userId }: { data: RoomData; userId: string }) {
-  const { room, members, players } = data;
-  return (
-    <section className="purses">
-      <h3>Purses and squads</h3>
-      {members.map((member) => {
-        const team: Franchise | undefined = teamOf(member);
-        if (!team) return null;
-        const squad = players.filter((p) => p.sold_to === member.user_id);
-        const left = Number(room.purse_cr) - total(squad);
-        return (
-          <details key={member.user_id} style={teamStyle(team)} className={member.user_id === userId ? 'you' : ''}>
-            <summary>
-              <Paddle team={team} />
-              <span className="who"><b>{member.display_name}{member.user_id === userId && ' (you)'}</b>
-                <small>{squad.length}/{room.squad_limit} players, {squad.filter((p) => p.is_overseas).length}/{room.overseas_limit} overseas</small></span>
-              <strong>{cr(left)}</strong>
-              <span className="meter"><i style={{ width: `${Math.max(0, (left / Number(room.purse_cr)) * 100)}%` }} /></span>
-            </summary>
-            {squad.length === 0 ? <p className="hint">No players yet.</p> : (
-              <ul>{squad.map((p) => <li key={p.id}><span>{p.player_name}</span><span>{cr(Number(p.sold_price_cr))}</span></li>)}</ul>
-            )}
-          </details>
-        );
-      })}
-    </section>
   );
 }
 

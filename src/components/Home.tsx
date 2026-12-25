@@ -20,7 +20,7 @@ export function Home({ signedIn, accountName, busy, lastCode, onSignIn, onSubmit
   const [poolSize, setPoolSize] = useState(50);
   useEffect(() => { setName((current) => current || accountName); }, [accountName]);
   const chosen = franchises.find((f) => f.short === team) ?? franchises[0];
-  const ready = signedIn && !busy && name.trim() && (mode === 'create' || code.length >= 8);
+  const ready = signedIn && !busy && name.trim() && (mode === 'create' || code.length >= 4);
 
   const submit = (event: FormEvent) => {
     event.preventDefault();
@@ -31,7 +31,7 @@ export function Home({ signedIn, accountName, busy, lastCode, onSignIn, onSubmit
     <div className="home">
       <section className="pitch">
         <h1>Raise your paddle. Build your team.</h1>
-        <p>A private cricket auction for up to 10 friends, each on their own phone or laptop. {allPlayers.length} real IPL players, ₹130 Cr a purse, 20 seconds to answer every bid.</p>
+        <p>A private cricket auction for up to 10 friends, each on their own phone or laptop. {allPlayers.length} real IPL players, ₹130 Cr a purse, 7 seconds to answer every bid.</p>
         <DemoAuction />
       </section>
 

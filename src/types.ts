@@ -2,7 +2,7 @@ export type Room = {
   id: string; invite_code: string; name: string; host_user_id: string;
   status: 'lobby' | 'live' | 'completed';
   purse_cr: number; squad_limit: number; overseas_limit: number;
-  current_player_id: string | null; bid_deadline: string | null;
+  current_player_id: string | null; bid_deadline: string | null; next_lot_at: string | null;
 };
 export type Member = { room_id: string; user_id: string; display_name: string; franchise_code: string | null };
 export type LotPlayer = {

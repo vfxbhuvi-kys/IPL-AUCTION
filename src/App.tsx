@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { allPlayers } from './auction';
+import { allPlayers, auctionOrder } from './auction';
 import { Home, type Entry } from './components/Home';
 import { Room } from './components/Room';
 import { supabase } from './supabase';
@@ -17,7 +17,7 @@ export default function App() {
     localStorage.removeItem('auction-room-id');
     setRoomId('');
   }, []);
-  const { data, online, msLeft, refresh } = useRoom(roomId, userId, setNotice, forgetRoom);
+  const { data, online, msLeft, msToNext, refresh } = useRoom(roomId, userId, setNotice, forgetRoom);
 
   useEffect(() => {
     if (!notice) return;
@@ -50,7 +50,7 @@ export default function App() {
     let code = entry.code;
     if (entry.mode === 'create') {
       const created = await call<{ invite_code: string }>('create_auction_room', {
-        p_name: entry.roomName, p_display_name: entry.name, p_players: allPlayers.slice(0, entry.poolSize).map(({ form, how, ...p }) => ({ ...p, id: String(p.id) })), p_purse: 130, p_squad_limit: 25, p_overseas_limit: 8,
+        p_name: entry.roomName, p_display_name: entry.name, p_players: auctionOrder(allPlayers.slice(0, entry.poolSize)).map(({ form, how, ...p }) => ({ ...p, id: String(p.id) })), p_purse: 130, p_squad_limit: 25, p_overseas_limit: 8,
       });
       code = created.invite_code;
     }
@@ -93,11 +93,10 @@ export default function App() {
           <p className="blank">Opening the auction room…</p>
         ) : roomId && userId ? (
           data ? (
-            <Room data={data} userId={userId} msLeft={msLeft} busy={busy} onCopy={copy} onExit={exit}
+            <Room data={data} userId={userId} msLeft={msLeft} msToNext={msToNext} busy={busy} onCopy={copy} onExit={exit}
               onStart={() => act('start_auction')}
               onBid={(playerId, amount) => act('place_auction_bid', { p_player_id: playerId, p_expected_cr: amount })}
-              onUnsold={() => act('close_auction_lot', { p_force_unsold: true })}
-              onNext={() => act('next_auction_lot')} />
+              onUnsold={() => act('close_auction_lot', { p_force_unsold: true })} />
           ) : (
             <div className="blank"><p>Loading your room…</p><button className="quiet" onClick={forgetRoom}>Back to home</button></div>
           )

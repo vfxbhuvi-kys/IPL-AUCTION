@@ -12,6 +12,29 @@ export type Player = {
 export const allPlayers = players as Player[];
 export const playerById = new Map(allPlayers.map((p) => [String(p.id), p]));
 
+/** Lot order: batters, fast bowlers, keepers, all-rounders, spinners, a few of each at a time. */
+const SET_SIZE = 5;
+const isSpin = (p: Player) => /spin|orthodox|break/i.test(p.bowling);
+const GROUPS: ((p: Player) => boolean)[] = [
+  (p) => p.role === 'Batter',
+  (p) => p.role === 'Bowler' && !isSpin(p),
+  (p) => p.role === 'WK-Batter',
+  (p) => p.role === 'All-rounder',
+  (p) => p.role === 'Bowler' && isSpin(p),
+];
+
+/** Keeps the incoming (price) order inside each group. */
+export function auctionOrder(pool: Player[]) {
+  const queues = GROUPS.map((fits) => pool.filter(fits));
+  const ordered: Player[] = [];
+  while (queues.some((q) => q.length)) for (const q of queues) ordered.push(...q.splice(0, SET_SIZE));
+  return ordered;
+}
+
+/** Mirrors the clock and result pause in the database functions. */
+export const BID_SECONDS = 7;
+export const RESULT_SECONDS = 3;
+
 export type Franchise = { name: string; short: string; color: string; ink: string };
 
 export const franchises: Franchise[] = [

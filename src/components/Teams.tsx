@@ -1,0 +1,65 @@
+import { cr, teamOf, total } from '../format';
+import type { Member, RoomData } from '../types';
+import { Paddle, teamStyle } from './Paddle';
+
+const ROLES = [['Batter', 'Batters'], ['Bowler', 'Bowlers'], ['WK-Batter', 'Wicket-keepers'], ['All-rounder', 'All-rounders']];
+
+function standing({ room, players }: RoomData, member: Member) {
+  const squad = players.filter((p) => p.sold_to === member.user_id);
+  const left = Number(room.purse_cr) - total(squad);
+  return { squad, left, percent: Math.max(0, (left / Number(room.purse_cr)) * 100) };
+}
+
+export function MyTeam({ data, userId }: { data: RoomData; userId: string }) {
+  const me = data.members.find((m) => m.user_id === userId);
+  const team = teamOf(me);
+  if (!me || !team) return <aside className="panel mine"><h3>Your team</h3><p className="empty">You have no franchise.</p></aside>;
+  const { squad, left, percent } = standing(data, me);
+  return (
+    <aside className="panel mine" style={teamStyle(team)}>
+      <div className="team-head">
+        <Paddle team={team} />
+        <span className="who"><b>Your team</b><small>{team.name}</small></span>
+      </div>
+      <div className="purse"><small>Your purse</small><strong key={left}>{cr(left)}</strong></div>
+      <span className="meter"><i style={{ width: `${percent}%` }} /></span>
+      <p className="counts">{squad.length}/{data.room.squad_limit} players, {squad.filter((p) => p.is_overseas).length}/{data.room.overseas_limit} overseas</p>
+      {ROLES.map(([role, label]) => {
+        const group = squad.filter((p) => p.role === role);
+        return (
+          <section key={role}>
+            <h4>{label} <span>{group.length}</span></h4>
+            <ul>{group.map((p) => <li key={p.id}><span>{p.player_name}</span><span>{cr(Number(p.sold_price_cr))}</span></li>)}</ul>
+          </section>
+        );
+      })}
+    </aside>
+  );
+}
+
+export function Rivals({ data, userId, leaderId }: { data: RoomData; userId: string; leaderId?: string }) {
+  const others = data.members.filter((m) => m.user_id !== userId && teamOf(m));
+  return (
+    <aside className="panel rivals">
+      <h3>Other teams</h3>
+      {others.length === 0 && <p className="empty">No other teams yet.</p>}
+      {others.map((member) => {
+        const team = teamOf(member)!;
+        const { squad, left, percent } = standing(data, member);
+        return (
+          <section key={member.user_id} style={teamStyle(team)} className={member.user_id === leaderId ? 'leading' : ''}>
+            <div className="team-head">
+              <Paddle team={team} />
+              <span className="who"><b>{member.display_name}</b><small>{squad.length} players, {squad.filter((p) => p.is_overseas).length} overseas</small></span>
+              <strong>{cr(left)}</strong>
+            </div>
+            <span className="meter"><i style={{ width: `${percent}%` }} /></span>
+            {squad.length === 0 ? <p className="empty">No players yet.</p> : (
+              <ul>{squad.map((p) => <li key={p.id}><span>{p.player_name}</span><span>{cr(Number(p.sold_price_cr))}</span></li>)}</ul>
+            )}
+          </section>
+        );
+      })}
+    </aside>
+  );
+}

@@ -1,0 +1,30 @@
+import { useState } from 'react';
+import photos from '../photos.json';
+import type { LotPlayer } from '../types';
+
+type Photo = { src: string; page: string; author: string; licence: string };
+const byId = photos as Record<string, Photo>;
+const ROLE_COLOR: Record<string, string> = { Batter: '#2633b4', Bowler: '#c11f2e', 'All-rounder': '#6b2fa0', 'WK-Batter': '#0f7a5a' };
+
+/** A credited Wikimedia photo where one exists, otherwise a drawn card in the role's colour. */
+export function PlayerPhoto({ player }: { player: LotPlayer }) {
+  const [failed, setFailed] = useState('');
+  const photo = byId[player.source_player_id];
+  const initials = player.player_name.split(' ').map((word) => word[0]).slice(0, 2).join('');
+  return (
+    <figure className="portrait" style={{ background: ROLE_COLOR[player.role] }}>
+      {photo && failed !== photo.src ? (
+        <>
+          <img src={photo.src} alt={player.player_name} referrerPolicy="no-referrer" onError={() => setFailed(photo.src)} />
+          <figcaption><a href={photo.page} target="_blank" rel="noreferrer">{photo.author}, {photo.licence}</a></figcaption>
+        </>
+      ) : (
+        <svg viewBox="0 0 120 150" role="img" aria-label={`No photo of ${player.player_name}`}>
+          <g fill="#ffffff2e"><circle cx="60" cy="52" r="26" /><path d="M14 150c0-40 20-64 46-64s46 24 46 64z" /></g>
+          <path fill="#ffffff55" d="M34 48c0-18 12-28 26-28s26 10 26 28l10 6H34z" />
+          <text x="60" y="130" textAnchor="middle" fontSize="30" fontWeight="800" fill="#fff">{initials}</text>
+        </svg>
+      )}
+    </figure>
+  );
+}
