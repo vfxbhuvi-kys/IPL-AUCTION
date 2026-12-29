@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { allPlayers, drawPool, franchises, type Player } from '../src/auction';
-import { addManager, bid, changeTeam, newLocalGame, removeManager, reopen, setPaused, setRetained, start, tick } from '../src/local';
+import { addManager, bid, changeTeam, newLocalGame, pickNext, removeManager, reopen, setPaused, setRetained, start, tick } from '../src/local';
 import { budgetWarning } from '../src/budget';
 import { coalesce } from '../src/coalesce';
 
@@ -172,6 +172,28 @@ test('removing a manager returns their players and bids, and never reuses their 
   assert.equal(g.players[0].player_order, 3);
   g = { ...g, room: { ...g.room, status: 'lobby' } };
   assert.equal(addManager(g, 'New', 'MI').members.at(-1)!.user_id, 'local-4');
+});
+
+test('the host picks who comes next, and the others keep their order', () => {
+  let g = start(two([player(1), player(2), player(3), player(4)]), 0);
+  assert.throws(() => pickNext(g, 'lot-1'), /waiting/);
+  g = pickNext(g, 'lot-4');
+  assert.deepEqual(g.players.map((p) => p.id), ['lot-1', 'lot-4', 'lot-2', 'lot-3']);
+  assert.deepEqual(g.players.map((p) => p.player_order), [1, 2, 3, 4]);
+  g = tick(tick(g, 7000), 10000);
+  assert.equal(g.room.current_player_id, 'lot-4');
+});
+
+test('a picked unsold player returns ahead of the queue, and only once', () => {
+  let g = start(two([player(1), player(2), player(3)]), 0);
+  g = tick(tick(g, 7000), 10000); // lot-1 unsold, lot-2 live
+  g = pickNext(g, 'lot-1');
+  g = tick(tick(g, 17000), 20000);
+  assert.equal(g.room.current_player_id, 'lot-1');
+  assert.equal(g.players.find((p) => p.id === 'lot-1')!.reauction_count, 1);
+  g = tick(tick(g, 27000), 30000); // unsold again, on to lot-3
+  assert.equal(g.room.current_player_id, 'lot-3');
+  assert.throws(() => pickNext(g, 'lot-1'), /waiting/);
 });
 
 test('a manager can retain eight players but not nine', () => {

@@ -154,6 +154,30 @@ export function closeLot(data: RoomData, now: number, force = false): RoomData {
   };
 }
 
+/**
+ * The host chooses who is auctioned after the current lot. The pick takes the front place in the queue
+ * and those ahead of it move back one. Mirrors pick_next_player.
+ */
+export function pickNext(data: RoomData, playerId: string): RoomData {
+  if (data.room.status !== 'live') throw new Error('The auction is not running.');
+  const picked = data.players.find((p) => p.id === playerId);
+  if (!picked || !(picked.status === 'upcoming' || (picked.status === 'unsold' && picked.reauction_count === 0))) {
+    throw new Error('That player is not waiting to be auctioned.');
+  }
+  const queue = data.players.filter((p) => p.status === 'upcoming' || p === picked).sort((a, b) => a.player_order - b.player_order);
+  const order = new Map([picked, ...queue.filter((p) => p !== picked)].map((p, i) => [p.id, queue[i].player_order]));
+  return {
+    ...data,
+    players: data.players
+      .map((p): LotPlayer => !order.has(p.id) ? p : {
+        ...p, player_order: order.get(p.id)!,
+        // A picked unsold player is queued again, as their one second chance.
+        ...(p.status === 'unsold' ? { status: 'upcoming', reauction_count: 1 } : {}),
+      })
+      .sort((a, b) => a.player_order - b.player_order),
+  };
+}
+
 function nextLot(data: RoomData, now: number): RoomData {
   const next = data.players.find((p) => p.status === 'upcoming')
     ?? data.players.find((p) => p.status === 'unsold' && p.reauction_count === 0);

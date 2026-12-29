@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { drawPool, keptBy, withReserves } from './auction';
 import { Home, type Entry } from './components/Home';
 import { Room } from './components/Room';
-import { addManager, bid, changeTeam, closeLot, LOCAL_ID, newLocalGame, removeManager, setPaused, setRetained, start } from './local';
+import { addManager, bid, changeTeam, closeLot, LOCAL_ID, newLocalGame, pickNext, removeManager, setPaused, setRetained, start } from './local';
 import { supabase } from './supabase';
 import { useAuth } from './useAuth';
 import { useConnection } from './useConnection';
@@ -146,6 +146,7 @@ export default function App() {
             onClose={() => { phone.close(); forgetRoom(); }} onCopy={() => {}} onExit={exit} reactions={[]} onReact={() => {}}
             onPause={(paused) => phone.change((game, now) => setPaused(game, paused, now))}
             onStart={() => phone.change(start)}
+            onPickNext={(playerId) => phone.change((game) => pickNext(game, playerId))}
             onKick={(memberId) => phone.change((game, now) => removeManager(game, memberId, now))}
             onRetain={(memberId, ids) => phone.change((game) => setRetained(game, memberId, ids))}
             onTeam={(memberId, team) => phone.change((game) => changeTeam(game, memberId, team))}
@@ -155,6 +156,7 @@ export default function App() {
           <Room data={data} userId={userId} msLeft={msLeft} msToNext={msToNext} busy={busy} onClose={closeRoom} onCopy={copy} onExit={exit}
             reactions={reactions} onReact={react} onPause={(paused) => act('set_auction_paused', { p_paused: paused })}
             onStart={() => act('start_auction')}
+            onPickNext={(playerId) => act('pick_next_player', { p_player_id: playerId })}
             onKick={(memberId) => act('kick_manager', { p_user_id: memberId })}
             onRetain={(_, ids) => act('set_my_retentions', { p_ids: ids })}
             onTeam={(_, team) => { localStorage.setItem('auction-team', team); void act('change_my_team', { p_franchise_code: team }); }}

@@ -17,7 +17,7 @@ type Props = {
   data: RoomData; userId: string; msLeft: number | null; msToNext: number | null; busy: boolean;
   onStart: () => void; onRetain: (memberId: string, ids: string[]) => void;
   onTeam: (memberId: string, team: string) => void; onKick: (memberId: string) => void; onBid: (playerId: string, amount: number, bidderId?: string) => void;
-  onUnsold: () => void; onPause: (paused: boolean) => void;
+  onUnsold: () => void; onPause: (paused: boolean) => void; onPickNext: (playerId: string) => void;
   reactions: Reaction[]; onReact: (emoji: string) => void; onCopy: () => void; onExit: () => void; onClose: () => void;
   /** Set when the auction runs on this one phone, with no internet. */
   local?: { onAddManager: (name: string, team: string) => void };
@@ -181,7 +181,8 @@ function Floor(props: Props) {
           <button key={id} aria-pressed={tab === id} onClick={() => setTab(id)}>{label}</button>
         ))}
       </nav>
-      <Catalogue data={data} />
+      <Catalogue data={data} busy={props.busy}
+        onPickNext={room.host_user_id === userId && room.status === 'live' ? props.onPickNext : undefined} />
     </div>
   );
 }
@@ -363,11 +364,12 @@ function Finished({ data }: Props) {
 
 const ROLES = ['All', 'Batter', 'Bowler', 'All-rounder', 'WK-Batter'];
 
-function Catalogue({ data }: { data: RoomData }) {
+function Catalogue({ data, busy, onPickNext }: { data: RoomData; busy: boolean; onPickNext?: (playerId: string) => void }) {
   const [search, setSearch] = useState('');
   const [role, setRole] = useState('All');
   const query = search.trim().toLowerCase();
   const waiting = data.players.filter((p) => p.status === 'upcoming' || (p.status === 'unsold' && p.reauction_count === 0));
+  const next = data.players.filter((p) => p.status === 'upcoming').sort((a, b) => a.player_order - b.player_order)[0];
   const shown = waiting.filter((p) => (role === 'All' || p.role === role) && `${p.player_name} ${p.country}`.toLowerCase().includes(query));
   return (
     <aside className="catalogue">
@@ -380,8 +382,10 @@ function Catalogue({ data }: { data: RoomData }) {
         {shown.map((p) => (
           <li key={p.id}>
             <PlayerPhoto player={p} />
-            <span><b>{p.player_name}</b><small>{p.country}, {p.role}{p.status === 'unsold' && ', returning'}</small></span>
+            <span><b>{p.player_name}</b><small>{p.country}, {p.role}{(p.status === 'unsold' || p.reauction_count > 0) && ', returning'}</small></span>
             <span>{cr(p.base_price_cr)}</span>
+            {onPickNext && <button type="button" className="pick" disabled={busy || p.id === next?.id}
+              aria-label={`Bid on ${p.player_name} next`} onClick={() => onPickNext(p.id)}>{p.id === next?.id ? 'Up next' : 'Bid next'}</button>}
           </li>
         ))}
       </ol>
