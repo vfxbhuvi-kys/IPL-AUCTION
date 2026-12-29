@@ -1,0 +1,105 @@
+// Run with: npm test
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+import type { Player } from '../src/auction';
+import { addManager, bid, newLocalGame, reopen, setPaused, start, tick } from '../src/local';
+import { replyOrder } from '../src/replyOrder';
+
+const player = (id: number, extra: Partial<Player> = {}): Player => ({
+  id, name: `Player ${id}`, country: 'India', role: 'Batter', base: 2, batting: 'RHB', bowling: '—', overseas: false,
+  actualSoldPrice: 5, actualTeam: 'CSK', how: 'auction', form: null, ...extra,
+});
+const two = (pool = [player(1), player(2)]) => addManager(newLocalGame('Test', 'Asha', 'CSK', pool), 'Ravi', 'MI');
+const ids = (g: ReturnType<typeof two>) => g.members.map((m) => m.user_id);
+
+test('needs two managers, each with their own team', () => {
+  const solo = newLocalGame('Test', 'Asha', 'CSK', [player(1)]);
+  assert.throws(() => start(solo, 0), /two managers/);
+  assert.throws(() => addManager(solo, 'Ravi', 'CSK'), /taken/);
+  assert.throws(() => addManager(solo, '  ', 'MI'), /name/);
+});
+
+test('bids climb in the server increments and reset the 7 second clock', () => {
+  let g = start(two(), 0);
+  const [a, b] = ids(g);
+  const lot = g.room.current_player_id!;
+  g = bid(g, a, lot, 2, 1000);
+  assert.throws(() => bid(g, a, lot, 2.2, 1500), /highest bid/);
+  assert.throws(() => bid(g, b, lot, 2, 1500), /2\.2/);
+  g = bid(g, b, lot, 2.2, 2000);
+  assert.equal(Date.parse(g.room.bid_deadline!), 9000);
+  assert.equal(g.bids[0].amount_cr, 2.2); // newest first
+  assert.throws(() => bid(g, a, lot, 2.4, 9000), /expired/);
+});
+
+test('sells to the leader, waits 3 seconds, then brings the next player', () => {
+  let g = start(two(), 0);
+  const [a] = ids(g);
+  g = bid(g, a, g.room.current_player_id!, 2, 1000);
+  assert.equal(tick(g, 7999), g);
+  g = tick(g, 8000);
+  assert.equal(g.players[0].status, 'sold');
+  assert.equal(g.players[0].sold_to, a);
+  assert.equal(g.players[0].sold_price_cr, 2);
+  assert.equal(tick(g, 10999), g);
+  g = tick(g, 11000);
+  assert.equal(g.players[1].status, 'live');
+});
+
+test('unsold players come back once, then the auction ends', () => {
+  let g = start(two([player(1)]), 0);
+  g = tick(g, 7000);
+  assert.equal(g.players[0].status, 'unsold');
+  g = tick(g, 10000);
+  assert.equal(g.players[0].reauction_count, 1);
+  g = tick(tick(g, 17000), 20000);
+  assert.equal(g.room.status, 'completed');
+});
+
+test('refuses bids over the purse, squad or overseas limits', () => {
+  const g = start(two([player(1, { overseas: true })]), 0);
+  const [a] = ids(g);
+  const lot = g.room.current_player_id!;
+  const limit = (room: object) => () => bid({ ...g, room: { ...g.room, ...room } }, a, lot, 2, 1);
+  assert.throws(limit({ purse_cr: 1 }), /purse/);
+  assert.throws(limit({ squad_limit: 0 }), /squad/i);
+  assert.throws(limit({ overseas_limit: 0 }), /Overseas/);
+});
+
+test('pause holds the clock; a reopened game comes back paused with a full clock', () => {
+  let g = start(two(), 0);
+  g = setPaused(g, true, 5000);
+  assert.equal(tick(g, 60000), g);
+  g = setPaused(g, false, 60000);
+  assert.equal(Date.parse(g.room.bid_deadline!), 63000);
+  const back = reopen(g, 500000);
+  assert.ok(back.room.paused_at);
+  assert.equal(Date.parse(back.room.bid_deadline!) - Date.parse(back.room.paused_at!), 7000);
+});
+
+test('a slow network still updates the screen, and never goes back to older data', () => {
+  const replies = replyOrder();
+  // A new request goes out every 2 seconds but each takes 3, so a newer one is always waiting.
+  const first = replies.begin();
+  const second = replies.begin();
+  assert.equal(first(), true);
+  const third = replies.begin();
+  assert.equal(third(), true);
+  assert.equal(second(), false); // older than what is on screen
+
+  const before = replies.begin();
+  replies.reset(); // moved to another room
+  assert.equal(before(), false);
+});
+
+test('jump bids add 5 or 10 crore and still respect the purse', () => {
+  let g = start(two(), 0);
+  const [a, b] = ids(g);
+  const lot = g.room.current_player_id!;
+  g = bid(g, a, lot, 7, 1000); // opening price 2, plus 5
+  assert.equal(g.bids[0].amount_cr, 7);
+  g = bid(g, b, lot, 17, 2000);
+  assert.equal(g.bids[0].amount_cr, 17);
+  assert.throws(() => bid(g, a, lot, 20, 2500), /Someone bid first/);
+  assert.throws(() => bid({ ...g, room: { ...g.room, purse_cr: 20 } }, a, lot, 27, 2500), /purse/);
+});

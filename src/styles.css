@@ -38,11 +38,12 @@ input:focus { border-color: var(--floor); }
 
 /* Paddle: the one signature shape */
 .paddle { display: inline-flex; flex-direction: column; align-items: center; flex: none; }
-.paddle-face { display: grid; place-items: center; border-radius: 50%; background: var(--team); color: var(--team-ink); font-weight: 800; font-stretch: 75%; box-shadow: inset 0 0 0 3px #ffffff55; }
+.paddle-face { display: grid; place-items: center; border-radius: 50%; background: #fff; border: 3px solid var(--team); }
+.paddle-face img { width: 82%; height: 82%; object-fit: contain; }
 .paddle-handle { background: #c99a62; border-radius: 0 0 4px 4px; margin-top: -2px; }
-.paddle-small .paddle-face { width: 42px; height: 42px; font-size: 14px; }
+.paddle-small .paddle-face { width: 46px; height: 46px; }
 .paddle-small .paddle-handle { width: 8px; height: 14px; }
-.paddle-large .paddle-face { width: 84px; height: 84px; font-size: 27px; }
+.paddle-large .paddle-face { width: 84px; height: 84px; }
 .paddle-large .paddle-handle { width: 14px; height: 34px; }
 
 /* Home */
@@ -84,7 +85,20 @@ legend { font-size: 14px; margin-bottom: 10px; }
 .seats li:not(.taken) .paddle { opacity: .32; }
 
 .floor { display: grid; grid-template-columns: 270px minmax(0, 1fr) 300px; gap: 20px; align-items: start; }
-.stage { display: grid; min-width: 0; }
+.stage { display: grid; gap: 12px; align-content: start; min-width: 0; }
+.control { background: #ffffff1f; padding: 9px 14px; border-radius: 10px; font-weight: 700; font-size: 14px; }
+.whatsapp { background: #1f8f4a; padding: 12px 22px; border-radius: 10px; font-weight: 700; text-decoration: none; }
+.upnext { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; background: var(--floor-deep); border-radius: 12px; padding: 10px 16px; font-size: 14px; }
+.upnext.starting { justify-content: center; background: var(--rope); color: var(--ink); font-size: 24px; animation: slide-in .4s; }
+.paused { background: var(--leather); border-radius: 12px; padding: 12px; text-align: center; font-weight: 800; font-size: 20px; }
+.reactions { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; }
+.reactions button { background: #ffffff1f; border-radius: 999px; width: 48px; height: 48px; font-size: 24px; }
+.reactions button:active { transform: scale(1.25); }
+.floaters { position: fixed; inset: 0; pointer-events: none; z-index: 9; overflow: hidden; }
+.floaters span { position: absolute; left: var(--x); bottom: 12%; display: grid; justify-items: center; animation: float 2.5s ease-out forwards; }
+.floaters i { font-style: normal; font-size: 46px; }
+.floaters small { background: var(--ink); border-radius: 999px; padding: 1px 8px; font-size: 12px; }
+@keyframes float { from { transform: translateY(0) scale(.5); } 15% { transform: translateY(-40px) scale(1.15); } to { transform: translateY(-55vh); opacity: 0; } }
 .lot { background: var(--sheet); color: var(--ink); border-radius: 22px; padding: 28px; display: grid; gap: 18px; justify-items: center; text-align: center; }
 .lot header { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; width: 100%; font-size: 14px; color: var(--muted); }
 .lot h2 { font-size: clamp(46px, 7vw, 88px); overflow-wrap: anywhere; }
@@ -240,3 +254,69 @@ select { width: 100%; padding: 12px 14px; border: 2px solid var(--line); border-
   .floor { grid-template-columns: minmax(0, 1fr); }
 }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } .confetti { display: none; } .raised { transform: rotate(-10deg); } }
+
+/* One phone shared by every manager */
+.add-manager { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0 0 1rem; }
+.add-manager input, .add-manager select { flex: 1 1 10rem; }
+.bidder { display: grid; gap: 8px; min-width: 0; align-content: start; }
+.bidder > small { font-weight: 700; overflow-wrap: anywhere; }
+.jumps { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.jump { display: grid; justify-items: center; padding: 8px 4px; border-radius: 14px; background: #fff; color: var(--ink); border: 3px solid var(--team, var(--leather)); line-height: 1.2; font-size: 20px; }
+.jump small { font-size: 12px; color: var(--muted); }
+.jump:active:enabled { transform: translateY(2px); }
+.jump:disabled { border-color: var(--line); color: #8a8da6; }
+.actions.shared { grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: 10px; }
+.actions.shared .quiet { grid-column: 1 / -1; }
+.shared .bid { font-size: 18px; min-height: 52px; }
+.shared .bid:disabled { font-size: 14px; }
+.shared .jump { font-size: 15px; padding: 4px 2px; }
+.shared .jump small { font-size: 11px; }
+.control.danger { background: var(--leather); }
+
+/* Phones: the whole lot, with its bid buttons, on one screen. */
+@media (max-width: 600px) {
+  .masthead { padding: 8px 0; }
+  .brand { font-size: 18px; }
+  .masthead .quiet { padding: 2px; }
+  .room-bar { gap: 6px; margin-bottom: 8px; justify-content: space-between; }
+  .room-bar .wide { display: none; }
+  .room-bar .control, .room-bar .quiet { padding: 6px 10px; }
+  .ticket { gap: 8px; padding: 5px 10px; }
+  .ticket b { font-size: 15px; }
+  .room.live .room-title, .room.completed .room-title { display: none; }
+  .room-bar > .room-title { width: 100%; }
+
+  .stage { gap: 8px; }
+  .stage .upnext:not(.starting) { display: none; }
+  .lot { padding: 10px; gap: 8px; border-radius: 16px; }
+  .lot header { font-size: 12px; }
+  .lot h2 { font-size: 30px; }
+  .lot .showcase { grid-template-columns: 104px minmax(0, 1fr); gap: 10px; text-align: left; }
+  .lot .showcase .portrait { width: 104px; }
+  .lot .portrait figcaption { font-size: 8px; }
+  .profile { gap: 3px; justify-items: start; }
+  .profile .style-line { font-size: 12px; line-height: 1.3; }
+  .form { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 3px; width: 100%; }
+  .form div { min-width: 0; padding: 2px 0; border-width: 1px; border-radius: 8px; text-align: center; }
+  .form dt { font-size: 8.5px; overflow: hidden; white-space: nowrap; }
+  .form dd { font-size: 14px; }
+  .season { display: none; }
+  .price { padding: 6px; font-size: 13px; line-height: 1.3; }
+  .price strong { font-size: 36px; }
+  .trail { flex-wrap: nowrap; overflow: hidden; min-height: 0; }
+  .trail li { white-space: nowrap; }
+  /* Pinned, so a short screen or a long list of managers never hides the buttons. */
+  .actions { position: sticky; bottom: 0; z-index: 5; background: var(--sheet); padding: 6px 0 max(6px, env(safe-area-inset-bottom)); }
+  .actions .quiet { padding: 2px; font-size: 13px; }
+  .bidder { gap: 6px; }
+  .actions:not(.shared) .bid { min-height: 58px; font-size: 24px; }
+  .actions:not(.shared) .bid:disabled { font-size: 18px; }
+  .actions.shared { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; max-height: 46dvh; overflow-y: auto; }
+  .notice { bottom: auto; top: 8px; }
+}
+@media (max-width: 600px) and (max-height: 700px) {
+  .lot header, .profile .form { display: none; }
+  .lot .showcase { grid-template-columns: 72px minmax(0, 1fr); }
+  .lot .showcase .portrait { width: 72px; }
+  .lot .portrait figcaption { display: none; }
+}

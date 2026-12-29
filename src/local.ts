@@ -1,0 +1,148 @@
+// The auction run on one phone, for when there is no internet. Mirrors the rules in supabase/migrations.
+import { BID_SECONDS, franchises, jumpBid, JUMPS, nextBid, RESULT_SECONDS, type Player } from './auction';
+import type { LotPlayer, Member, RoomData } from './types';
+
+export const LOCAL_ID = 'local';
+const PURSE = 130;
+const SQUAD_LIMIT = 25;
+const OVERSEAS_LIMIT = 8;
+const MAX_MANAGERS = 10;
+
+const iso = (ms: number) => new Date(ms).toISOString();
+const at = (value: string | null) => (value ? Date.parse(value) : 0);
+const paise = (value: number) => Math.round(value * 100);
+
+function member(data: RoomData, name: string, team: string): Member {
+  const display = name.trim().slice(0, 32);
+  if (!display) throw new Error('Enter a name for the manager.');
+  if (!franchises.some((f) => f.short === team)) throw new Error('Choose a team.');
+  if (data.members.some((m) => m.franchise_code === team)) throw new Error('That team is taken.');
+  if (data.members.length >= MAX_MANAGERS) throw new Error('The room is full.');
+  return { room_id: LOCAL_ID, user_id: `local-${data.members.length + 1}`, display_name: display, franchise_code: team };
+}
+
+export function addManager(data: RoomData, name: string, team: string): RoomData {
+  if (data.room.status !== 'lobby') throw new Error('The auction has already started.');
+  return { ...data, members: [...data.members, member(data, name, team)] };
+}
+
+/** `pool` is already in lot order. */
+export function newLocalGame(roomName: string, hostName: string, team: string, pool: Player[]): RoomData {
+  const empty: RoomData = {
+    room: {
+      id: LOCAL_ID, invite_code: 'LOCAL', name: roomName.trim() || 'Auction Arena', host_user_id: 'local-1', status: 'lobby',
+      purse_cr: PURSE, squad_limit: SQUAD_LIMIT, overseas_limit: OVERSEAS_LIMIT,
+      current_player_id: null, bid_deadline: null, next_lot_at: null, paused_at: null,
+    },
+    members: [], bids: [],
+    players: pool.map((p, i) => ({
+      id: `lot-${p.id}`, source_player_id: String(p.id), player_name: p.name, country: p.country, role: p.role,
+      base_price_cr: p.base, is_overseas: p.overseas, batting: p.batting, bowling: p.bowling, status: 'upcoming',
+      sold_to: null, sold_price_cr: null, player_order: i + 1, reauction_count: 0,
+      actual_sold_price_cr: p.actualSoldPrice, actual_winner: p.actualTeam,
+    })),
+  };
+  return addManager(empty, hostName, team);
+}
+
+function openLot(data: RoomData, player: LotPlayer, now: number): RoomData {
+  return {
+    ...data,
+    room: { ...data.room, status: 'live', current_player_id: player.id, bid_deadline: iso(now + BID_SECONDS * 1000), next_lot_at: null },
+    players: data.players.map((p) => p.id !== player.id ? p
+      : { ...p, status: 'live', reauction_count: p.status === 'unsold' ? 1 : p.reauction_count }),
+  };
+}
+
+export function start(data: RoomData, now: number): RoomData {
+  if (data.room.status !== 'lobby') throw new Error('The auction has already started.');
+  if (data.members.length < 2) throw new Error('At least two managers must join before starting.');
+  return openLot(data, data.players[0], now);
+}
+
+const topBid = (data: RoomData, player: LotPlayer) => data.bids
+  .filter((b) => b.player_id === player.id && b.round_no === player.reauction_count)
+  .sort((a, b) => b.amount_cr - a.amount_cr)[0];
+
+export function bid(data: RoomData, userId: string, playerId: string, amount: number, now: number): RoomData {
+  const { room } = data;
+  const player = data.players.find((p) => p.id === playerId);
+  if (room.status !== 'live' || room.current_player_id !== playerId || !player) throw new Error('This player is not open for bidding.');
+  if (room.paused_at) throw new Error('The auction is paused.');
+  if (at(room.bid_deadline) <= now) throw new Error('Bidding timer has expired.');
+  if (!data.members.some((m) => m.user_id === userId)) throw new Error('You are not in this room.');
+  const leader = topBid(data, player);
+  if (leader?.bidder_user_id === userId) throw new Error('You already hold the highest bid.');
+  const next = leader ? nextBid(leader.amount_cr) : player.base_price_cr;
+  const price = leader?.amount_cr ?? player.base_price_cr;
+  if (![next, ...JUMPS.map((j) => jumpBid(price, j))].some((a) => paise(a) === paise(amount))) throw new Error(`Someone bid first. The price is now ${next} Cr.`);
+  const squad = data.players.filter((p) => p.sold_to === userId);
+  if (paise(squad.reduce((sum, p) => sum + (p.sold_price_cr ?? 0), 0) + amount) > paise(room.purse_cr)) throw new Error('Not enough purse remaining.');
+  if (squad.length >= room.squad_limit) throw new Error('Your squad is full.');
+  if (player.is_overseas && squad.filter((p) => p.is_overseas).length >= room.overseas_limit) throw new Error('Overseas player limit reached.');
+  return {
+    ...data,
+    room: { ...room, bid_deadline: iso(now + BID_SECONDS * 1000) },
+    bids: [{ id: `bid-${data.bids.length + 1}`, player_id: playerId, bidder_user_id: userId, amount_cr: amount, round_no: player.reauction_count }, ...data.bids],
+  };
+}
+
+/** Sold to the top bid, otherwise unsold. `force` is the host skipping a player nobody has bid on. */
+export function closeLot(data: RoomData, now: number, force = false): RoomData {
+  const player = data.players.find((p) => p.id === data.room.current_player_id);
+  if (!player || data.room.status !== 'live' || data.room.paused_at) throw new Error('No active lot.');
+  const leader = topBid(data, player);
+  if (force && leader) throw new Error('A player with a bid cannot be marked unsold.');
+  if (!force && at(data.room.bid_deadline) > now) throw new Error('Wait for the bidding timer to finish.');
+  return {
+    ...data,
+    room: { ...data.room, current_player_id: null, bid_deadline: null, next_lot_at: iso(now + RESULT_SECONDS * 1000) },
+    players: data.players.map((p) => p.id !== player.id ? p
+      : leader ? { ...p, status: 'sold', sold_to: leader.bidder_user_id, sold_price_cr: leader.amount_cr }
+        : { ...p, status: 'unsold' }),
+  };
+}
+
+function nextLot(data: RoomData, now: number): RoomData {
+  const next = data.players.find((p) => p.status === 'upcoming')
+    ?? data.players.find((p) => p.status === 'unsold' && p.reauction_count === 0);
+  if (next) return openLot(data, next, now);
+  return { ...data, room: { ...data.room, status: 'completed', next_lot_at: null } };
+}
+
+/** Moves the auction on when a clock runs out. Returns the same object when nothing is due. */
+export function tick(data: RoomData, now: number): RoomData {
+  const { room } = data;
+  if (room.status !== 'live' || room.paused_at) return data;
+  if (room.current_player_id) return at(room.bid_deadline) <= now ? closeLot(data, now) : data;
+  return at(room.next_lot_at) <= now ? nextLot(data, now) : data;
+}
+
+export function setPaused(data: RoomData, paused: boolean, now: number): RoomData {
+  const { room } = data;
+  if (room.status !== 'live') throw new Error('The auction is not running.');
+  if (paused) return { ...data, room: { ...room, paused_at: room.paused_at ?? iso(now) } };
+  if (!room.paused_at) return data;
+  const held = now - at(room.paused_at);
+  return {
+    ...data,
+    room: {
+      ...room, paused_at: null,
+      // At least 3 seconds after resuming, as on the server.
+      bid_deadline: room.bid_deadline && iso(Math.max(at(room.bid_deadline) + held, now + 3000)),
+      next_lot_at: room.next_lot_at && iso(at(room.next_lot_at) + held),
+    },
+  };
+}
+
+/** A game opened again waits on pause, so no player is lost while the page was closed. */
+export function reopen(data: RoomData, now: number): RoomData {
+  if (data.room.status !== 'live') return data;
+  return {
+    ...data,
+    room: {
+      ...data.room, paused_at: iso(now),
+      bid_deadline: data.room.current_player_id ? iso(now + BID_SECONDS * 1000) : null,
+    },
+  };
+}

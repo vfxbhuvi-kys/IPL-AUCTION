@@ -9,7 +9,11 @@ A friends-only IPL-style fantasy auction built with React, TypeScript, Vite and 
 - Up to 10 managers per room, with one unique franchise per manager.
 - Host-only auction start and lot controls; at least two managers are required to start.
 - Realtime room, member, player and bid updates across devices.
+- Jump bids of +₹5 Cr and +₹10 Cr beside the normal bid.
+- The host can close the room, which removes everyone and deletes it.
+- Ten current franchises and five past ones, with their logos (`public/logos/`, from Wikipedia; they belong to their owners).
 - Server-side bid validation and atomic purse/squad/overseas-limit checks.
+- Host pause and resume, sounds with a mute button, WhatsApp invite links, an "up next" set banner and emoji reactions.
 - 7-second bid timer that starts as each player appears and resets after each accepted bid.
 - Sold, unsold and next player happen automatically.
 - Lots run in sets: batters, fast bowlers, keepers, all-rounders, spinners.
@@ -20,6 +24,12 @@ A friends-only IPL-style fantasy auction built with React, TypeScript, Vite and 
 - If the host is away, any manager's device closes an expired lot and calls the next player.
 - CSV export of completed auction results.
 - Fantasy results remain isolated per room and never overwrite official IPL data.
+
+## Playing without internet
+
+Open the site once with internet, then it also opens without it (and can be added to the home screen). The screens are the same. With no internet, the auction runs on one phone: the host adds the other managers and everyone taps their own bid button. It is saved on that phone. Separate phones cannot bid against each other without internet, and an online room is not moved to one phone.
+
+The rules for this are in `src/local.ts` and mirror the database functions; change both together. Test with `npm test`.
 
 ## Player data
 
@@ -45,7 +55,7 @@ Players register and log in with a username and password. The `register` Edge Fu
 
 ## Database
 
-The separate IPL-AUCTION Supabase project is `owdldiazokjqrjejuqdg`. Migrations are in `supabase/migrations/` and are applied in sequence (0006 adds short codes and the automatic auction). RLS restricts room reads to members. State-changing operations run through authenticated PostgreSQL functions; browser clients cannot directly write bids or sold results. Realtime is enabled for rooms, members, players and bids.
+The separate IPL-AUCTION Supabase project is `owdldiazokjqrjejuqdg`. Migrations are in `supabase/migrations/` and are applied in sequence (0006 adds short codes and the automatic auction, 0007 pause and resume). RLS restricts room reads to members. State-changing operations run through authenticated PostgreSQL functions; browser clients cannot directly write bids or sold results. Realtime is enabled for rooms, members, players and bids.
 
 ## Auction defaults
 
@@ -66,3 +76,13 @@ This is a fan-made fantasy simulation, not affiliated with BCCI, IPL or any fran
 npm run typecheck
 npm run build
 ```
+
+## Your own player photos
+
+Put a photo you took, or have permission to use, in `public/players/`, then add it to `src/my-photos.json` under the name the game shows:
+
+```json
+{ "Virat Kohli": "/players/virat-kohli.jpg" }
+```
+
+These take priority over the Wikimedia photos. Commit and push to publish them.

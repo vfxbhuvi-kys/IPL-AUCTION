@@ -14,7 +14,16 @@ export const playerById = new Map(allPlayers.map((p) => [String(p.id), p]));
 
 /** Lot order: batters, fast bowlers, keepers, all-rounders, spinners, a few of each at a time. */
 const SET_SIZE = 5;
-const isSpin = (p: Player) => /spin|orthodox|break/i.test(p.bowling);
+const spins = (bowling: string) => /spin|orthodox|break/i.test(bowling);
+const isSpin = (p: Player) => spins(p.bowling);
+
+/** The name of the set a player belongs to. */
+export function setName(role: string, bowling: string) {
+  if (role === 'Bowler') return spins(bowling) ? 'Spin bowlers' : 'Fast bowlers';
+  return role === 'Batter' ? 'Batters' : role === 'WK-Batter' ? 'Wicket-keepers' : 'All-rounders';
+}
+
+export const REACTIONS = ['👏', '🔥', '😮', '😂', '💸', '😭'];
 const GROUPS: ((p: Player) => boolean)[] = [
   (p) => p.role === 'Batter',
   (p) => p.role === 'Bowler' && !isSpin(p),
@@ -48,7 +57,17 @@ export const franchises: Franchise[] = [
   { short: 'PBKS', name: 'Punjab Kings', color: '#E5383F', ink: '#15183A' },
   { short: 'GT', name: 'Gujarat Titans', color: '#1B2A41', ink: '#FFFFFF' },
   { short: 'LSG', name: 'Lucknow Super Giants', color: '#3FC1D0', ink: '#15183A' },
+  // Past franchises. New codes also need adding to join_auction_room in the database.
+  { short: 'DCH', name: 'Deccan Chargers', color: '#2B3A67', ink: '#FFFFFF' },
+  { short: 'PWI', name: 'Pune Warriors India', color: '#2F9BE3', ink: '#15183A' },
+  { short: 'RPS', name: 'Rising Pune Supergiant', color: '#6F2C91', ink: '#FFFFFF' },
+  { short: 'KTK', name: 'Kochi Tuskers Kerala', color: '#6A2C83', ink: '#FFFFFF' },
+  { short: 'GL', name: 'Gujarat Lions', color: '#E8702A', ink: '#15183A' },
 ];
+
+/** Big raises a manager can jump straight to, in crore. Mirrored in place_auction_bid. */
+export const JUMPS = [5, 10];
+export const jumpBid = (current: number, jump: number) => Math.round((current + jump) * 100) / 100;
 
 /** Mirrors the increments in the place_auction_bid database function. */
 export function nextBid(current: number) {

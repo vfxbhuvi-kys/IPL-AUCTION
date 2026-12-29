@@ -2,14 +2,26 @@ import { useCallback, useEffect, useState } from 'react';
 import { allPlayers, auctionOrder } from './auction';
 import { Home, type Entry } from './components/Home';
 import { Room } from './components/Room';
+import { addManager, bid, closeLot, LOCAL_ID, newLocalGame, setPaused, start } from './local';
 import { supabase } from './supabase';
 import { useAuth } from './useAuth';
+import { useConnection } from './useConnection';
+import { useLocalRoom } from './useLocalRoom';
 import { useRoom } from './useRoom';
+
+/** The room code from an invite link such as /?room=K7P2. */
+const invited = () => (new URLSearchParams(window.location.search).get('room') ?? '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 12);
 
 export default function App() {
   const { userId, name, ready, signIn, signOut } = useAuth();
-  const [roomId, setRoomId] = useState(() => localStorage.getItem('auction-room-id') ?? '');
-  const [lastCode, setLastCode] = useState('');
+  // Following an invite goes to the join form, even if this device was last in another room.
+  const [roomId, setRoomId] = useState(() => (invited() ? '' : localStorage.getItem('auction-room-id') ?? ''));
+  const [lastCode, setLastCode] = useState(invited);
+  useEffect(() => {
+    if (!invited()) return;
+    localStorage.removeItem('auction-room-id');
+    window.history.replaceState(null, '', window.location.pathname);
+  }, []);
   const [busy, setBusy] = useState(false);
   const [notice, setNotice] = useState('');
 
@@ -17,7 +29,18 @@ export default function App() {
     localStorage.removeItem('auction-room-id');
     setRoomId('');
   }, []);
-  const { data, online, msLeft, msToNext, refresh } = useRoom(roomId, userId, setNotice, forgetRoom);
+  const roomGone = useCallback(() => {
+    forgetRoom();
+    setNotice('The host closed this room.');
+  }, [forgetRoom]);
+  const connected = useConnection();
+  const local = roomId === LOCAL_ID;
+  const { announceClose, data, online, msLeft, msToNext, refresh, reactions, react } = useRoom(local ? '' : roomId, userId, setNotice, roomGone);
+  const phone = useLocalRoom(local, setNotice);
+  const openLocal = () => {
+    localStorage.setItem('auction-room-id', LOCAL_ID);
+    setRoomId(LOCAL_ID);
+  };
 
   useEffect(() => {
     if (!notice) return;
@@ -44,13 +67,21 @@ export default function App() {
     finally { await refresh(); }
   });
 
+  const pool = (size: number) => auctionOrder(allPlayers.slice(0, size));
+
   const enter = (entry: Entry) => run(async () => {
     localStorage.setItem('auction-display-name', entry.name);
     localStorage.setItem('auction-team', entry.team);
+    if (!connected) {
+      if (entry.mode === 'join') throw new Error('Joining with a code needs internet.');
+      phone.create(newLocalGame(entry.roomName, entry.name, entry.team, pool(entry.poolSize)));
+      openLocal();
+      return;
+    }
     let code = entry.code;
     if (entry.mode === 'create') {
       const created = await call<{ invite_code: string }>('create_auction_room', {
-        p_name: entry.roomName, p_display_name: entry.name, p_players: auctionOrder(allPlayers.slice(0, entry.poolSize)).map(({ form, how, ...p }) => ({ ...p, id: String(p.id) })), p_purse: 130, p_squad_limit: 25, p_overseas_limit: 8,
+        p_name: entry.roomName, p_display_name: entry.name, p_players: pool(entry.poolSize).map(({ form, how, ...p }) => ({ ...p, id: String(p.id) })), p_purse: 130, p_squad_limit: 25, p_overseas_limit: 8,
       });
       code = created.invite_code;
     }
@@ -62,9 +93,16 @@ export default function App() {
   });
 
   const exit = () => {
-    setLastCode(data?.room.invite_code ?? '');
+    if (!local) setLastCode(data?.room.invite_code ?? '');
     forgetRoom();
   };
+
+  const closeRoom = () => run(async () => {
+    await call('close_auction_room', { p_room_id: roomId });
+    await announceClose();
+    forgetRoom();
+    setNotice('Room closed.');
+  });
 
   const copy = async () => {
     const code = data!.room.invite_code;
@@ -81,28 +119,38 @@ export default function App() {
       <header className="masthead">
         <span className="brand">Auction Arena</span>
         <span className="account">
-          {data && <span className={`sync ${online ? 'on' : ''}`} role="status">{online ? 'Live' : 'Reconnecting'}</span>}
-          {userId && <button className="quiet" onClick={() => { forgetRoom(); localStorage.removeItem('auction-display-name'); signOut(); }}>Sign out</button>}
+          {local || (!connected && !data)
+            ? <span className="sync" role="status">{connected ? 'On this phone' : 'No internet: this phone only'}</span>
+            : data && <span className={`sync ${online ? 'on' : ''}`} role="status">{online ? 'Live' : 'Reconnecting'}</span>}
+          {userId && connected && !local && <button className="quiet" onClick={() => { forgetRoom(); localStorage.removeItem('auction-display-name'); signOut(); }}>Sign out</button>}
         </span>
       </header>
 
       <main>
-        {!supabase ? (
+        {local && phone.data ? (
+          <Room local={{ onAddManager: (name, team) => phone.change((game) => addManager(game, name, team)) }}
+            data={phone.data} userId={phone.data.room.host_user_id} msLeft={phone.msLeft} msToNext={phone.msToNext} busy={false}
+            onClose={() => { phone.close(); forgetRoom(); }} onCopy={() => {}} onExit={exit} reactions={[]} onReact={() => {}}
+            onPause={(paused) => phone.change((game, now) => setPaused(game, paused, now))}
+            onStart={() => phone.change(start)}
+            onBid={(playerId, amount, bidder) => phone.change((game, now) => bid(game, bidder!, playerId, amount, now))}
+            onUnsold={() => phone.change((game, now) => closeLot(game, now, true))} />
+        ) : !local && roomId && userId && data ? (
+          <Room data={data} userId={userId} msLeft={msLeft} msToNext={msToNext} busy={busy} onClose={closeRoom} onCopy={copy} onExit={exit}
+            reactions={reactions} onReact={react} onPause={(paused) => act('set_auction_paused', { p_paused: paused })}
+            onStart={() => act('start_auction')}
+            onBid={(playerId, amount) => act('place_auction_bid', { p_player_id: playerId, p_expected_cr: amount })}
+            onUnsold={() => act('close_auction_lot', { p_force_unsold: true })} />
+        ) : connected && !supabase ? (
           <p className="blank">The auction is not connected. Add VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY to .env.local (or your host’s settings), then restart.</p>
-        ) : !ready ? (
+        ) : connected && !ready ? (
           <p className="blank">Opening the auction room…</p>
-        ) : roomId && userId ? (
-          data ? (
-            <Room data={data} userId={userId} msLeft={msLeft} msToNext={msToNext} busy={busy} onCopy={copy} onExit={exit}
-              onStart={() => act('start_auction')}
-              onBid={(playerId, amount) => act('place_auction_bid', { p_player_id: playerId, p_expected_cr: amount })}
-              onUnsold={() => act('close_auction_lot', { p_force_unsold: true })} />
-          ) : (
-            <div className="blank"><p>Loading your room…</p><button className="quiet" onClick={forgetRoom}>Back to home</button></div>
-          )
+        ) : connected && roomId && userId && !local ? (
+          <div className="blank"><p>Loading your room…</p><button className="quiet" onClick={forgetRoom}>Back to home</button></div>
         ) : (
-          <Home signedIn={!!userId} accountName={name} busy={busy} lastCode={lastCode}
-            onSignIn={signIn} onSubmit={enter} />
+          <Home signedIn={!!userId} offline={!connected} accountName={name} busy={busy} lastCode={lastCode}
+            onSignIn={signIn} onSubmit={enter}
+            onResume={phone.data && phone.data.room.status !== 'completed' ? () => { phone.resume(); openLocal(); } : undefined} />
         )}
       </main>
 

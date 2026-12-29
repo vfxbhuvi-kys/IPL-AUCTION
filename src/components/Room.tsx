@@ -1,46 +1,68 @@
-import { useRef, useState } from 'react';
-import { BID_SECONDS, franchises, nextBid, playerById, RESULT_SECONDS } from '../auction';
+import { useRef, useState, type FormEvent } from 'react';
+import { BID_SECONDS, franchises, jumpBid, JUMPS, nextBid, playerById, RESULT_SECONDS } from '../auction';
 import type { LotPlayer, Member, RoomData } from '../types';
 import { Confetti, Gavel } from './Effects';
 import { Paddle, teamStyle } from './Paddle';
 import { PlayerPhoto } from './PlayerPhoto';
+import { Reactions, UpNext } from './Extras';
+import type { Reaction } from '../useRoom';
+import { useSounds } from '../useSounds';
 import { MyTeam, Rivals } from './Teams';
 
 import { cr, teamOf, total } from '../format';
 
 type Props = {
   data: RoomData; userId: string; msLeft: number | null; msToNext: number | null; busy: boolean;
-  onStart: () => void; onBid: (playerId: string, amount: number) => void;
-  onUnsold: () => void; onCopy: () => void; onExit: () => void;
+  onStart: () => void; onBid: (playerId: string, amount: number, bidderId?: string) => void;
+  onUnsold: () => void; onPause: (paused: boolean) => void;
+  reactions: Reaction[]; onReact: (emoji: string) => void; onCopy: () => void; onExit: () => void; onClose: () => void;
+  /** Set when the auction runs on this one phone, with no internet. */
+  local?: { onAddManager: (name: string, team: string) => void };
 };
 
 export function Room(props: Props) {
   const { data, userId, onCopy, onExit } = props;
   const { room, members } = data;
+  const sound = useSounds(data, props.msLeft);
+  const isHost = room.host_user_id === userId;
+  const close = () => {
+    if (window.confirm(props.local ? 'End this auction and delete it from this phone?' : 'Close the room? Everyone is removed and the auction is deleted.')) props.onClose();
+  };
   return (
-    <>
+    <div className={`room ${room.status}`}>
       <div className="room-bar">
-        <div>
+        <div className="room-title">
           <h1>{room.name}</h1>
           <p>{members.length} of 10 managers. {room.host_user_id === userId ? 'You are the host.' : ''}</p>
         </div>
-        <button className="ticket" onClick={onCopy}>
-          <span>Invite code</span><b>{room.invite_code}</b><span>Copy</span>
-        </button>
-        <button className="quiet" onClick={onExit} title="Your seat is kept. Rejoin with the same code.">Exit to home</button>
+        {!props.local && (
+          <button className="ticket" onClick={onCopy}>
+            <span className="wide">Invite code</span><b>{room.invite_code}</b><span>Copy</span>
+          </button>
+        )}
+        {room.status === 'live' && room.host_user_id === userId && (
+          <button className="control" disabled={props.busy} onClick={() => props.onPause(!room.paused_at)}>{room.paused_at ? '▶' : '⏸'}<span className="wide"> {room.paused_at ? 'Resume' : 'Pause'}</span></button>
+        )}
+        <button className="control" onClick={sound.toggle} aria-pressed={!sound.muted} aria-label={sound.muted ? 'Sound off' : 'Sound on'}>{sound.muted ? '🔇' : '🔊'}<span className="wide"> {sound.muted ? 'Sound off' : 'Sound on'}</span></button>
+        <button className="quiet" onClick={onExit} title={props.local ? 'The auction is saved on this phone.' : 'Your seat is kept. Rejoin with the same code.'}>Exit<span className="wide"> to home</span></button>
+        {isHost && <button className="control danger" disabled={props.busy} onClick={close}>Close room</button>}
       </div>
       {room.status === 'lobby' ? <Lobby {...props} /> : <Floor {...props} />}
-    </>
+    </div>
   );
 }
 
-function Lobby({ data, userId, busy, onStart }: Props) {
+function Lobby({ data, userId, busy, onStart, local }: Props) {
   const { room, members } = data;
   const isHost = room.host_user_id === userId;
   const seated = members.filter((m) => m.franchise_code).length;
   return (
     <section className="lobby">
       <h2>Who’s at the table</h2>
+      {local ? <AddManager data={data} onAdd={local.onAddManager} /> : <a className="whatsapp" target="_blank" rel="noreferrer"
+        href={`https://wa.me/?text=${encodeURIComponent(`Join my cricket auction "${room.name}". Room code: ${room.invite_code}\n${window.location.origin}/?room=${room.invite_code}`)}`}>
+        Invite on WhatsApp
+      </a>}
       <ul className="seats">
         {franchises.map((f) => {
           const member = members.find((m) => m.franchise_code === f.short);
@@ -60,6 +82,29 @@ function Lobby({ data, userId, busy, onStart }: Props) {
   );
 }
 
+function AddManager({ data, onAdd }: { data: RoomData; onAdd: (name: string, team: string) => void }) {
+  const [name, setName] = useState('');
+  const [picked, setPicked] = useState('');
+  const open = franchises.filter((f) => !data.members.some((m) => m.franchise_code === f.short));
+  const team = open.find((f) => f.short === picked) ?? open[0];
+  if (!team) return null;
+  const submit = (event: FormEvent) => {
+    event.preventDefault();
+    if (!name.trim()) return;
+    onAdd(name, team.short);
+    setName('');
+  };
+  return (
+    <form className="add-manager" onSubmit={submit}>
+      <input aria-label="Friend’s name" placeholder="Friend’s name" value={name} maxLength={32} onChange={(e) => setName(e.target.value)} />
+      <select aria-label="Friend’s team" value={team.short} onChange={(e) => setPicked(e.target.value)}>
+        {open.map((f) => <option key={f.short} value={f.short}>{f.name}</option>)}
+      </select>
+      <button className="control" disabled={!name.trim()}>Add manager</button>
+    </form>
+  );
+}
+
 function Floor(props: Props) {
   const { data, userId } = props;
   const { room, players } = data;
@@ -73,8 +118,11 @@ function Floor(props: Props) {
       <div className="floor">
         <MyTeam data={data} userId={userId} />
         <div className="stage">
+          {room.paused_at && <p className="paused" role="status">Auction paused{room.host_user_id === userId ? '' : ' by the host'}</p>}
+          <UpNext data={data} lastPlayer={players.find((p) => p.id === lastLive.current)} />
           {live ? <Lot key={`${live.id}-${live.reauction_count}`} player={live} {...props} />
             : room.status === 'completed' ? <Finished {...props} /> : <Between {...props} lastId={lastLive.current} />}
+          {room.status !== 'completed' && !props.local && <Reactions data={data} reactions={props.reactions} onReact={props.onReact} />}
         </div>
         <Rivals data={data} userId={userId} leaderId={leaderId} />
       </div>
@@ -83,7 +131,7 @@ function Floor(props: Props) {
   );
 }
 
-function Lot({ player, data, userId, msLeft, busy, onBid, onUnsold }: Props & { player: LotPlayer }) {
+function Lot({ player, data, userId, msLeft, busy, onBid, onUnsold, local }: Props & { player: LotPlayer }) {
   const { room, members, players, bids } = data;
   const lotBids = bids
     .filter((b) => b.player_id === player.id && b.round_no === player.reauction_count)
@@ -93,17 +141,21 @@ function Lot({ player, data, userId, msLeft, busy, onBid, onUnsold }: Props & { 
   const price = Number(leader?.amount_cr ?? player.base_price_cr);
   const ask = leader ? nextBid(price) : price;
 
-  const mine = members.find((m) => m.user_id === userId);
-  const myTeam = teamOf(mine);
-  const squad = players.filter((p) => p.sold_to === userId);
   const closed = msLeft === 0;
-  const blocked =
-    !myTeam ? 'You have no franchise' :
+  /** Why this manager cannot bid right now, or an empty string. */
+  const blockedFor = (managerId: string, amount: number) => {
+    const myTeam = teamOf(members.find((m) => m.user_id === managerId));
+    const squad = players.filter((p) => p.sold_to === managerId);
+    return !myTeam ? 'You have no franchise' :
+    room.paused_at ? 'Paused' :
     closed ? 'Bidding closed' :
-    leader?.bidder_user_id === userId ? 'You’re leading' :
+    leader?.bidder_user_id === managerId ? 'You’re leading' :
     squad.length >= room.squad_limit ? 'Squad full' :
     player.is_overseas && squad.filter((p) => p.is_overseas).length >= room.overseas_limit ? 'Overseas limit reached' :
-    Math.round((total(squad) + ask) * 100) > Math.round(Number(room.purse_cr) * 100) ? 'Not enough purse' : '';
+    Math.round((total(squad) + amount) * 100) > Math.round(Number(room.purse_cr) * 100) ? 'Not enough purse' : '';
+  };
+  // One phone is shared by everyone, so each manager gets a button.
+  const bidders = local ? members : members.filter((m) => m.user_id === userId);
   const secondsLeft = msLeft === null ? BID_SECONDS : Math.ceil(msLeft / 1000);
   const fraction = msLeft === null ? 1 : Math.min(1, msLeft / (BID_SECONDS * 1000));
   const leadTeam = teamOf(leaderMember);
@@ -163,11 +215,31 @@ function Lot({ player, data, userId, msLeft, busy, onBid, onUnsold }: Props & { 
         })}
       </ol>
 
-      <div className="actions">
-        <button className="bid" style={myTeam && teamStyle(myTeam)} disabled={busy || !!blocked} onClick={() => onBid(player.id, ask)}>
-          {blocked || <><span>Bid</span> <b>{cr(ask)}</b></>}
-        </button>
-        {room.host_user_id === userId && !leader && <button className="quiet" disabled={busy} onClick={onUnsold}>Skip: mark unsold</button>}
+      <div className={local ? 'actions shared' : 'actions'}>
+        {bidders.map((manager) => {
+          const team = teamOf(manager);
+          const blocked = blockedFor(manager.user_id, ask);
+          return (
+            <div key={manager.user_id} className="bidder" style={team && teamStyle(team)}>
+              {local && <small>{manager.display_name} ({team?.short})</small>}
+              <button className="bid" disabled={busy || !!blocked} onClick={() => onBid(player.id, ask, manager.user_id)}>
+                {blocked || <><span>Bid</span> <b>{cr(ask)}</b></>}
+              </button>
+              <div className="jumps">
+                {JUMPS.map((jump) => {
+                  const amount = jumpBid(price, jump);
+                  return (
+                    <button key={jump} className="jump" disabled={busy || !!blockedFor(manager.user_id, amount)}
+                      onClick={() => onBid(player.id, amount, manager.user_id)}>
+                      <b>+{jump} Cr</b><small>{cr(amount)}</small>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          );
+        })}
+        {room.host_user_id === userId && !leader && <button className="quiet" disabled={busy || !!room.paused_at} onClick={onUnsold}>Skip: mark unsold</button>}
       </div>
 
       {player.actual_sold_price_cr !== null && (
@@ -200,7 +272,7 @@ function Between({ data, msToNext, lastId }: Props & { lastId: string }) {
           <p>{last.status === 'sold' ? `To ${buyer?.display_name} (${buyer?.franchise_code}) for ${cr(Number(last.sold_price_cr))}.` : 'No bids.'}</p>
         </>
       ) : <h2>Ready for the next player</h2>}
-      <p className="hint" role="status">{seconds > 0 ? `Next player in ${seconds}…` : 'Bringing out the next player…'}</p>
+      <p className="hint" role="status">{data.room.paused_at ? 'Paused' : seconds > 0 ? `Next player in ${seconds}…` : 'Bringing out the next player…'}</p>
     </article>
   );
 }

@@ -7,11 +7,11 @@ import { Paddle, teamStyle } from './Paddle';
 export type Entry = { mode: 'create' | 'join'; name: string; team: string; roomName: string; code: string; poolSize: number };
 
 type Props = {
-  signedIn: boolean; accountName: string; busy: boolean; lastCode: string;
+  signedIn: boolean; offline: boolean; onResume?: () => void; accountName: string; busy: boolean; lastCode: string;
   onSignIn: (credentials: Credentials) => Promise<string>; onSubmit: (entry: Entry) => void;
 };
 
-export function Home({ signedIn, accountName, busy, lastCode, onSignIn, onSubmit }: Props) {
+export function Home({ signedIn, offline, onResume, accountName, busy, lastCode, onSignIn, onSubmit }: Props) {
   const [mode, setMode] = useState<Entry['mode']>(lastCode ? 'join' : 'create');
   const [name, setName] = useState(() => localStorage.getItem('auction-display-name') || accountName);
   const [team, setTeam] = useState(() => localStorage.getItem('auction-team') ?? 'CSK');
@@ -20,7 +20,7 @@ export function Home({ signedIn, accountName, busy, lastCode, onSignIn, onSubmit
   const [poolSize, setPoolSize] = useState(50);
   useEffect(() => { setName((current) => current || accountName); }, [accountName]);
   const chosen = franchises.find((f) => f.short === team) ?? franchises[0];
-  const ready = signedIn && !busy && name.trim() && (mode === 'create' || code.length >= 4);
+  const ready = (offline ? mode === 'create' : signedIn) && !busy && name.trim() && (mode === 'create' || code.length >= 4);
 
   const submit = (event: FormEvent) => {
     event.preventDefault();
@@ -36,12 +36,17 @@ export function Home({ signedIn, accountName, busy, lastCode, onSignIn, onSubmit
       </section>
 
       <div className="entry">
-        {!signedIn ? <Account onSignIn={onSignIn} /> : (
+        {onResume && <button type="button" className="control" onClick={onResume}>Resume the auction saved on this phone</button>}
+        {!signedIn && !offline ? <Account onSignIn={onSignIn} /> : (
         <form className="sheet" onSubmit={submit}>
           <div className="switch" role="group" aria-label="Start or join">
             <button type="button" aria-pressed={mode === 'create'} onClick={() => setMode('create')}>Start a room</button>
             <button type="button" aria-pressed={mode === 'join'} onClick={() => setMode('join')}>Join with a code</button>
           </div>
+
+          {offline && <p className="hint" role="status">{mode === 'create'
+            ? 'No internet. Start the room, add your friends and share this phone to bid.'
+            : 'Joining with a code needs internet. To play now, start a room.'}</p>}
 
           <label>Your name
             <input value={name} maxLength={32} onChange={(e) => setName(e.target.value)} autoComplete="nickname" />

@@ -7,7 +7,7 @@ export const teamStyle = (team: Franchise) => ({ '--team': team.color, '--team-i
 export function Paddle({ team, size = 'small' }: { team: Franchise; size?: 'small' | 'large' }) {
   return (
     <span className={`paddle paddle-${size}`} style={teamStyle(team)} aria-hidden="true">
-      <span className="paddle-face">{team.short}</span>
+      <span className="paddle-face"><img src={`/logos/${team.short}.png`} alt="" draggable={false} /></span>
       <span className="paddle-handle" />
     </span>
   );
