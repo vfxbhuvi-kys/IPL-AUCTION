@@ -6,7 +6,7 @@ export const LOCAL_ID = 'local';
 const PURSE = 130;
 const SQUAD_LIMIT = 25;
 const OVERSEAS_LIMIT = 8;
-const MAX_MANAGERS = 10;
+const MAX_MANAGERS = 15;
 
 const iso = (ms: number) => new Date(ms).toISOString();
 const at = (value: string | null) => (value ? Date.parse(value) : 0);
@@ -24,6 +24,18 @@ function member(data: RoomData, name: string, team: string): Member {
 export function addManager(data: RoomData, name: string, team: string): RoomData {
   if (data.room.status !== 'lobby') throw new Error('The auction has already started.');
   return { ...data, members: [...data.members, member(data, name, team)] };
+}
+
+/** A manager picks which of their own team's players to keep. */
+export function setRetained(data: RoomData, userId: string, ids: string[]): RoomData {
+  if (data.room.status !== 'lobby' || !data.room.pool_size) throw new Error('Retentions are closed.');
+  const me = data.members.find((m) => m.user_id === userId);
+  const picked = data.players.filter((p) => ids.includes(p.source_player_id));
+  if (!me || picked.length !== ids.length || picked.some((p) => p.retained_by !== me.franchise_code)) throw new Error('You can only retain your team’s players.');
+  if (paise(picked.reduce((sum, p) => sum + (p.actual_sold_price_cr ?? 0), 0)) > paise(data.room.purse_cr)) throw new Error('Not enough purse remaining.');
+  if (picked.length > data.room.squad_limit) throw new Error('Your squad is full.');
+  if (picked.filter((p) => p.is_overseas).length > data.room.overseas_limit) throw new Error('Overseas player limit reached.');
+  return { ...data, members: data.members.map((m) => (m === me ? { ...m, retained: ids } : m)) };
 }
 
 /** `pool` is already in lot order. */
@@ -62,12 +74,12 @@ export function start(data: RoomData, now: number): RoomData {
   return openLot(ready, ready.players.find((p) => p.status === 'upcoming')!, now);
 }
 
-/** Mirrors start_auction: kept players join their team's manager, and the queue is cut to size. */
+/** Mirrors start_auction: picked players join their team's manager, and the queue is cut to size. */
 function retain(data: RoomData, size: number): RoomData {
   let order = 0;
   const players: LotPlayer[] = [];
   for (const p of data.players) {
-    const owner = data.members.find((m) => m.franchise_code === p.retained_by);
+    const owner = data.members.find((m) => m.franchise_code === p.retained_by && m.retained?.includes(p.source_player_id));
     if (owner) players.push({ ...p, status: 'sold', sold_to: owner.user_id, sold_price_cr: p.actual_sold_price_cr, player_order: 0 });
     else if (order < size) players.push({ ...p, player_order: ++order });
   }

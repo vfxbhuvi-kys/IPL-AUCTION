@@ -32,7 +32,7 @@ export function Home({ signedIn, offline, onResume, accountName, busy, lastCode,
     <div className="home">
       <section className="pitch">
         <h1>Raise your paddle. Build your team.</h1>
-        <p>A private cricket auction for up to 10 friends, each on their own phone or laptop. {allPlayers.length} real IPL players, ₹130 Cr a purse, 7 seconds to answer every bid.</p>
+        <p>A private cricket auction for up to 15 friends, each on their own phone or laptop. {allPlayers.length} real IPL players, ₹130 Cr a purse, 7 seconds to answer every bid.</p>
         <DemoAuction />
       </section>
 
@@ -67,7 +67,7 @@ export function Home({ signedIn, offline, onResume, accountName, busy, lastCode,
               <p className="hint">Players and their order are shuffled for every game.</p>
               <label className="check">
                 <input type="checkbox" checked={retain} onChange={(e) => setRetain(e.target.checked)} />
-                <span>Teams keep their real retained players<small>They join at the start and their salaries come out of the ₹130 Cr. Past teams have none.</small></span>
+                <span>Let managers retain players<small>Before the start, each manager can pick any of their real team’s players, or none. Salaries come out of the ₹130 Cr.</small></span>
               </label>
             </>
           ) : (

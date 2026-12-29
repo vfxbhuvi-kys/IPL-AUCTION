@@ -1,10 +1,10 @@
 // Run with: npm test
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { allPlayers, drawPool, type Player } from '../src/auction';
-import { addManager, bid, newLocalGame, reopen, setPaused, start, tick } from '../src/local';
+import { allPlayers, drawPool, franchises, type Player } from '../src/auction';
+import { addManager, bid, newLocalGame, reopen, setPaused, setRetained, start, tick } from '../src/local';
 import { budgetWarning } from '../src/budget';
-import { replyOrder } from '../src/replyOrder';
+import { coalesce } from '../src/coalesce';
 
 const player = (id: number, extra: Partial<Player> = {}): Player => ({
   id, name: `Player ${id}`, country: 'India', role: 'Batter', base: 2, batting: 'RHB', bowling: '—', overseas: false,
@@ -78,21 +78,6 @@ test('pause holds the clock; a reopened game comes back paused with a full clock
   assert.equal(Date.parse(back.room.bid_deadline!) - Date.parse(back.room.paused_at!), 7000);
 });
 
-test('a slow network still updates the screen, and never goes back to older data', () => {
-  const replies = replyOrder();
-  // A new request goes out every 2 seconds but each takes 3, so a newer one is always waiting.
-  const first = replies.begin();
-  const second = replies.begin();
-  assert.equal(first(), true);
-  const third = replies.begin();
-  assert.equal(third(), true);
-  assert.equal(second(), false); // older than what is on screen
-
-  const before = replies.begin();
-  replies.reset(); // moved to another room
-  assert.equal(before(), false);
-});
-
 test('jump bids add 5 or 10 crore and still respect the purse', () => {
   let g = start(two(), 0);
   const [a, b] = ids(g);
@@ -114,13 +99,17 @@ test('each game draws a different set of players', () => {
   assert.equal(drawPool(allPlayers.length).length, allPlayers.length);
 });
 
-test('real retentions join their team at the start and the queue is cut to size', () => {
+test('only the players a manager picks are retained, and the queue is cut to size', () => {
   const pool = [
     player(1, { how: 'retained', actualTeam: 'CSK', actualSoldPrice: 12 }),
     player(2, { how: 'traded', actualTeam: 'RR', actualSoldPrice: 8 }),
     player(3), player(4),
   ];
-  const g = start(addManager(newLocalGame('Test', 'Asha', 'CSK', pool, 2), 'Ravi', 'MI'), 0);
+  const lobby = addManager(newLocalGame('Test', 'Asha', 'CSK', pool, 2), 'Ravi', 'MI');
+  assert.throws(() => setRetained(lobby, 'local-1', ['2']), /your team/);
+  assert.throws(() => setRetained({ ...lobby, room: { ...lobby.room, purse_cr: 10 } }, 'local-1', ['1']), /purse/);
+  assert.equal(start(lobby, 0).players[0].status, 'live'); // nothing is kept unless picked
+  const g = start(setRetained(lobby, 'local-1', ['1']), 0);
   assert.equal(g.players[0].sold_to, 'local-1');
   assert.equal(g.players[0].sold_price_cr, 12);
   // RR has no manager, so its player is auctioned; player 4 falls outside the queue of two.
@@ -132,4 +121,30 @@ test('warns only when the money cannot fill the squad to 20', () => {
   assert.equal(budgetWarning(0, 130), null);
   assert.equal(budgetWarning(20, 0), null);
   assert.equal(budgetWarning(5, 15)?.need, 15);
+});
+
+test('a burst of changes causes one download now and only one more after it', async () => {
+  let runs = 0, release = () => {};
+  const refresh = coalesce(() => { runs++; return new Promise<void>((done) => { release = done; }); });
+  const first = refresh();
+  const burst = Array.from({ length: 400 }, () => refresh());
+  assert.equal(runs, 1);
+  release(); await first; await new Promise((r) => setTimeout(r));
+  assert.equal(runs, 2); // the change that arrived mid-download is not lost
+  release(); await Promise.all(burst);
+  assert.equal(runs, 2);
+});
+
+test('a failed download does not block the next one', async () => {
+  let runs = 0;
+  const refresh = coalesce(async () => { if (++runs === 1) throw new Error('offline'); });
+  await assert.rejects(refresh(), /offline/);
+  await refresh();
+  assert.equal(runs, 2);
+});
+
+test('all fifteen teams can have a manager', () => {
+  let g = newLocalGame('Test', 'Host', franchises[0].short, [player(1)]);
+  for (const f of franchises.slice(1)) g = addManager(g, f.name, f.short);
+  assert.equal(g.members.length, 15);
 });

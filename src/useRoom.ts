@@ -1,12 +1,14 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { REACTIONS } from './auction';
-import { replyOrder } from './replyOrder';
+import { coalesce } from './coalesce';
 import { supabase } from './supabase';
 import type { Bid, LotPlayer, Member, Room, RoomData } from './types';
 
 export type Reaction = { key: string; userId: string; emoji: string; x: number };
 
-const POLL_MS = 2000; // the clock is only 7 seconds, so a dropped realtime message must not linger
+// Realtime carries the changes; polling is the safety net, and faster only while realtime is down.
+const POLL_LIVE_MS = 5000;
+const POLL_OFFLINE_MS = 2000;
 
 /** Keeps one room in sync (realtime, with polling as a fallback) and drives the auction: closes expired lots and calls the next one. */
 export function useRoom(roomId: string, userId: string, onError: (message: string) => void, onGone: () => void) {
@@ -14,45 +16,58 @@ export function useRoom(roomId: string, userId: string, onError: (message: strin
   const [online, setOnline] = useState(false);
   const [now, setNow] = useState(Date.now());
   const clockOffset = useRef(0);
-  const replies = useRef(replyOrder());
+  const wanted = useRef(roomId);
+  wanted.current = roomId;
+  // The player list is large and only changes when a lot opens or closes, so it is kept between downloads.
+  const squad = useRef<{ key: string; players: LotPlayer[] }>({ key: '', players: [] });
   const lastClose = useRef(0);
   const lastNext = useRef(0);
   const [reactions, setReactions] = useState<Reaction[]>([]);
   const room = useRef<ReturnType<NonNullable<typeof supabase>['channel']>>();
 
-  const refresh = useCallback(async () => {
+  const refresh = useMemo(() => coalesce(async () => {
     if (!supabase || !roomId) return;
-    const isNewer = replies.current.begin();
-    const [room, members, players, bids] = await Promise.all([
+    const [room, members, bids] = await Promise.all([
       supabase.from('auction_rooms').select('*').eq('id', roomId).maybeSingle(),
       supabase.from('room_members').select('*').eq('room_id', roomId).order('joined_at'),
-      supabase.from('auction_players').select('*').eq('room_id', roomId).order('player_order'),
-      supabase.from('auction_bids').select('*').eq('room_id', roomId).order('created_at', { ascending: false }).limit(150),
+      supabase.from('auction_bids').select('id,player_id,bidder_user_id,amount_cr,round_no').eq('room_id', roomId).order('created_at', { ascending: false }).limit(60),
     ]);
-    const failed = room.error || members.error || players.error || bids.error;
+    const failed = room.error || members.error || bids.error;
     if (failed) throw new Error(failed.message);
-    if (!isNewer()) return;
+    if (wanted.current !== roomId) return;
     if (!room.data) { onGone(); return; }
+    const { status, current_player_id, next_lot_at } = room.data as Room;
+    const key = [roomId, status, current_player_id, next_lot_at, members.data!.length].join('|');
+    if (squad.current.key !== key) {
+      const players = await supabase.from('auction_players').select('*').eq('room_id', roomId).order('player_order');
+      if (players.error) throw new Error(players.error.message);
+      if (wanted.current !== roomId) return;
+      squad.current = { key, players: players.data as LotPlayer[] };
+    }
     setData({
       room: room.data as Room,
       members: members.data as Member[],
-      players: players.data as LotPlayer[],
+      players: squad.current.players,
       bids: bids.data as Bid[],
     });
-  }, [roomId, onGone]);
+  }), [roomId, onGone]);
 
   useEffect(() => {
     setData(null);
-    replies.current.reset();
+    squad.current = { key: '', players: [] };
     if (!supabase || !roomId || !userId) return;
     const client = supabase;
     const sync = () => { refresh().catch(() => {}); };
     refresh().catch((e: Error) => onError(e.message));
 
-    const sent = Date.now();
-    client.rpc('server_now').then(({ data: serverTime }) => {
-      if (serverTime) clockOffset.current = new Date(serverTime as string).getTime() - (sent + Date.now()) / 2;
-    });
+    const syncClock = (tries: number) => {
+      const sent = Date.now();
+      client.rpc('server_now').then(({ data: serverTime }) => {
+        if (serverTime) clockOffset.current = new Date(serverTime as string).getTime() - (sent + Date.now()) / 2;
+        else if (tries > 1) window.setTimeout(() => syncClock(tries - 1), 2000);
+      });
+    };
+    syncClock(3);
 
     const channel = client.channel(`auction-${roomId}`, { config: { broadcast: { self: true } } });
     room.current = channel;
@@ -63,23 +78,31 @@ export function useRoom(roomId: string, userId: string, onError: (message: strin
       window.setTimeout(() => setReactions((list) => list.filter((r) => r.key !== reaction.key)), 2500);
     });
     channel.on('broadcast', { event: 'closed' }, sync);
-    for (const table of ['auction_rooms', 'room_members', 'auction_players', 'auction_bids']) {
+    // Every bid, sale and new lot also updates the room row, so players and bids need no subscription.
+    for (const table of ['auction_rooms', 'room_members']) {
       const column = table === 'auction_rooms' ? 'id' : 'room_id';
       channel.on('postgres_changes', { event: '*', schema: 'public', table, filter: `${column}=eq.${roomId}` }, sync);
     }
+    let live = false;
     channel.subscribe((status) => {
+      live = status === 'SUBSCRIBED';
       setOnline(status === 'SUBSCRIBED');
       if (status === 'SUBSCRIBED') sync();
     });
-    // Do not stack up requests on a slow network. One stuck for 10 seconds no longer holds up the next.
-    let waitingSince = 0;
+    let lastPoll = Date.now();
     const poll = window.setInterval(() => {
-      if (Date.now() - waitingSince < 10000) return;
-      waitingSince = Date.now();
-      refresh().catch(() => {}).finally(() => { waitingSince = 0; });
-    }, POLL_MS);
+      if (document.hidden || Date.now() - lastPoll < (live ? POLL_LIVE_MS : POLL_OFFLINE_MS)) return;
+      lastPoll = Date.now();
+      sync();
+    }, 1000);
+    // A phone coming back from the lock screen catches up at once.
+    const wake = () => { if (!document.hidden) sync(); };
+    document.addEventListener('visibilitychange', wake);
+    window.addEventListener('online', wake);
     return () => {
       window.clearInterval(poll);
+      document.removeEventListener('visibilitychange', wake);
+      window.removeEventListener('online', wake);
       client.removeChannel(channel);
       room.current = undefined;
       setReactions([]);
@@ -97,17 +120,21 @@ export function useRoom(roomId: string, userId: string, onError: (message: strin
   const paused = data?.room.paused_at ? new Date(data.room.paused_at).getTime() : null;
   const msLeft = deadline === null ? null : Math.max(0, deadline - (paused ?? now + clockOffset.current));
 
+  // Phones other than the host's wait their turn, so ten of them do not all make the same call.
+  const turn = data ? data.members.filter((m) => m.user_id !== data.room.host_user_id).findIndex((m) => m.user_id === userId) : 0;
+  const patience = 2500 + Math.max(0, turn) * 1200;
+
   // The host settles an expired lot immediately; everyone else steps in if the host is away.
   useEffect(() => {
     if (!supabase || !data || msLeft !== 0 || data.room.status !== 'live' || data.room.paused_at) return;
     const isHost = data.room.host_user_id === userId;
-    if (!isHost && now + clockOffset.current - deadline! < 3000) return;
+    if (!isHost && now + clockOffset.current - deadline! < patience) return;
     if (now - lastClose.current < 2000) return;
     lastClose.current = now;
     // A failure here means someone else closed it first; the refresh shows the result.
     supabase.rpc('close_auction_lot', { p_room_id: data.room.id, p_force_unsold: false })
       .then(() => refresh().catch(() => {}));
-  }, [now, msLeft, deadline, data, userId, refresh]);
+  }, [now, msLeft, deadline, data, userId, refresh, patience]);
 
   const nextAt = data?.room.next_lot_at ? new Date(data.room.next_lot_at).getTime() : null;
   const msToNext = nextAt === null ? null : Math.max(0, nextAt - (paused ?? now + clockOffset.current));
@@ -116,11 +143,11 @@ export function useRoom(roomId: string, userId: string, onError: (message: strin
   useEffect(() => {
     if (!supabase || !data || data.room.status !== 'live' || data.room.current_player_id || data.room.paused_at || msToNext !== 0) return;
     const isHost = data.room.host_user_id === userId;
-    if (!isHost && now + clockOffset.current - nextAt! < 2000) return;
+    if (!isHost && now + clockOffset.current - nextAt! < patience) return;
     if (now - lastNext.current < 2000) return;
     lastNext.current = now;
     supabase.rpc('next_auction_lot', { p_room_id: data.room.id }).then(() => refresh().catch(() => {}));
-  }, [now, msToNext, nextAt, data, userId, refresh]);
+  }, [now, msToNext, nextAt, data, userId, refresh, patience]);
 
   const react = useCallback((emoji: string) => {
     void room.current?.send({ type: 'broadcast', event: 'react', payload: { emoji, userId } });

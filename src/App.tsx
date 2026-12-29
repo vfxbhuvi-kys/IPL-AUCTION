@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { drawPool, keptBy, withReserves } from './auction';
 import { Home, type Entry } from './components/Home';
 import { Room } from './components/Room';
-import { addManager, bid, closeLot, LOCAL_ID, newLocalGame, setPaused, start } from './local';
+import { addManager, bid, closeLot, LOCAL_ID, newLocalGame, setPaused, setRetained, start } from './local';
 import { supabase } from './supabase';
 import { useAuth } from './useAuth';
 import { useConnection } from './useConnection';
@@ -145,12 +145,14 @@ export default function App() {
             onClose={() => { phone.close(); forgetRoom(); }} onCopy={() => {}} onExit={exit} reactions={[]} onReact={() => {}}
             onPause={(paused) => phone.change((game, now) => setPaused(game, paused, now))}
             onStart={() => phone.change(start)}
+            onRetain={(memberId, ids) => phone.change((game) => setRetained(game, memberId, ids))}
             onBid={(playerId, amount, bidder) => phone.change((game, now) => bid(game, bidder!, playerId, amount, now))}
             onUnsold={() => phone.change((game, now) => closeLot(game, now, true))} />
         ) : !local && roomId && userId && data ? (
           <Room data={data} userId={userId} msLeft={msLeft} msToNext={msToNext} busy={busy} onClose={closeRoom} onCopy={copy} onExit={exit}
             reactions={reactions} onReact={react} onPause={(paused) => act('set_auction_paused', { p_paused: paused })}
             onStart={() => act('start_auction')}
+            onRetain={(_, ids) => act('set_my_retentions', { p_ids: ids })}
             onBid={(playerId, amount) => act('place_auction_bid', { p_player_id: playerId, p_expected_cr: amount })}
             onUnsold={() => act('close_auction_lot', { p_force_unsold: true })} />
         ) : connected && !supabase ? (

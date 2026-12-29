@@ -6,7 +6,7 @@ A friends-only IPL-style fantasy auction built with React, TypeScript, Vite and 
 
 - Private rooms with 4-character invite codes (letters and numbers).
 - Username and password accounts through Supabase Auth.
-- Up to 10 managers per room, with one unique franchise per manager.
+- Up to 15 managers per room, with one unique franchise per manager.
 - Host-only auction start and lot controls; at least two managers are required to start.
 - Realtime room, member, player and bid updates across devices.
 - Jump bids of +₹5 Cr and +₹10 Cr beside the normal bid.
@@ -16,8 +16,9 @@ A friends-only IPL-style fantasy auction built with React, TypeScript, Vite and 
 - Host pause and resume, sounds with a mute button, WhatsApp invite links, an "up next" set banner and emoji reactions.
 - 7-second bid timer that starts as each player appears and resets after each accepted bid.
 - Sold, unsold and next player happen automatically.
-- Optional real retentions (on by default): each current team starts with the players it retained or traded for, paid out of the ₹130 Cr purse. The data is in `src/players.json` (`how`, `actualTeam`).
+- Optional retentions (on by default): before the start each manager picks which of their real team’s players to keep, paid out of the ₹130 Cr purse. The data is in `src/players.json` (`how`, `actualTeam`).
 - A warning when a manager is spending too fast to reach 20 players.
+- Managers can join after the auction has started, with a full purse.
 - Every game draws a new, shuffled set of players, skipping the ones from your last game where it can.
 - Lots run in sets: batters, fast bowlers, keepers, all-rounders, spinners.
 - Player photos from Wikimedia Commons with credits (`node scripts/fetch-photos.cjs` rebuilds the list).

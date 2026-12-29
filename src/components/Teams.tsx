@@ -33,7 +33,7 @@ export function MyTeam({ data, userId }: { data: RoomData; userId: string }) {
         return (
           <section key={role}>
             <h4>{label} <span>{group.length}</span></h4>
-            <ul>{group.map((p) => <li key={p.id}><span>{p.player_name}{p.retained_by && <small> retained</small>}</span><span>{cr(Number(p.sold_price_cr))}</span></li>)}</ul>
+            <ul>{group.map((p) => <li key={p.id}><span>{p.player_name}{p.player_order === 0 && <small> retained</small>}</span><span>{cr(Number(p.sold_price_cr))}</span></li>)}</ul>
           </section>
         );
       })}

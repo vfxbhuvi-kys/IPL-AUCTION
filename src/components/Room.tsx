@@ -14,7 +14,7 @@ import { cr, teamOf, total } from '../format';
 
 type Props = {
   data: RoomData; userId: string; msLeft: number | null; msToNext: number | null; busy: boolean;
-  onStart: () => void; onBid: (playerId: string, amount: number, bidderId?: string) => void;
+  onStart: () => void; onRetain: (memberId: string, ids: string[]) => void; onBid: (playerId: string, amount: number, bidderId?: string) => void;
   onUnsold: () => void; onPause: (paused: boolean) => void;
   reactions: Reaction[]; onReact: (emoji: string) => void; onCopy: () => void; onExit: () => void; onClose: () => void;
   /** Set when the auction runs on this one phone, with no internet. */
@@ -34,7 +34,7 @@ export function Room(props: Props) {
       <div className="room-bar">
         <div className="room-title">
           <h1>{room.name}</h1>
-          <p>{members.length} of 10 managers. {room.host_user_id === userId ? 'You are the host.' : ''}</p>
+          <p>{members.length} of 15 managers. {room.host_user_id === userId ? 'You are the host.' : ''}</p>
         </div>
         {!props.local && (
           <button className="ticket" onClick={onCopy}>
@@ -53,7 +53,7 @@ export function Room(props: Props) {
   );
 }
 
-function Lobby({ data, userId, busy, onStart, local }: Props) {
+function Lobby({ data, userId, busy, onStart, onRetain, local }: Props) {
   const { room, members } = data;
   const isHost = room.host_user_id === userId;
   const seated = members.filter((m) => m.franchise_code).length;
@@ -76,10 +76,47 @@ function Lobby({ data, userId, busy, onStart, local }: Props) {
           );
         })}
       </ul>
+      {room.pool_size && members.filter((m) => local || m.user_id === userId).map((m) => (
+        <Retain key={m.user_id} data={data} member={m} busy={busy} onRetain={onRetain} />
+      ))}
       {isHost
         ? <button className="primary" disabled={busy || seated < 2} onClick={onStart}>{seated < 2 ? 'Waiting for one more manager' : 'Start the auction'}</button>
         : <p className="hint">The host starts the auction once everyone is in.</p>}
     </section>
+  );
+}
+
+/** The manager's own list: tick the players to keep, or none. */
+function Retain({ data, member, busy, onRetain }: { data: RoomData; member: Member; busy: boolean; onRetain: Props['onRetain'] }) {
+  const { room, players } = data;
+  const mine = players.filter((p) => p.retained_by === member.franchise_code)
+    .sort((a, b) => Number(b.actual_sold_price_cr) - Number(a.actual_sold_price_cr));
+  const picked = member.retained ?? [];
+  const chosen = mine.filter((p) => picked.includes(p.source_player_id));
+  const left = Number(room.purse_cr) - chosen.reduce((sum, p) => sum + Number(p.actual_sold_price_cr), 0);
+  const overseas = chosen.filter((p) => p.is_overseas).length;
+  return (
+    <details className="retain">
+      <summary>{member.display_name}: retain players ({chosen.length} picked, {cr(left)} left)</summary>
+      {mine.length === 0 ? <p>Past teams have no players to retain.</p> : (
+        <ul>
+          {mine.map((p) => {
+            const on = picked.includes(p.source_player_id);
+            const blocked = !on && (Number(p.actual_sold_price_cr) > left + 0.001 || chosen.length >= room.squad_limit || (p.is_overseas && overseas >= room.overseas_limit));
+            return (
+              <li key={p.id}>
+                <label>
+                  <input type="checkbox" checked={on} disabled={busy || blocked}
+                    onChange={() => onRetain(member.user_id, on ? picked.filter((id) => id !== p.source_player_id) : [...picked, p.source_player_id])} />
+                  <span>{p.player_name}{p.is_overseas && ' (overseas)'}</span>
+                  <b>{cr(Number(p.actual_sold_price_cr))}</b>
+                </label>
+              </li>
+            );
+          })}
+        </ul>
+      )}
+    </details>
   );
 }
 

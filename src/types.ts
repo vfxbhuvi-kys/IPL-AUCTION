@@ -5,7 +5,7 @@ export type Room = {
   pool_size?: number | null;
   current_player_id: string | null; bid_deadline: string | null; next_lot_at: string | null; paused_at: string | null;
 };
-export type Member = { room_id: string; user_id: string; display_name: string; franchise_code: string | null };
+export type Member = { room_id: string; user_id: string; display_name: string; franchise_code: string | null; retained?: string[] };
 export type LotPlayer = {
   id: string; source_player_id: string; player_name: string; country: string; role: string; base_price_cr: number; is_overseas: boolean;
   batting: string; bowling: string; status: 'upcoming' | 'live' | 'sold' | 'unsold';
