@@ -88,7 +88,7 @@ function openLot(data: RoomData, player: LotPlayer, now: number): RoomData {
     ...data,
     room: { ...data.room, status: 'live', current_player_id: player.id, bid_deadline: iso(now + BID_SECONDS * 1000), next_lot_at: null },
     players: data.players.map((p) => p.id !== player.id ? p
-      : { ...p, status: 'live', reauction_count: p.status === 'unsold' ? 1 : p.reauction_count }),
+      : { ...p, status: 'live' }),
   };
 }
 
@@ -161,26 +161,19 @@ export function closeLot(data: RoomData, now: number, force = false): RoomData {
 export function pickNext(data: RoomData, playerId: string): RoomData {
   if (data.room.status !== 'live') throw new Error('The auction is not running.');
   const picked = data.players.find((p) => p.id === playerId);
-  if (!picked || !(picked.status === 'upcoming' || (picked.status === 'unsold' && picked.reauction_count === 0))) {
-    throw new Error('That player is not waiting to be auctioned.');
-  }
-  const queue = data.players.filter((p) => p.status === 'upcoming' || p === picked).sort((a, b) => a.player_order - b.player_order);
+  if (picked?.status !== 'upcoming') throw new Error('That player is not waiting to be auctioned.');
+  const queue = data.players.filter((p) => p.status === 'upcoming').sort((a, b) => a.player_order - b.player_order);
   const order = new Map([picked, ...queue.filter((p) => p !== picked)].map((p, i) => [p.id, queue[i].player_order]));
   return {
     ...data,
     players: data.players
-      .map((p): LotPlayer => !order.has(p.id) ? p : {
-        ...p, player_order: order.get(p.id)!,
-        // A picked unsold player is queued again, as their one second chance.
-        ...(p.status === 'unsold' ? { status: 'upcoming', reauction_count: 1 } : {}),
-      })
+      .map((p) => (order.has(p.id) ? { ...p, player_order: order.get(p.id)! } : p))
       .sort((a, b) => a.player_order - b.player_order),
   };
 }
 
 function nextLot(data: RoomData, now: number): RoomData {
-  const next = data.players.find((p) => p.status === 'upcoming')
-    ?? data.players.find((p) => p.status === 'unsold' && p.reauction_count === 0);
+  const next = data.players.find((p) => p.status === 'upcoming');
   if (next) return openLot(data, next, now);
   return { ...data, room: { ...data.room, status: 'completed', next_lot_at: null } };
 }

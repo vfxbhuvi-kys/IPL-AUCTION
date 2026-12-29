@@ -3,6 +3,8 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { allPlayers, drawPool, franchises, type Player } from '../src/auction';
 import { addManager, bid, changeTeam, newLocalGame, pickNext, removeManager, reopen, setPaused, setRetained, start, tick } from '../src/local';
+import { awards } from '../src/awards';
+import { cr } from '../src/format';
 import { budgetWarning } from '../src/budget';
 import { coalesce } from '../src/coalesce';
 
@@ -47,13 +49,11 @@ test('sells to the leader, waits 3 seconds, then brings the next player', () => 
   assert.equal(g.players[1].status, 'live');
 });
 
-test('unsold players come back once, then the auction ends', () => {
+test('an unsold player never comes back, and the auction ends after the last lot', () => {
   let g = start(two([player(1)]), 0);
   g = tick(g, 7000);
   assert.equal(g.players[0].status, 'unsold');
   g = tick(g, 10000);
-  assert.equal(g.players[0].reauction_count, 1);
-  g = tick(tick(g, 17000), 20000);
   assert.equal(g.room.status, 'completed');
 });
 
@@ -97,6 +97,19 @@ test('each game draws a different set of players', () => {
   assert.equal(next.length, 50);
   assert.ok(next.every((p) => !first.some((q) => q.id === p.id)));
   assert.equal(drawPool(allPlayers.length).length, allPlayers.length);
+});
+
+test('a quarter of every draw opens in lakhs, and those prices read as lakhs', () => {
+  for (const size of [20, 50, 100, 200]) {
+    const drawn = drawPool(size);
+    const lakhs = drawn.filter((p) => p.base < 1).length;
+    assert.equal(drawn.length, size);
+    assert.ok(lakhs >= Math.round(size / 4), `${lakhs} of ${size}`);
+  }
+  assert.equal(cr(0.3), '₹30 Lakh');
+  assert.equal(cr(0.95), '₹95 Lakh');
+  assert.equal(cr(1), '₹1.00 Cr');
+  assert.equal(cr(0), '₹0.00 Cr');
 });
 
 test('only the players a manager picks are retained, and the queue is cut to size', () => {
@@ -184,16 +197,28 @@ test('the host picks who comes next, and the others keep their order', () => {
   assert.equal(g.room.current_player_id, 'lot-4');
 });
 
-test('a picked unsold player returns ahead of the queue, and only once', () => {
-  let g = start(two([player(1), player(2), player(3)]), 0);
-  g = tick(tick(g, 7000), 10000); // lot-1 unsold, lot-2 live
-  g = pickNext(g, 'lot-1');
-  g = tick(tick(g, 17000), 20000);
-  assert.equal(g.room.current_player_id, 'lot-1');
-  assert.equal(g.players.find((p) => p.id === 'lot-1')!.reauction_count, 1);
-  g = tick(tick(g, 27000), 30000); // unsold again, on to lot-3
-  assert.equal(g.room.current_player_id, 'lot-3');
+test('an unsold player cannot be picked again', () => {
+  const g = tick(tick(start(two([player(1), player(2), player(3)]), 0), 7000), 10000);
   assert.throws(() => pickNext(g, 'lot-1'), /waiting/);
+});
+
+test('awards name the best players in each squad, and the best eleven wins', () => {
+  const form = (runs: number, wickets: number) => ({ matches: 10, runs, strikeRate: 140, wickets, economy: wickets ? 9 : 0 });
+  const stats = new Map([
+    player(1, { form: form(500, 0) }), player(2, { form: form(0, 20), role: 'Bowler' }),
+    player(3, { form: form(200, 8), role: 'All-rounder' }), player(4, { form: null }),
+  ].map((p) => [String(p.id), p]));
+  const g = two([player(1), player(2), player(3), player(4)]);
+  const sold = (owners: string[]) => ({ ...g, players: g.players.map((p, i) => ({ ...p, status: 'sold' as const, sold_to: owners[i], sold_price_cr: 2, role: stats.get(p.source_player_id)!.role })) });
+  const result = awards(sold(['local-1', 'local-2', 'local-2', 'local-1']), stats);
+  assert.deepEqual(result.teams.map((t) => [t.member.user_id, t.points]), [['local-2', 900], ['local-1', 500]]);
+  const [second, first] = result.teams;
+  assert.equal(second.batter!.player.id, 'lot-3');
+  assert.equal(second.bowler!.player.id, 'lot-2');
+  assert.equal(second.allRounder!.player.id, 'lot-3');
+  assert.equal(second.best!.player.id, 'lot-2');
+  assert.equal(first.bowler, undefined);
+  assert.equal(result.best!.player.id, 'lot-1'); // 500 points, level with lot-2 and listed first
 });
 
 test('a manager can retain eight players but not nine', () => {

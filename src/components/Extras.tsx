@@ -8,8 +8,7 @@ export function UpNext({ data, lastPlayer }: { data: RoomData; lastPlayer?: LotP
   const live = data.players.find((p) => p.id === data.room.current_player_id);
   const upcoming = data.players.filter((p) => p.status === 'upcoming');
   const queue = live ? [live, ...upcoming] : upcoming;
-  if (data.room.status !== 'live') return null;
-  if (queue.length === 0 || (live && live.reauction_count > 0)) return <p className="upnext">Unsold players are back for one more try</p>;
+  if (data.room.status !== 'live' || queue.length === 0) return null;
 
   const set = (p: LotPlayer) => setName(p.role, p.bowling);
   const now = set(queue[0]);

@@ -455,3 +455,10 @@ select { width: 100%; padding: 12px 14px; border: 2px solid var(--line); border-
   .lot > header, .lot details, .profile .form { display: none; }
   .lot .showcase .portrait { height: 170px; border-radius: 22px 22px 0 0; }
 }
+
+.awards { display: grid; gap: 10px; text-align: left; justify-self: stretch; }
+.awards ol { display: grid; gap: 8px; }
+.awards li { border-left: 6px solid var(--team, var(--rope)); border-radius: 10px; padding: 8px 10px; background: #00000010; }
+.awards header { display: flex; justify-content: space-between; gap: 10px; }
+.awards dl div { display: flex; justify-content: space-between; gap: 10px; font-size: 14px; }
+.awards dd { text-align: right; }

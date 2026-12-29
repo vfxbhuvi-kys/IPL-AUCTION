@@ -41,15 +41,25 @@ function shuffled<T>(list: T[], random: () => number) {
   return out;
 }
 
+/** The share of every draw that opens in lakhs (a base price under one crore). */
+const LAKH_SHARE = 0.25;
+
 /**
  * A new draw for every game. It picks from a wider group of the best-paid players,
- * taking those who were not in the last game first.
+ * taking those who were not in the last game first. Lakh-priced players have their own
+ * group, as they would rarely make the best-paid list.
  */
 export function drawPool(size: number, lastGame: Set<number> = new Set(), random: () => number = Math.random) {
-  const candidates = allPlayers.slice(0, Math.ceil(size * 2.4));
-  const fresh = shuffled(candidates.filter((p) => !lastGame.has(p.id)), random);
-  const repeat = shuffled(candidates.filter((p) => lastGame.has(p.id)), random);
-  return auctionOrder(shuffled([...fresh, ...repeat].slice(0, size), random), random);
+  const lakh = allPlayers.filter((p) => p.base < 1);
+  const crore = allPlayers.filter((p) => p.base >= 1);
+  const lakhCount = Math.min(lakh.length, Math.max(Math.round(size * LAKH_SHARE), size - crore.length));
+  const pick = (group: Player[], count: number) => {
+    const candidates = group.slice(0, Math.ceil(count * 2.4));
+    const fresh = shuffled(candidates.filter((p) => !lastGame.has(p.id)), random);
+    const repeat = shuffled(candidates.filter((p) => lastGame.has(p.id)), random);
+    return [...fresh, ...repeat].slice(0, count);
+  };
+  return auctionOrder(shuffled([...pick(lakh, lakhCount), ...pick(crore, size - lakhCount)], random), random);
 }
 
 /** The team that kept or traded for this player before the real auction. */

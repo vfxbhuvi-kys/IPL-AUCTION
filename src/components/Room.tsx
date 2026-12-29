@@ -1,4 +1,5 @@
 import { useRef, useState, type FormEvent } from 'react';
+import { awards, TEAM_SIZE, type Scored } from '../awards';
 import { BID_SECONDS, franchises, jumpBid, JUMPS, nextBid, playerById, RESULT_SECONDS } from '../auction';
 import type { LotPlayer, Member, RoomData } from '../types';
 import { Confetti, Gavel } from './Effects';
@@ -221,7 +222,7 @@ function Lot({ player, data, userId, msLeft, busy, onBid, onUnsold, local }: Pro
   return (
     <article className="lot">
       <header>
-        <span>Lot {player.player_order} of {players.filter((p) => p.player_order > 0).length}{player.reauction_count > 0 && ', second time round'}</span>
+        <span>Lot {player.player_order} of {players.filter((p) => p.player_order > 0).length}</span>
         <span>{player.role}, {player.country}{player.is_overseas && ' (overseas)'}</span>
       </header>
 
@@ -338,6 +339,38 @@ function Between({ data, msToNext, lastId }: Props & { lastId: string }) {
   );
 }
 
+function Awards({ data }: { data: RoomData }) {
+  const { teams, best } = awards(data);
+  if (!best) return null;
+  const owner = data.members.find((m) => m.user_id === best.player.sold_to);
+  const line = (label: string, pick: Scored | undefined, points: number | undefined) => (
+    <div><dt>{label}</dt><dd>{pick ? <>{pick.player.player_name} <small>{points}</small></> : '–'}</dd></div>
+  );
+  return (
+    <section className="awards">
+      <h3>Winner: {teams[0].member.display_name} ({teams[0].member.franchise_code})</h3>
+      <p>Best player of the auction: <b>{best.player.player_name}</b>, {best.points} points ({owner?.franchise_code}).</p>
+      <ol>
+        {teams.map((t) => {
+          const team = teamOf(t.member);
+          return (
+            <li key={t.member.user_id} style={team && teamStyle(team)}>
+              <header><b>{t.member.display_name} ({t.member.franchise_code})</b><span>{t.points} points</span></header>
+              <dl>
+                {line('Best batter', t.batter, t.batter?.batting)}
+                {line('Best bowler', t.bowler, t.bowler?.bowling)}
+                {line('Best all-rounder', t.allRounder, t.allRounder?.points)}
+                {line('Best overall', t.best, t.best?.points)}
+              </dl>
+            </li>
+          );
+        })}
+      </ol>
+      <small>Points come from IPL 2026: runs weighted by strike rate, plus 25 a wicket weighted by economy. A team’s total is its best {TEAM_SIZE} players. Players who did not play in IPL 2026 score 0.</small>
+    </section>
+  );
+}
+
 function Finished({ data }: Props) {
   const sold = data.players.filter((p) => p.status === 'sold');
   const exportCsv = () => {
@@ -357,6 +390,7 @@ function Finished({ data }: Props) {
     <article className="lot result">
       <h2>That’s the auction</h2>
       <p>{sold.length} players sold for {cr(total(sold))}.</p>
+      <Awards data={data} />
       <button className="primary" onClick={exportCsv}>Download results (CSV)</button>
     </article>
   );
@@ -368,7 +402,7 @@ function Catalogue({ data, busy, onPickNext }: { data: RoomData; busy: boolean; 
   const [search, setSearch] = useState('');
   const [role, setRole] = useState('All');
   const query = search.trim().toLowerCase();
-  const waiting = data.players.filter((p) => p.status === 'upcoming' || (p.status === 'unsold' && p.reauction_count === 0));
+  const waiting = data.players.filter((p) => p.status === 'upcoming');
   const next = data.players.filter((p) => p.status === 'upcoming').sort((a, b) => a.player_order - b.player_order)[0];
   const shown = waiting.filter((p) => (role === 'All' || p.role === role) && `${p.player_name} ${p.country}`.toLowerCase().includes(query));
   return (
@@ -382,7 +416,7 @@ function Catalogue({ data, busy, onPickNext }: { data: RoomData; busy: boolean; 
         {shown.map((p) => (
           <li key={p.id}>
             <PlayerPhoto player={p} />
-            <span><b>{p.player_name}</b><small>{p.country}, {p.role}{(p.status === 'unsold' || p.reauction_count > 0) && ', returning'}</small></span>
+            <span><b>{p.player_name}</b><small>{p.country}, {p.role}</small></span>
             <span>{cr(p.base_price_cr)}</span>
             {onPickNext && <button type="button" className="pick" disabled={busy || p.id === next?.id}
               aria-label={`Bid on ${p.player_name} next`} onClick={() => onPickNext(p.id)}>{p.id === next?.id ? 'Up next' : 'Bid next'}</button>}
