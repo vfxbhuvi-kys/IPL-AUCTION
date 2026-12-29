@@ -41,7 +41,11 @@ export function MyTeam({ data, userId }: { data: RoomData; userId: string }) {
   );
 }
 
-export function Rivals({ data, userId, leaderId }: { data: RoomData; userId: string; leaderId?: string }) {
+export function Rivals({ data, userId, leaderId, onKick, busy }: {
+  data: RoomData; userId: string; leaderId?: string;
+  /** Given to the host while the match runs. */
+  onKick?: (memberId: string) => void; busy?: boolean;
+}) {
   const others = data.members.filter((m) => m.user_id !== userId && teamOf(m));
   return (
     <aside className="panel rivals">
@@ -58,6 +62,9 @@ export function Rivals({ data, userId, leaderId }: { data: RoomData; userId: str
               <strong>{cr(left)}</strong>
             </div>
             <span className="meter"><i style={{ width: `${percent}%` }} /></span>
+            {onKick && <button type="button" className="kick" disabled={busy} onClick={() => {
+              if (window.confirm(`Remove ${member.display_name}? Their players go back into the auction and they cannot rejoin this room.`)) onKick(member.user_id);
+            }}>Remove {member.display_name}</button>}
             {squad.length === 0 ? <p className="empty">No players yet.</p> : (
               <ul>{squad.map((p) => <li key={p.id}><span>{p.player_name}</span><span>{cr(Number(p.sold_price_cr))}</span></li>)}</ul>
             )}

@@ -16,8 +16,9 @@ A friends-only IPL-style fantasy auction built with React, TypeScript, Vite and 
 - Host pause and resume, sounds with a mute button, WhatsApp invite links, an "up next" set banner and emoji reactions.
 - 7-second bid timer that starts as each player appears and resets after each accepted bid.
 - Sold, unsold and next player happen automatically.
-- Optional retentions (on by default): before the start each manager picks which of their real team’s players to keep, paid out of the ₹130 Cr purse. The data is in `src/players.json` (`how`, `actualTeam`).
+- Optional retentions (on by default): before the start each manager picks up to 8 of their real team’s players to keep, paid out of the ₹130 Cr purse. The data is in `src/players.json` (`how`, `actualTeam`).
 - A warning when a manager is spending too fast to reach 20 players.
+- A host can show their auction, with their name, in the "Open auctions" list on the home page.
 - The host can remove a manager; that manager's players return to the auction and they cannot rejoin the room.
 - In the lobby a manager can switch to any free team.
 - Managers can join after the auction has started, with a full purse.

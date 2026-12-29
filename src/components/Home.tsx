@@ -2,9 +2,10 @@ import { useEffect, useState, type FormEvent } from 'react';
 import { allPlayers, franchises } from '../auction';
 import type { Credentials } from '../useAuth';
 import { DemoAuction } from './Effects';
+import { OpenRooms } from './OpenRooms';
 import { Paddle, teamStyle } from './Paddle';
 
-export type Entry = { mode: 'create' | 'join'; name: string; team: string; roomName: string; code: string; poolSize: number; retain: boolean };
+export type Entry = { mode: 'create' | 'join'; name: string; team: string; roomName: string; code: string; poolSize: number; retain: boolean; listed: boolean };
 
 type Props = {
   signedIn: boolean; offline: boolean; onResume?: () => void; accountName: string; busy: boolean; lastCode: string;
@@ -19,13 +20,14 @@ export function Home({ signedIn, offline, onResume, accountName, busy, lastCode,
   const [code, setCode] = useState(lastCode);
   const [poolSize, setPoolSize] = useState(50);
   const [retain, setRetain] = useState(true);
+  const [listed, setListed] = useState(true);
   useEffect(() => { setName((current) => current || accountName); }, [accountName]);
   const chosen = franchises.find((f) => f.short === team) ?? franchises[0];
   const ready = (offline ? mode === 'create' : signedIn) && !busy && name.trim() && (mode === 'create' || code.length >= 4);
 
   const submit = (event: FormEvent) => {
     event.preventDefault();
-    if (ready) onSubmit({ mode, name: name.trim(), team: chosen.short, roomName, code, poolSize, retain });
+    if (ready) onSubmit({ mode, name: name.trim(), team: chosen.short, roomName, code, poolSize, retain, listed });
   };
 
   return (
@@ -38,6 +40,11 @@ export function Home({ signedIn, offline, onResume, accountName, busy, lastCode,
 
       <div className="entry">
         {onResume && <button type="button" className="control" onClick={onResume}>Resume the auction saved on this phone</button>}
+        {signedIn && !offline && <OpenRooms onPick={(picked) => {
+          setMode('join');
+          setCode(picked);
+          document.querySelector('form.sheet')?.scrollIntoView({ behavior: 'smooth' });
+        }} />}
         {!signedIn && !offline ? <Account onSignIn={onSignIn} /> : (
         <form className="sheet" onSubmit={submit}>
           <div className="switch" role="group" aria-label="Start or join">
@@ -66,8 +73,12 @@ export function Home({ signedIn, offline, onResume, accountName, busy, lastCode,
               </label>
               <p className="hint">Players and their order are shuffled for every game.</p>
               <label className="check">
+                <input type="checkbox" checked={listed} onChange={(e) => setListed(e.target.checked)} />
+                <span>Show this auction on the home page<small>Anyone with an account can see it, with your name, and join. Untick to keep it to your invite code.</small></span>
+              </label>
+              <label className="check">
                 <input type="checkbox" checked={retain} onChange={(e) => setRetain(e.target.checked)} />
-                <span>Let managers retain players<small>Before the start, each manager can pick any of their real team’s players, or none. Salaries come out of the ₹130 Cr.</small></span>
+                <span>Let managers retain players<small>Before the start, each manager can keep up to 8 of their real team’s players, or none. Salaries come out of the ₹130 Cr.</small></span>
               </label>
             </>
           ) : (

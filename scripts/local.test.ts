@@ -173,3 +173,11 @@ test('removing a manager returns their players and bids, and never reuses their 
   g = { ...g, room: { ...g.room, status: 'lobby' } };
   assert.equal(addManager(g, 'New', 'MI').members.at(-1)!.user_id, 'local-4');
 });
+
+test('a manager can retain eight players but not nine', () => {
+  const pool = Array.from({ length: 9 }, (_, i) => player(i + 1, { how: 'retained', actualTeam: 'CSK', actualSoldPrice: 1 }));
+  const g = newLocalGame('Test', 'Asha', 'CSK', pool, 9);
+  const ids = pool.map((p) => String(p.id));
+  assert.equal(setRetained(g, 'local-1', ids.slice(0, 8)).members[0].retained!.length, 8);
+  assert.throws(() => setRetained(g, 'local-1', ids), /up to 8/);
+});

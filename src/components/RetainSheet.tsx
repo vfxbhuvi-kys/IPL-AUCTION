@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { RETAIN_LIMIT } from '../auction';
 import { cr, teamOf } from '../format';
 import type { LotPlayer, Member, RoomData } from '../types';
 import { Paddle, teamStyle } from './Paddle';
@@ -33,18 +34,18 @@ export function RetainSheet({ data, member, busy, onRetain }: Props) {
     <>
       <button type="button" className="retain-open" style={teamStyle(team)} onClick={() => setOpen(true)}>
         <Paddle team={team} />
-        <span><b>{member.display_name}: retain players</b><small>{chosen.length} kept, {cr(left)} left to bid</small></span>
+        <span><b>{member.display_name}: retain players</b><small>{chosen.length} of {RETAIN_LIMIT} kept, {cr(left)} left to bid</small></span>
       </button>
       {open && (
         <div className="sheet-over" role="dialog" aria-modal="true" aria-label={`Retain ${team.name} players`} style={teamStyle(team)}>
           <header>
             <Paddle team={team} />
-            <span><b>{team.name}</b><small>Tap a player to keep them. Keeping none is fine.</small></span>
+            <span><b>{team.name}</b><small>Keep up to {RETAIN_LIMIT} players. Keeping none is fine.</small></span>
           </header>
           <ul>
             {mine.map((p) => {
               const on = picked.includes(p.source_player_id);
-              const why = on ? '' : price(p) > left + 0.001 ? 'Not enough purse' : chosen.length >= room.squad_limit ? 'Squad full'
+              const why = on ? '' : price(p) > left + 0.001 ? 'Not enough purse' : chosen.length >= RETAIN_LIMIT ? `${RETAIN_LIMIT} already kept` : chosen.length >= room.squad_limit ? 'Squad full'
                 : p.is_overseas && overseas >= room.overseas_limit ? 'Overseas full' : '';
               return (
                 <li key={p.id} className={on ? 'kept' : ''}>
@@ -62,7 +63,7 @@ export function RetainSheet({ data, member, busy, onRetain }: Props) {
           </ul>
           <footer>
             <span><small>Left to bid</small><b>{cr(left)}</b></span>
-            <button type="button" className="primary" onClick={() => setOpen(false)}>Done, {chosen.length} kept</button>
+            <button type="button" className="primary" onClick={() => setOpen(false)}>Done, {chosen.length} of {RETAIN_LIMIT} kept</button>
           </footer>
         </div>
       )}

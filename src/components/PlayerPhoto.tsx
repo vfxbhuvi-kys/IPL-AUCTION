@@ -17,7 +17,10 @@ export function PlayerPhoto({ player }: { player: LotPlayer }) {
     <figure className="portrait" style={{ background: ROLE_COLOR[player.role] }}>
       {photo && failed !== photo.src ? (
         <>
-          <img src={photo.src} alt={player.player_name} referrerPolicy="no-referrer" onError={() => setFailed(photo.src)} />
+          <span className="frame">
+            <img className="backdrop" src={photo.src} alt="" aria-hidden="true" loading="lazy" referrerPolicy="no-referrer" />
+            <img className="whole" src={photo.src} alt={player.player_name} loading="lazy" referrerPolicy="no-referrer" onError={() => setFailed(photo.src)} />
+          </span>
           {photo.page && <figcaption><a href={photo.page} target="_blank" rel="noreferrer">{photo.author}, {photo.licence}</a></figcaption>}
         </>
       ) : (

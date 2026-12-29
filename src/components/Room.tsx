@@ -173,7 +173,8 @@ function Floor(props: Props) {
             : room.status === 'completed' ? <Finished {...props} /> : <Between {...props} lastId={lastLive.current} />}
           {room.status !== 'completed' && !props.local && <Reactions data={data} reactions={props.reactions} onReact={props.onReact} />}
         </div>
-        <Rivals data={data} userId={userId} leaderId={leaderId} />
+        <Rivals data={data} userId={userId} leaderId={leaderId}
+          onKick={room.host_user_id === userId && room.status === 'live' ? props.onKick : undefined} busy={props.busy} />
       </div>
       <nav className="tabs" aria-label="Show">
         {[['mine', 'My team'], ['rivals', 'Other teams'], ['catalogue', 'Still to come']].map(([id, label]) => (
@@ -378,6 +379,7 @@ function Catalogue({ data }: { data: RoomData }) {
       <ol>
         {shown.map((p) => (
           <li key={p.id}>
+            <PlayerPhoto player={p} />
             <span><b>{p.player_name}</b><small>{p.country}, {p.role}{p.status === 'unsold' && ', returning'}</small></span>
             <span>{cr(p.base_price_cr)}</span>
           </li>

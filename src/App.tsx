@@ -94,6 +94,7 @@ export default function App() {
       const created = await call<{ invite_code: string; room_id: string }>('create_auction_room', {
         p_name: entry.roomName, p_display_name: entry.name, p_players: players, p_purse: 130, p_squad_limit: 25, p_overseas_limit: 8,
       });
+      if (entry.listed) await call('set_room_listed', { p_room_id: created.room_id, p_listed: true });
       if (entry.retain) await call('set_room_retention', { p_room_id: created.room_id, p_pool_size: entry.poolSize });
       code = created.invite_code;
     }

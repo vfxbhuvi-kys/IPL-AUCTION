@@ -1,5 +1,5 @@
 // The auction run on one phone, for when there is no internet. Mirrors the rules in supabase/migrations.
-import { BID_SECONDS, franchises, jumpBid, JUMPS, keptBy, nextBid, RESULT_SECONDS, type Player } from './auction';
+import { BID_SECONDS, franchises, jumpBid, JUMPS, keptBy, nextBid, RETAIN_LIMIT, RESULT_SECONDS, type Player } from './auction';
 import type { LotPlayer, Member, RoomData } from './types';
 
 export const LOCAL_ID = 'local';
@@ -57,6 +57,7 @@ export function setRetained(data: RoomData, userId: string, ids: string[]): Room
   const picked = data.players.filter((p) => ids.includes(p.source_player_id));
   if (!me || picked.length !== ids.length || picked.some((p) => p.retained_by !== me.franchise_code)) throw new Error('You can only retain your team’s players.');
   if (paise(picked.reduce((sum, p) => sum + (p.actual_sold_price_cr ?? 0), 0)) > paise(data.room.purse_cr)) throw new Error('Not enough purse remaining.');
+  if (picked.length > RETAIN_LIMIT) throw new Error(`You can retain up to ${RETAIN_LIMIT} players.`);
   if (picked.length > data.room.squad_limit) throw new Error('Your squad is full.');
   if (picked.filter((p) => p.is_overseas).length > data.room.overseas_limit) throw new Error('Overseas player limit reached.');
   return { ...data, members: data.members.map((m) => (m === me ? { ...m, retained: ids } : m)) };

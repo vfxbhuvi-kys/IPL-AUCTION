@@ -72,6 +72,9 @@ export function auctionOrder(pool: Player[], random: () => number = Math.random)
   return ordered;
 }
 
+/** The most players a manager can keep. Mirrored in set_my_retentions. */
+export const RETAIN_LIMIT = 8;
+
 /** Mirrors the clock and result pause in the database functions. */
 export const BID_SECONDS = 7;
 export const RESULT_SECONDS = 3;
