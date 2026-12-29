@@ -1,5 +1,5 @@
 // The auction run on one phone, for when there is no internet. Mirrors the rules in supabase/migrations.
-import { BID_SECONDS, franchises, jumpBid, JUMPS, nextBid, RESULT_SECONDS, type Player } from './auction';
+import { BID_SECONDS, franchises, jumpBid, JUMPS, keptBy, nextBid, RESULT_SECONDS, type Player } from './auction';
 import type { LotPlayer, Member, RoomData } from './types';
 
 export const LOCAL_ID = 'local';
@@ -27,12 +27,12 @@ export function addManager(data: RoomData, name: string, team: string): RoomData
 }
 
 /** `pool` is already in lot order. */
-export function newLocalGame(roomName: string, hostName: string, team: string, pool: Player[]): RoomData {
+export function newLocalGame(roomName: string, hostName: string, team: string, pool: Player[], retainSize: number | null = null): RoomData {
   const empty: RoomData = {
     room: {
       id: LOCAL_ID, invite_code: 'LOCAL', name: roomName.trim() || 'Auction Arena', host_user_id: 'local-1', status: 'lobby',
       purse_cr: PURSE, squad_limit: SQUAD_LIMIT, overseas_limit: OVERSEAS_LIMIT,
-      current_player_id: null, bid_deadline: null, next_lot_at: null, paused_at: null,
+      pool_size: retainSize, current_player_id: null, bid_deadline: null, next_lot_at: null, paused_at: null,
     },
     members: [], bids: [],
     players: pool.map((p, i) => ({
@@ -40,6 +40,7 @@ export function newLocalGame(roomName: string, hostName: string, team: string, p
       base_price_cr: p.base, is_overseas: p.overseas, batting: p.batting, bowling: p.bowling, status: 'upcoming',
       sold_to: null, sold_price_cr: null, player_order: i + 1, reauction_count: 0,
       actual_sold_price_cr: p.actualSoldPrice, actual_winner: p.actualTeam,
+      retained_by: retainSize ? keptBy(p) : null,
     })),
   };
   return addManager(empty, hostName, team);
@@ -57,7 +58,20 @@ function openLot(data: RoomData, player: LotPlayer, now: number): RoomData {
 export function start(data: RoomData, now: number): RoomData {
   if (data.room.status !== 'lobby') throw new Error('The auction has already started.');
   if (data.members.length < 2) throw new Error('At least two managers must join before starting.');
-  return openLot(data, data.players[0], now);
+  const ready = data.room.pool_size ? retain(data, data.room.pool_size) : data;
+  return openLot(ready, ready.players.find((p) => p.status === 'upcoming')!, now);
+}
+
+/** Mirrors start_auction: kept players join their team's manager, and the queue is cut to size. */
+function retain(data: RoomData, size: number): RoomData {
+  let order = 0;
+  const players: LotPlayer[] = [];
+  for (const p of data.players) {
+    const owner = data.members.find((m) => m.franchise_code === p.retained_by);
+    if (owner) players.push({ ...p, status: 'sold', sold_to: owner.user_id, sold_price_cr: p.actual_sold_price_cr, player_order: 0 });
+    else if (order < size) players.push({ ...p, player_order: ++order });
+  }
+  return { ...data, players };
 }
 
 const topBid = (data: RoomData, player: LotPlayer) => data.bids

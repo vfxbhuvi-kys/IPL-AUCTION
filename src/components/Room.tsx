@@ -7,6 +7,7 @@ import { PlayerPhoto } from './PlayerPhoto';
 import { Reactions, UpNext } from './Extras';
 import type { Reaction } from '../useRoom';
 import { useSounds } from '../useSounds';
+import { budgetWarning, SQUAD_TARGET } from '../budget';
 import { MyTeam, Rivals } from './Teams';
 
 import { cr, teamOf, total } from '../format';
@@ -110,11 +111,13 @@ function Floor(props: Props) {
   const { room, players } = data;
   const live = players.find((p) => p.id === room.current_player_id);
   const lastLive = useRef('');
+  // Phones show one of these three at a time under the bidding.
+  const [tab, setTab] = useState('mine');
   if (live) lastLive.current = live.id;
   const leaderId = data.bids.filter((b) => b.player_id === live?.id && b.round_no === live.reauction_count)
     .sort((a, b) => Number(b.amount_cr) - Number(a.amount_cr))[0]?.bidder_user_id;
   return (
-    <>
+    <div className={`room-body show-${tab}`}>
       <div className="floor">
         <MyTeam data={data} userId={userId} />
         <div className="stage">
@@ -126,8 +129,13 @@ function Floor(props: Props) {
         </div>
         <Rivals data={data} userId={userId} leaderId={leaderId} />
       </div>
+      <nav className="tabs" aria-label="Show">
+        {[['mine', 'My team'], ['rivals', 'Other teams'], ['catalogue', 'Still to come']].map(([id, label]) => (
+          <button key={id} aria-pressed={tab === id} onClick={() => setTab(id)}>{label}</button>
+        ))}
+      </nav>
       <Catalogue data={data} />
-    </>
+    </div>
   );
 }
 
@@ -165,7 +173,7 @@ function Lot({ player, data, userId, msLeft, busy, onBid, onUnsold, local }: Pro
   return (
     <article className="lot">
       <header>
-        <span>Lot {player.player_order} of {players.length}{player.reauction_count > 0 && ', second time round'}</span>
+        <span>Lot {player.player_order} of {players.filter((p) => p.player_order > 0).length}{player.reauction_count > 0 && ', second time round'}</span>
         <span>{player.role}, {player.country}{player.is_overseas && ' (overseas)'}</span>
       </header>
 
@@ -219,12 +227,16 @@ function Lot({ player, data, userId, msLeft, busy, onBid, onUnsold, local }: Pro
         {bidders.map((manager) => {
           const team = teamOf(manager);
           const blocked = blockedFor(manager.user_id, ask);
+          const squad = players.filter((p) => p.sold_to === manager.user_id);
+          // What winning at this price would leave for the places still empty.
+          const warning = !blocked && budgetWarning(squad.length + 1, Number(room.purse_cr) - total(squad) - ask);
           return (
             <div key={manager.user_id} className="bidder" style={team && teamStyle(team)}>
               {local && <small>{manager.display_name} ({team?.short})</small>}
               <button className="bid" disabled={busy || !!blocked} onClick={() => onBid(player.id, ask, manager.user_id)}>
                 {blocked || <><span>Bid</span> <b>{cr(ask)}</b></>}
               </button>
+              {warning && <p className="warn" role="alert">⚠️ <b>{warning.quote}</b> Win this and you have {cr(warning.each)} each for {warning.need} more to reach {SQUAD_TARGET}.</p>}
               <div className="jumps">
                 {JUMPS.map((jump) => {
                   const amount = jumpBid(price, jump);

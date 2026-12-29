@@ -16,6 +16,9 @@ A friends-only IPL-style fantasy auction built with React, TypeScript, Vite and 
 - Host pause and resume, sounds with a mute button, WhatsApp invite links, an "up next" set banner and emoji reactions.
 - 7-second bid timer that starts as each player appears and resets after each accepted bid.
 - Sold, unsold and next player happen automatically.
+- Optional real retentions (on by default): each current team starts with the players it retained or traded for, paid out of the ₹130 Cr purse. The data is in `src/players.json` (`how`, `actualTeam`).
+- A warning when a manager is spending too fast to reach 20 players.
+- Every game draws a new, shuffled set of players, skipping the ones from your last game where it can.
 - Lots run in sets: batters, fast bowlers, keepers, all-rounders, spinners.
 - Player photos from Wikimedia Commons with credits (`node scripts/fetch-photos.cjs` rebuilds the list).
 - Correctly isolated bid rounds for one unsold re-entry pass (server-side validation).

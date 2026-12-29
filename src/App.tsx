@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { allPlayers, auctionOrder } from './auction';
+import { drawPool, keptBy, withReserves } from './auction';
 import { Home, type Entry } from './components/Home';
 import { Room } from './components/Room';
 import { addManager, bid, closeLot, LOCAL_ID, newLocalGame, setPaused, start } from './local';
@@ -67,22 +67,34 @@ export default function App() {
     finally { await refresh(); }
   });
 
-  const pool = (size: number) => auctionOrder(allPlayers.slice(0, size));
+  const pool = (size: number) => {
+    const last = new Set<number>(JSON.parse(localStorage.getItem('auction-last-players') ?? '[]'));
+    const drawn = drawPool(size, last);
+    localStorage.setItem('auction-last-players', JSON.stringify(drawn.map((p) => p.id)));
+    return drawn;
+  };
 
   const enter = (entry: Entry) => run(async () => {
     localStorage.setItem('auction-display-name', entry.name);
     localStorage.setItem('auction-team', entry.team);
     if (!connected) {
       if (entry.mode === 'join') throw new Error('Joining with a code needs internet.');
-      phone.create(newLocalGame(entry.roomName, entry.name, entry.team, pool(entry.poolSize)));
+      const drawn = pool(entry.poolSize);
+      phone.create(newLocalGame(entry.roomName, entry.name, entry.team, entry.retain ? withReserves(drawn) : drawn, entry.retain ? entry.poolSize : null));
       openLocal();
       return;
     }
     let code = entry.code;
     if (entry.mode === 'create') {
-      const created = await call<{ invite_code: string }>('create_auction_room', {
-        p_name: entry.roomName, p_display_name: entry.name, p_players: pool(entry.poolSize).map(({ form, how, ...p }) => ({ ...p, id: String(p.id) })), p_purse: 130, p_squad_limit: 25, p_overseas_limit: 8,
+      const drawn = pool(entry.poolSize);
+      const players = (entry.retain ? withReserves(drawn) : drawn).map((player) => {
+        const { form, how, ...p } = player;
+        return { ...p, id: String(p.id), retainedBy: entry.retain ? keptBy(player) : null };
       });
+      const created = await call<{ invite_code: string; room_id: string }>('create_auction_room', {
+        p_name: entry.roomName, p_display_name: entry.name, p_players: players, p_purse: 130, p_squad_limit: 25, p_overseas_limit: 8,
+      });
+      if (entry.retain) await call('set_room_retention', { p_room_id: created.room_id, p_pool_size: entry.poolSize });
       code = created.invite_code;
     }
     const joined = await call<{ room_id: string }>('join_auction_room', {

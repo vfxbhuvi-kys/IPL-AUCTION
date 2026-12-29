@@ -4,7 +4,7 @@ import type { Credentials } from '../useAuth';
 import { DemoAuction } from './Effects';
 import { Paddle, teamStyle } from './Paddle';
 
-export type Entry = { mode: 'create' | 'join'; name: string; team: string; roomName: string; code: string; poolSize: number };
+export type Entry = { mode: 'create' | 'join'; name: string; team: string; roomName: string; code: string; poolSize: number; retain: boolean };
 
 type Props = {
   signedIn: boolean; offline: boolean; onResume?: () => void; accountName: string; busy: boolean; lastCode: string;
@@ -18,13 +18,14 @@ export function Home({ signedIn, offline, onResume, accountName, busy, lastCode,
   const [roomName, setRoomName] = useState('Saturday night auction');
   const [code, setCode] = useState(lastCode);
   const [poolSize, setPoolSize] = useState(50);
+  const [retain, setRetain] = useState(true);
   useEffect(() => { setName((current) => current || accountName); }, [accountName]);
   const chosen = franchises.find((f) => f.short === team) ?? franchises[0];
   const ready = (offline ? mode === 'create' : signedIn) && !busy && name.trim() && (mode === 'create' || code.length >= 4);
 
   const submit = (event: FormEvent) => {
     event.preventDefault();
-    if (ready) onSubmit({ mode, name: name.trim(), team: chosen.short, roomName, code, poolSize });
+    if (ready) onSubmit({ mode, name: name.trim(), team: chosen.short, roomName, code, poolSize, retain });
   };
 
   return (
@@ -58,10 +59,15 @@ export function Home({ signedIn, offline, onResume, accountName, busy, lastCode,
               </label>
               <label>Players in the auction
                 <select value={poolSize} onChange={(e) => setPoolSize(Number(e.target.value))}>
-                  <option value={50}>Top 50 stars (quick game)</option>
-                  <option value={100}>Top 100</option>
+                  <option value={50}>50 players (quick game)</option>
+                  <option value={100}>100 players</option>
                   <option value={allPlayers.length}>All {allPlayers.length} players (long game)</option>
                 </select>
+              </label>
+              <p className="hint">Players and their order are shuffled for every game.</p>
+              <label className="check">
+                <input type="checkbox" checked={retain} onChange={(e) => setRetain(e.target.checked)} />
+                <span>Teams keep their real retained players<small>They join at the start and their salaries come out of the ₹130 Cr. Past teams have none.</small></span>
               </label>
             </>
           ) : (

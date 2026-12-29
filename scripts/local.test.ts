@@ -1,8 +1,9 @@
 // Run with: npm test
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import type { Player } from '../src/auction';
+import { allPlayers, drawPool, type Player } from '../src/auction';
 import { addManager, bid, newLocalGame, reopen, setPaused, start, tick } from '../src/local';
+import { budgetWarning } from '../src/budget';
 import { replyOrder } from '../src/replyOrder';
 
 const player = (id: number, extra: Partial<Player> = {}): Player => ({
@@ -102,4 +103,33 @@ test('jump bids add 5 or 10 crore and still respect the purse', () => {
   assert.equal(g.bids[0].amount_cr, 17);
   assert.throws(() => bid(g, a, lot, 20, 2500), /Someone bid first/);
   assert.throws(() => bid({ ...g, room: { ...g.room, purse_cr: 20 } }, a, lot, 27, 2500), /purse/);
+});
+
+test('each game draws a different set of players', () => {
+  const first = drawPool(50);
+  const next = drawPool(50, new Set(first.map((p) => p.id)));
+  assert.equal(new Set(first.map((p) => p.id)).size, 50);
+  assert.equal(next.length, 50);
+  assert.ok(next.every((p) => !first.some((q) => q.id === p.id)));
+  assert.equal(drawPool(allPlayers.length).length, allPlayers.length);
+});
+
+test('real retentions join their team at the start and the queue is cut to size', () => {
+  const pool = [
+    player(1, { how: 'retained', actualTeam: 'CSK', actualSoldPrice: 12 }),
+    player(2, { how: 'traded', actualTeam: 'RR', actualSoldPrice: 8 }),
+    player(3), player(4),
+  ];
+  const g = start(addManager(newLocalGame('Test', 'Asha', 'CSK', pool, 2), 'Ravi', 'MI'), 0);
+  assert.equal(g.players[0].sold_to, 'local-1');
+  assert.equal(g.players[0].sold_price_cr, 12);
+  // RR has no manager, so its player is auctioned; player 4 falls outside the queue of two.
+  assert.deepEqual(g.players.map((p) => p.source_player_id), ['1', '2', '3']);
+  assert.equal(g.room.current_player_id, 'lot-2');
+});
+
+test('warns only when the money cannot fill the squad to 20', () => {
+  assert.equal(budgetWarning(0, 130), null);
+  assert.equal(budgetWarning(20, 0), null);
+  assert.equal(budgetWarning(5, 15)?.need, 15);
 });

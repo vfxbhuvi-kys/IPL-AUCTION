@@ -32,9 +32,41 @@ const GROUPS: ((p: Player) => boolean)[] = [
   (p) => p.role === 'Bowler' && isSpin(p),
 ];
 
-/** Keeps the incoming (price) order inside each group. */
-export function auctionOrder(pool: Player[]) {
-  const queues = GROUPS.map((fits) => pool.filter(fits));
+function shuffled<T>(list: T[], random: () => number) {
+  const out = [...list];
+  for (let i = out.length - 1; i > 0; i--) {
+    const j = Math.floor(random() * (i + 1));
+    [out[i], out[j]] = [out[j], out[i]];
+  }
+  return out;
+}
+
+/**
+ * A new draw for every game. It picks from a wider group of the best-paid players,
+ * taking those who were not in the last game first.
+ */
+export function drawPool(size: number, lastGame: Set<number> = new Set(), random: () => number = Math.random) {
+  const candidates = allPlayers.slice(0, Math.ceil(size * 2.4));
+  const fresh = shuffled(candidates.filter((p) => !lastGame.has(p.id)), random);
+  const repeat = shuffled(candidates.filter((p) => lastGame.has(p.id)), random);
+  return auctionOrder(shuffled([...fresh, ...repeat].slice(0, size), random), random);
+}
+
+/** The team that kept or traded for this player before the real auction. */
+export const keptBy = (p: Player) => (p.how === 'auction' ? null : p.actualTeam);
+
+/**
+ * With retentions on, every player goes into the room: the draw first, then the rest as reserves.
+ * Starting the auction hands kept players to their teams and cuts the queue back to size.
+ */
+export function withReserves(drawn: Player[], random: () => number = Math.random) {
+  const inDraw = new Set(drawn.map((p) => p.id));
+  return [...drawn, ...auctionOrder(shuffled(allPlayers.filter((p) => !inDraw.has(p.id)), random), random)];
+}
+
+/** A few of each kind at a time. Keeps the incoming order inside each group; which group opens is random. */
+export function auctionOrder(pool: Player[], random: () => number = Math.random) {
+  const queues = shuffled(GROUPS, random).map((fits) => pool.filter(fits));
   const ordered: Player[] = [];
   while (queues.some((q) => q.length)) for (const q of queues) ordered.push(...q.splice(0, SET_SIZE));
   return ordered;

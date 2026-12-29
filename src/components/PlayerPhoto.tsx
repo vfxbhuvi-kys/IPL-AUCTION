@@ -23,7 +23,10 @@ export function PlayerPhoto({ player }: { player: LotPlayer }) {
       ) : (
         <svg viewBox="0 0 120 150" role="img" aria-label={`No photo of ${player.player_name}`}>
           <g fill="#ffffff2e"><circle cx="60" cy="52" r="26" /><path d="M14 150c0-40 20-64 46-64s46 24 46 64z" /></g>
-          <path fill="#ffffff55" d="M34 48c0-18 12-28 26-28s26 10 26 28l10 6H34z" />
+          {player.actual_winner && <>
+            <circle cx="60" cy="58" r="40" fill="#fff" />
+            <image href={`/logos/${player.actual_winner}.png`} x="28" y="26" width="64" height="64" />
+          </>}
           <text x="60" y="130" textAnchor="middle" fontSize="30" fontWeight="800" fill="#fff">{initials}</text>
         </svg>
       )}

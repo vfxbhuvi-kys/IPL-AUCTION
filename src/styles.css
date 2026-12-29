@@ -273,50 +273,109 @@ select { width: 100%; padding: 12px 14px; border: 2px solid var(--line); border-
 .shared .jump small { font-size: 11px; }
 .control.danger { background: var(--leather); }
 
-/* Phones: the whole lot, with its bid buttons, on one screen. */
+.check { grid-template-columns: auto 1fr; gap: 10px; align-items: start; }
+.check input { width: 20px; height: 20px; margin-top: 2px; }
+.check small { display: block; font-weight: 400; color: var(--muted); }
+.warn { background: #fff3cd; color: #5c3b00; border-radius: 10px; padding: 6px 10px; font-size: 13px; line-height: 1.35; }
+
+.tabs { display: none; }
+
+/* Phones: one clean card to bid on, everything else behind tabs. */
 @media (max-width: 600px) {
-  .masthead { padding: 8px 0; }
+  .shell { padding: 0 12px; }
+  .masthead { padding: 10px 0; }
   .brand { font-size: 18px; }
   .masthead .quiet { padding: 2px; }
-  .room-bar { gap: 6px; margin-bottom: 8px; justify-content: space-between; }
-  .room-bar .wide { display: none; }
-  .room-bar .control, .room-bar .quiet { padding: 6px 10px; }
-  .ticket { gap: 8px; padding: 5px 10px; }
-  .ticket b { font-size: 15px; }
-  .room.live .room-title, .room.completed .room-title { display: none; }
-  .room-bar > .room-title { width: 100%; }
+  .shell:has(.room.live) .masthead { display: none; }
+  footer { font-size: 11px; text-align: center; }
 
+  /* Home */
+  .pitch h1 { font-size: 38px; }
+  .pitch p { margin-top: 8px; font-size: 15px; }
+  .demo { display: none; }
+  .home { gap: 16px; }
+  .sheet { padding: 18px 14px; gap: 14px; }
+
+  /* Room header */
+  .room-bar { gap: 8px; margin-bottom: 10px; justify-content: flex-end; }
+  .room.live .room-bar { padding-top: 10px; }
+  .room-bar > .room-title { width: 100%; text-align: center; margin: 0; }
+  .room-bar h1 { font-size: 28px; }
+  .room.live .room-title, .room.completed .room-title { display: none; }
+  .room-bar .wide { display: none; }
+  .room-bar .control, .room-bar .quiet { min-height: 36px; padding: 6px 12px; }
+  .room-bar .quiet { text-decoration: none; background: #ffffff1f; border-radius: 10px; font-weight: 700; font-size: 14px; }
+  .ticket { gap: 8px; padding: 5px 10px; margin-right: auto; }
+  .ticket b { font-size: 15px; }
+
+  /* Lobby: three seats to a row */
+  .lobby { gap: 16px; }
+  .lobby h2 { font-size: 24px; }
+  .add-manager { width: 100%; }
+  .add-manager input, .add-manager select, .add-manager button { flex: 1 1 100%; }
+  .seats { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px 6px; }
+  .seats .paddle-large .paddle-face { width: 58px; height: 58px; }
+  .seats .paddle-large .paddle-handle { width: 10px; height: 18px; }
+  .seats li b { margin-top: 4px; font-size: 14px; }
+  .seats li small { font-size: 11px; line-height: 1.2; }
+  .lobby .primary { position: sticky; bottom: 10px; width: 100%; box-shadow: 0 6px 20px #00000066; }
+
+  /* The lot */
   .stage { gap: 8px; }
   .stage .upnext:not(.starting) { display: none; }
-  .lot { padding: 10px; gap: 8px; border-radius: 16px; }
+  .lot { padding: 14px 12px; gap: 10px; border-radius: 20px; }
   .lot header { font-size: 12px; }
-  .lot h2 { font-size: 30px; }
-  .lot .showcase { grid-template-columns: 104px minmax(0, 1fr); gap: 10px; text-align: left; }
-  .lot .showcase .portrait { width: 104px; }
+  .lot h2 { font-size: 32px; }
+  .lot .showcase { grid-template-columns: minmax(0, 1fr); gap: 8px; justify-items: center; }
+  .lot .showcase .portrait { width: auto; height: clamp(120px, 27dvh, 250px); border-radius: 18px; }
   .lot .portrait figcaption { font-size: 8px; }
-  .profile { gap: 3px; justify-items: start; }
+  .profile { gap: 4px; width: 100%; }
   .profile .style-line { font-size: 12px; line-height: 1.3; }
-  .form { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 3px; width: 100%; }
-  .form div { min-width: 0; padding: 2px 0; border-width: 1px; border-radius: 8px; text-align: center; }
-  .form dt { font-size: 8.5px; overflow: hidden; white-space: nowrap; }
-  .form dd { font-size: 14px; }
+  .profile .style-line + .style-line { display: none; } /* base price is already the opening price */
+  .form { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); width: 100%; gap: 0; background: #f3f4fb; border-radius: 12px; padding: 4px 0; }
+  .form div { min-width: 0; padding: 0; border: 0; text-align: center; }
+  .form dt { font-size: 9px; white-space: nowrap; }
+  .form dd { font-size: 17px; }
   .season { display: none; }
-  .price { padding: 6px; font-size: 13px; line-height: 1.3; }
+  .bidding { grid-template-columns: minmax(0, 1fr) 72px; gap: 8px; }
+  .price { padding: 8px; font-size: 13px; line-height: 1.3; }
   .price strong { font-size: 36px; }
+  .clock { width: 72px; height: 72px; }
+  .clock b { font-size: 30px; }
+  .raised { display: none; }
   .trail { flex-wrap: nowrap; overflow: hidden; min-height: 0; }
+  .trail:empty { display: none; }
   .trail li { white-space: nowrap; }
   /* Pinned, so a short screen or a long list of managers never hides the buttons. */
-  .actions { position: sticky; bottom: 0; z-index: 5; background: var(--sheet); padding: 6px 0 max(6px, env(safe-area-inset-bottom)); }
-  .actions .quiet { padding: 2px; font-size: 13px; }
-  .bidder { gap: 6px; }
-  .actions:not(.shared) .bid { min-height: 58px; font-size: 24px; }
-  .actions:not(.shared) .bid:disabled { font-size: 18px; }
-  .actions.shared { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; max-height: 46dvh; overflow-y: auto; }
+  .actions { position: sticky; bottom: 0; z-index: 5; background: var(--sheet); padding: 4px 0 max(4px, env(safe-area-inset-bottom)); gap: 4px; }
+  .actions .quiet { padding: 4px; font-size: 13px; color: var(--muted); }
+  .bidder { gap: 8px; }
+  .jump { display: flex; justify-content: center; align-items: baseline; gap: 6px; border-width: 2px; padding: 10px 4px; font-size: 18px; }
+  .actions:not(.shared) .bid { min-height: 56px; font-size: 24px; box-shadow: 0 4px 0 #00000040; }
+  .actions:not(.shared) .bid:disabled { font-size: 18px; box-shadow: none; }
+  .actions.shared { grid-template-columns: repeat(2, minmax(0, 1fr)); max-height: 34dvh; overflow-y: auto; }
+  .shared .bidder { gap: 4px; }
+  .lot:has(.actions.shared) .portrait { height: 130px; }
+  .shared .jump { display: grid; justify-items: center; gap: 0; padding: 4px 2px; font-size: 15px; }
+  .lot details { font-size: 12px; }
+  .result { padding-block: 32px; }
+  .reactions { flex-wrap: nowrap; gap: 6px; }
+  .reactions button { width: 42px; height: 42px; font-size: 20px; }
+
+  /* Tabs for the three lists */
+  .room-body { display: flex; flex-direction: column; }
+  .room-body > .floor { display: contents; }
+  .room-body .stage { order: 1; }
+  .tabs { order: 2; display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; margin-top: 16px; padding: 4px; border-radius: 14px; background: var(--floor-deep); }
+  .tabs button { background: none; border-radius: 10px; padding: 9px 4px; font-size: 13px; font-weight: 700; }
+  .tabs button[aria-pressed='true'] { background: var(--rope); color: var(--ink); }
+  .room-body .panel, .room-body > .catalogue { order: 3; display: none; margin-top: 8px; max-height: none; }
+  .show-mine .mine, .show-rivals .rivals { display: grid; }
+  .room-body.show-catalogue > .catalogue { display: grid; }
+  .rivals section.leading { transform: none; }
   .notice { bottom: auto; top: 8px; }
 }
 @media (max-width: 600px) and (max-height: 700px) {
-  .lot header, .profile .form { display: none; }
-  .lot .showcase { grid-template-columns: 72px minmax(0, 1fr); }
-  .lot .showcase .portrait { width: 72px; }
-  .lot .portrait figcaption { display: none; }
+  .lot header, .lot details, .profile .form, .lot .portrait figcaption { display: none; }
+  .lot .showcase .portrait { height: 110px; }
 }

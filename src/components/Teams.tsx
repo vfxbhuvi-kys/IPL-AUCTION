@@ -1,3 +1,4 @@
+import { budgetWarning, SQUAD_TARGET } from '../budget';
 import { cr, teamOf, total } from '../format';
 import type { Member, RoomData } from '../types';
 import { Paddle, teamStyle } from './Paddle';
@@ -15,6 +16,7 @@ export function MyTeam({ data, userId }: { data: RoomData; userId: string }) {
   const team = teamOf(me);
   if (!me || !team) return <aside className="panel mine"><h3>Your team</h3><p className="empty">You have no franchise.</p></aside>;
   const { squad, left, percent } = standing(data, me);
+  const warning = budgetWarning(squad.length, left);
   return (
     <aside className="panel mine" style={teamStyle(team)}>
       <div className="team-head">
@@ -24,12 +26,14 @@ export function MyTeam({ data, userId }: { data: RoomData; userId: string }) {
       <div className="purse"><small>Your purse</small><strong key={left}>{cr(left)}</strong></div>
       <span className="meter"><i style={{ width: `${percent}%` }} /></span>
       <p className="counts">{squad.length}/{data.room.squad_limit} players, {squad.filter((p) => p.is_overseas).length}/{data.room.overseas_limit} overseas</p>
+      {squad.length < SQUAD_TARGET && <p className="counts">{SQUAD_TARGET - squad.length} more to reach {SQUAD_TARGET}: about {cr(Math.max(0, left) / (SQUAD_TARGET - squad.length))} each.</p>}
+      {warning && <p className="warn" role="status">⚠️ <b>{warning.quote}</b></p>}
       {ROLES.map(([role, label]) => {
         const group = squad.filter((p) => p.role === role);
         return (
           <section key={role}>
             <h4>{label} <span>{group.length}</span></h4>
-            <ul>{group.map((p) => <li key={p.id}><span>{p.player_name}</span><span>{cr(Number(p.sold_price_cr))}</span></li>)}</ul>
+            <ul>{group.map((p) => <li key={p.id}><span>{p.player_name}{p.retained_by && <small> retained</small>}</span><span>{cr(Number(p.sold_price_cr))}</span></li>)}</ul>
           </section>
         );
       })}
