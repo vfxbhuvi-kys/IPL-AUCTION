@@ -16,7 +16,7 @@ import { cr, teamOf, total } from '../format';
 type Props = {
   data: RoomData; userId: string; msLeft: number | null; msToNext: number | null; busy: boolean;
   onStart: () => void; onRetain: (memberId: string, ids: string[]) => void;
-  onTeam: (memberId: string, team: string) => void; onBid: (playerId: string, amount: number, bidderId?: string) => void;
+  onTeam: (memberId: string, team: string) => void; onKick: (memberId: string) => void; onBid: (playerId: string, amount: number, bidderId?: string) => void;
   onUnsold: () => void; onPause: (paused: boolean) => void;
   reactions: Reaction[]; onReact: (emoji: string) => void; onCopy: () => void; onExit: () => void; onClose: () => void;
   /** Set when the auction runs on this one phone, with no internet. */
@@ -50,6 +50,21 @@ export function Room(props: Props) {
         <button className="quiet" onClick={onExit} title={props.local ? 'The auction is saved on this phone.' : 'Your seat is kept. Rejoin with the same code.'}>Exit<span className="wide"> to home</span></button>
         {isHost && <button className="control danger" disabled={props.busy} onClick={close}>Close room</button>}
       </div>
+      {isHost && room.status !== 'completed' && members.length > 1 && (
+        <details className="manage">
+          <summary>Remove a manager</summary>
+          <ul>
+            {members.filter((m) => m.user_id !== room.host_user_id).map((m) => (
+              <li key={m.user_id}>
+                <span>{m.display_name} ({m.franchise_code})</span>
+                <button className="control danger" disabled={props.busy} onClick={() => {
+                  if (window.confirm(`Remove ${m.display_name}? Their players go back into the auction and they cannot rejoin this room.`)) props.onKick(m.user_id);
+                }}>Remove</button>
+              </li>
+            ))}
+          </ul>
+        </details>
+      )}
       {room.status === 'lobby' ? <Lobby {...props} /> : <Floor {...props} />}
     </div>
   );

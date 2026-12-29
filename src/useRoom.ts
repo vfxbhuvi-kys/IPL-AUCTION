@@ -37,7 +37,7 @@ export function useRoom(roomId: string, userId: string, onError: (message: strin
     if (wanted.current !== roomId) return;
     if (!room.data) { onGone(); return; }
     const { status, current_player_id, next_lot_at } = room.data as Room;
-    const key = [roomId, status, current_player_id, next_lot_at, members.data!.length].join('|');
+    const key = [roomId, status, current_player_id, next_lot_at, members.data!.map((m) => m.user_id).join()].join('|');
     if (squad.current.key !== key) {
       const players = await supabase.from('auction_players').select('*').eq('room_id', roomId).order('player_order');
       if (players.error) throw new Error(players.error.message);

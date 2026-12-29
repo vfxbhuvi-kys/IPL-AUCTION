@@ -18,7 +18,7 @@ function member(data: RoomData, name: string, team: string): Member {
   if (!franchises.some((f) => f.short === team)) throw new Error('Choose a team.');
   if (data.members.some((m) => m.franchise_code === team)) throw new Error('That team is taken.');
   if (data.members.length >= MAX_MANAGERS) throw new Error('The room is full.');
-  return { room_id: LOCAL_ID, user_id: `local-${data.members.length + 1}`, display_name: display, franchise_code: team };
+  return { room_id: LOCAL_ID, user_id: `local-${Math.max(0, ...data.members.map((m) => Number(m.user_id.slice(6)))) + 1}`, display_name: display, franchise_code: team };
 }
 
 export function addManager(data: RoomData, name: string, team: string): RoomData {
@@ -32,6 +32,22 @@ export function changeTeam(data: RoomData, userId: string, team: string): RoomDa
   if (!franchises.some((f) => f.short === team)) throw new Error('Choose a team.');
   if (data.members.some((m) => m.franchise_code === team && m.user_id !== userId)) throw new Error('That team is taken.');
   return { ...data, members: data.members.map((m) => (m.user_id === userId ? { ...m, franchise_code: team, retained: [] } : m)) };
+}
+
+/** The host removes a manager. Their players go back to the end of the queue and their bids are dropped. */
+export function removeManager(data: RoomData, userId: string, now: number): RoomData {
+  const { room } = data;
+  if (userId === room.host_user_id) throw new Error('The host cannot be removed.');
+  if (room.status === 'completed') throw new Error('The auction has ended.');
+  let order = Math.max(0, ...data.players.map((p) => p.player_order));
+  return {
+    ...data,
+    room: { ...room, bid_deadline: room.bid_deadline && !room.paused_at ? iso(now + BID_SECONDS * 1000) : room.bid_deadline },
+    members: data.members.filter((m) => m.user_id !== userId),
+    bids: data.bids.filter((b) => b.bidder_user_id !== userId),
+    players: data.players.map((p) => p.sold_to !== userId ? p
+      : { ...p, status: 'upcoming', sold_to: null, sold_price_cr: null, reauction_count: 0, player_order: ++order }),
+  };
 }
 
 /** A manager picks which of their own team's players to keep. */

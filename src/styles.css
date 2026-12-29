@@ -278,6 +278,10 @@ select { width: 100%; padding: 12px 14px; border: 2px solid var(--line); border-
 .check small { display: block; font-weight: 400; color: var(--muted); }
 .warn { background: #fff3cd; color: #5c3b00; border-radius: 10px; padding: 6px 10px; font-size: 13px; line-height: 1.35; }
 
+.manage { margin-bottom: 12px; background: var(--floor-deep); border-radius: 12px; padding: 8px 14px; font-size: 14px; }
+.manage summary { cursor: pointer; font-weight: 700; }
+.manage ul { max-height: 240px; overflow: auto; }
+.manage li { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 6px 0; border-top: 1px solid #ffffff1f; }
 .timebar { display: none; }
 .my-banner, .retain-open { display: flex; align-items: center; gap: 12px; width: 100%; max-width: 520px; padding: 12px 14px; border-radius: 16px; background: var(--team); color: var(--team-ink); text-align: left; }
 .my-banner span, .retain-open span, .sheet-over header span { display: grid; min-width: 0; line-height: 1.3; }

@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { allPlayers, drawPool, franchises, type Player } from '../src/auction';
-import { addManager, bid, changeTeam, newLocalGame, reopen, setPaused, setRetained, start, tick } from '../src/local';
+import { addManager, bid, changeTeam, newLocalGame, removeManager, reopen, setPaused, setRetained, start, tick } from '../src/local';
 import { budgetWarning } from '../src/budget';
 import { coalesce } from '../src/coalesce';
 
@@ -158,4 +158,18 @@ test('a manager can move to a free team in the lobby, which drops their picks', 
   assert.equal(g.members[0].franchise_code, 'RCB');
   assert.deepEqual(g.members[0].retained, []);
   assert.throws(() => changeTeam(start(g, 0), 'local-1', 'CSK'), /locked/);
+});
+
+test('removing a manager returns their players and bids, and never reuses their seat number', () => {
+  let g = addManager(two(), 'Meena', 'RCB');
+  g = start(g, 0);
+  g = bid(g, 'local-2', g.room.current_player_id!, 2, 1000);
+  g = tick(g, 8000);
+  assert.throws(() => removeManager(g, 'local-1', 9000), /host/);
+  g = removeManager(g, 'local-2', 9000);
+  assert.equal(g.bids.length, 0);
+  assert.equal(g.players[0].status, 'upcoming');
+  assert.equal(g.players[0].player_order, 3);
+  g = { ...g, room: { ...g.room, status: 'lobby' } };
+  assert.equal(addManager(g, 'New', 'MI').members.at(-1)!.user_id, 'local-4');
 });
