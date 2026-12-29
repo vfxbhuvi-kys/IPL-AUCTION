@@ -26,6 +26,14 @@ export function addManager(data: RoomData, name: string, team: string): RoomData
   return { ...data, members: [...data.members, member(data, name, team)] };
 }
 
+/** In the lobby a manager may move to any free team. Their picks from the old team are dropped. */
+export function changeTeam(data: RoomData, userId: string, team: string): RoomData {
+  if (data.room.status !== 'lobby') throw new Error('Teams are locked once the auction starts.');
+  if (!franchises.some((f) => f.short === team)) throw new Error('Choose a team.');
+  if (data.members.some((m) => m.franchise_code === team && m.user_id !== userId)) throw new Error('That team is taken.');
+  return { ...data, members: data.members.map((m) => (m.user_id === userId ? { ...m, franchise_code: team, retained: [] } : m)) };
+}
+
 /** A manager picks which of their own team's players to keep. */
 export function setRetained(data: RoomData, userId: string, ids: string[]): RoomData {
   if (data.room.status !== 'lobby' || !data.room.pool_size) throw new Error('Retentions are closed.');

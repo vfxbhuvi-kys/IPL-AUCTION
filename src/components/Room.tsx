@@ -4,6 +4,7 @@ import type { LotPlayer, Member, RoomData } from '../types';
 import { Confetti, Gavel } from './Effects';
 import { Paddle, teamStyle } from './Paddle';
 import { PlayerPhoto } from './PlayerPhoto';
+import { RetainSheet } from './RetainSheet';
 import { Reactions, UpNext } from './Extras';
 import type { Reaction } from '../useRoom';
 import { useSounds } from '../useSounds';
@@ -14,7 +15,8 @@ import { cr, teamOf, total } from '../format';
 
 type Props = {
   data: RoomData; userId: string; msLeft: number | null; msToNext: number | null; busy: boolean;
-  onStart: () => void; onRetain: (memberId: string, ids: string[]) => void; onBid: (playerId: string, amount: number, bidderId?: string) => void;
+  onStart: () => void; onRetain: (memberId: string, ids: string[]) => void;
+  onTeam: (memberId: string, team: string) => void; onBid: (playerId: string, amount: number, bidderId?: string) => void;
   onUnsold: () => void; onPause: (paused: boolean) => void;
   reactions: Reaction[]; onReact: (emoji: string) => void; onCopy: () => void; onExit: () => void; onClose: () => void;
   /** Set when the auction runs on this one phone, with no internet. */
@@ -53,10 +55,12 @@ export function Room(props: Props) {
   );
 }
 
-function Lobby({ data, userId, busy, onStart, onRetain, local }: Props) {
+function Lobby({ data, userId, busy, onStart, onRetain, onTeam, local }: Props) {
   const { room, members } = data;
   const isHost = room.host_user_id === userId;
   const seated = members.filter((m) => m.franchise_code).length;
+  const me = local ? undefined : members.find((m) => m.user_id === userId);
+  const myTeam = teamOf(me);
   return (
     <section className="lobby">
       <h2>Who’s at the table</h2>
@@ -64,59 +68,49 @@ function Lobby({ data, userId, busy, onStart, onRetain, local }: Props) {
         href={`https://wa.me/?text=${encodeURIComponent(`Join my cricket auction "${room.name}". Room code: ${room.invite_code}\n${window.location.origin}/?room=${room.invite_code}`)}`}>
         Invite on WhatsApp
       </a>}
+      {me && myTeam && (
+        <div className="my-banner" style={teamStyle(myTeam)}>
+          <Paddle team={myTeam} />
+          <span><b>You are {myTeam.name}</b><small>Tap any free team to switch.</small></span>
+        </div>
+      )}
       <ul className="seats">
         {franchises.map((f) => {
           const member = members.find((m) => m.franchise_code === f.short);
+          const seat = <>
+            <Paddle team={f} size="large" />
+            <b>{member ? member.display_name : me ? 'Free' : 'Open'}</b>
+            <small>{f.name}</small>
+          </>;
           return (
-            <li key={`${f.short}-${member?.user_id ?? 'open'}`} className={member ? 'taken' : ''}>
-              <Paddle team={f} size="large" />
-              <b>{member ? member.display_name : 'Open'}</b>
-              <small>{f.name}</small>
+            <li key={`${f.short}-${member?.user_id ?? 'open'}`} className={member ? (member === me ? 'taken mine-seat' : 'taken') : ''}>
+              {me && !member
+                ? <button type="button" disabled={busy} aria-label={`Switch to ${f.name}`} onClick={() => onTeam(me.user_id, f.short)}>{seat}</button>
+                : seat}
             </li>
           );
         })}
       </ul>
+      {local && (
+        <ul className="switcher">
+          {members.map((m) => (
+            <li key={m.user_id}>
+              <b>{m.display_name}</b>
+              <select aria-label={`${m.display_name}’s team`} value={m.franchise_code ?? ''} onChange={(e) => onTeam(m.user_id, e.target.value)}>
+                {franchises.filter((f) => f.short === m.franchise_code || !members.some((x) => x.franchise_code === f.short))
+                  .map((f) => <option key={f.short} value={f.short}>{f.name}</option>)}
+              </select>
+            </li>
+          ))}
+        </ul>
+      )}
       {room.pool_size && members.filter((m) => local || m.user_id === userId).map((m) => (
-        <Retain key={m.user_id} data={data} member={m} busy={busy} onRetain={onRetain} />
+        <RetainSheet key={`${m.user_id}-${m.franchise_code}`} data={data} member={m} busy={busy} onRetain={onRetain} />
       ))}
       {isHost
         ? <button className="primary" disabled={busy || seated < 2} onClick={onStart}>{seated < 2 ? 'Waiting for one more manager' : 'Start the auction'}</button>
         : <p className="hint">The host starts the auction once everyone is in.</p>}
     </section>
-  );
-}
-
-/** The manager's own list: tick the players to keep, or none. */
-function Retain({ data, member, busy, onRetain }: { data: RoomData; member: Member; busy: boolean; onRetain: Props['onRetain'] }) {
-  const { room, players } = data;
-  const mine = players.filter((p) => p.retained_by === member.franchise_code)
-    .sort((a, b) => Number(b.actual_sold_price_cr) - Number(a.actual_sold_price_cr));
-  const picked = member.retained ?? [];
-  const chosen = mine.filter((p) => picked.includes(p.source_player_id));
-  const left = Number(room.purse_cr) - chosen.reduce((sum, p) => sum + Number(p.actual_sold_price_cr), 0);
-  const overseas = chosen.filter((p) => p.is_overseas).length;
-  return (
-    <details className="retain">
-      <summary>{member.display_name}: retain players ({chosen.length} picked, {cr(left)} left)</summary>
-      {mine.length === 0 ? <p>Past teams have no players to retain.</p> : (
-        <ul>
-          {mine.map((p) => {
-            const on = picked.includes(p.source_player_id);
-            const blocked = !on && (Number(p.actual_sold_price_cr) > left + 0.001 || chosen.length >= room.squad_limit || (p.is_overseas && overseas >= room.overseas_limit));
-            return (
-              <li key={p.id}>
-                <label>
-                  <input type="checkbox" checked={on} disabled={busy || blocked}
-                    onChange={() => onRetain(member.user_id, on ? picked.filter((id) => id !== p.source_player_id) : [...picked, p.source_player_id])} />
-                  <span>{p.player_name}{p.is_overseas && ' (overseas)'}</span>
-                  <b>{cr(Number(p.actual_sold_price_cr))}</b>
-                </label>
-              </li>
-            );
-          })}
-        </ul>
-      )}
-    </details>
   );
 }
 
@@ -237,6 +231,7 @@ function Lot({ player, data, userId, msLeft, busy, onBid, onUnsold, local }: Pro
       </div>
 
       <div className="bidding">
+        <i className={`timebar ${secondsLeft <= 3 ? 'urgent' : ''}`} aria-hidden="true"><i style={{ width: `${fraction * 100}%` }} /></i>
         <div className="price" style={leadTeam && teamStyle(leadTeam)}>
           {leader && <i className="flash" key={leader.id} aria-hidden="true" />}
           <span>{leader ? 'Highest bid' : 'Opens at'}</span>

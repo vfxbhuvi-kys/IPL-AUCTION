@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { drawPool, keptBy, withReserves } from './auction';
 import { Home, type Entry } from './components/Home';
 import { Room } from './components/Room';
-import { addManager, bid, closeLot, LOCAL_ID, newLocalGame, setPaused, setRetained, start } from './local';
+import { addManager, bid, changeTeam, closeLot, LOCAL_ID, newLocalGame, setPaused, setRetained, start } from './local';
 import { supabase } from './supabase';
 import { useAuth } from './useAuth';
 import { useConnection } from './useConnection';
@@ -146,6 +146,7 @@ export default function App() {
             onPause={(paused) => phone.change((game, now) => setPaused(game, paused, now))}
             onStart={() => phone.change(start)}
             onRetain={(memberId, ids) => phone.change((game) => setRetained(game, memberId, ids))}
+            onTeam={(memberId, team) => phone.change((game) => changeTeam(game, memberId, team))}
             onBid={(playerId, amount, bidder) => phone.change((game, now) => bid(game, bidder!, playerId, amount, now))}
             onUnsold={() => phone.change((game, now) => closeLot(game, now, true))} />
         ) : !local && roomId && userId && data ? (
@@ -153,6 +154,7 @@ export default function App() {
             reactions={reactions} onReact={react} onPause={(paused) => act('set_auction_paused', { p_paused: paused })}
             onStart={() => act('start_auction')}
             onRetain={(_, ids) => act('set_my_retentions', { p_ids: ids })}
+            onTeam={(_, team) => { localStorage.setItem('auction-team', team); void act('change_my_team', { p_franchise_code: team }); }}
             onBid={(playerId, amount) => act('place_auction_bid', { p_player_id: playerId, p_expected_cr: amount })}
             onUnsold={() => act('close_auction_lot', { p_force_unsold: true })} />
         ) : connected && !supabase ? (

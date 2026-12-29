@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { allPlayers, drawPool, franchises, type Player } from '../src/auction';
-import { addManager, bid, newLocalGame, reopen, setPaused, setRetained, start, tick } from '../src/local';
+import { addManager, bid, changeTeam, newLocalGame, reopen, setPaused, setRetained, start, tick } from '../src/local';
 import { budgetWarning } from '../src/budget';
 import { coalesce } from '../src/coalesce';
 
@@ -147,4 +147,15 @@ test('all fifteen teams can have a manager', () => {
   let g = newLocalGame('Test', 'Host', franchises[0].short, [player(1)]);
   for (const f of franchises.slice(1)) g = addManager(g, f.name, f.short);
   assert.equal(g.members.length, 15);
+});
+
+test('a manager can move to a free team in the lobby, which drops their picks', () => {
+  const pool = [player(1, { how: 'retained', actualTeam: 'CSK' }), player(2)];
+  let g = addManager(newLocalGame('Test', 'Asha', 'CSK', pool, 2), 'Ravi', 'MI');
+  g = setRetained(g, 'local-1', ['1']);
+  assert.throws(() => changeTeam(g, 'local-1', 'MI'), /taken/);
+  g = changeTeam(g, 'local-1', 'RCB');
+  assert.equal(g.members[0].franchise_code, 'RCB');
+  assert.deepEqual(g.members[0].retained, []);
+  assert.throws(() => changeTeam(start(g, 0), 'local-1', 'CSK'), /locked/);
 });
