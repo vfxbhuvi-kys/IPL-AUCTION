@@ -89,7 +89,8 @@ export const RETAIN_LIMIT = 8;
 export const BID_SECONDS = 7;
 export const RESULT_SECONDS = 3;
 
-export type Franchise = { name: string; short: string; color: string; ink: string };
+/** `tag` is set for car and bike garages, which have no logo and show it instead of the code. */
+export type Franchise = { name: string; short: string; color: string; ink: string; tag?: string };
 
 export const franchises: Franchise[] = [
   { short: 'CSK', name: 'Chennai Super Kings', color: '#FFCB05', ink: '#15183A' },

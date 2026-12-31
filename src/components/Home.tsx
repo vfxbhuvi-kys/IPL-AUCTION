@@ -1,11 +1,13 @@
 import { useEffect, useState, type FormEvent } from 'react';
-import { allPlayers, franchises } from '../auction';
+import { allPlayers } from '../auction';
+import { supabase } from '../supabase';
+import { isVehicle, noun, teamsFor, vehicles, type Kind } from '../vehicles';
 import type { Credentials } from '../useAuth';
 import { DemoAuction } from './Effects';
 import { OpenRooms } from './OpenRooms';
 import { Paddle, teamStyle } from './Paddle';
 
-export type Entry = { mode: 'create' | 'join'; name: string; team: string; roomName: string; code: string; poolSize: number; retain: boolean; listed: boolean };
+export type Entry = { mode: 'create' | 'join'; kind: Kind; name: string; team: string; roomName: string; code: string; poolSize: number; retain: boolean; listed: boolean };
 
 type Props = {
   signedIn: boolean; offline: boolean; onResume?: () => void; accountName: string; busy: boolean; lastCode: string;
@@ -18,24 +20,39 @@ export function Home({ signedIn, offline, onResume, accountName, busy, lastCode,
   const [team, setTeam] = useState(() => localStorage.getItem('auction-team') ?? 'CSK');
   const [roomName, setRoomName] = useState('Saturday night auction');
   const [code, setCode] = useState(lastCode);
-  const [poolSize, setPoolSize] = useState(50);
+  const [sizeChoice, setPoolSize] = useState(50);
+  const [picked, setKind] = useState<Kind>('cricket');
+  const [joinKind, setJoinKind] = useState<Kind>('cricket');
   const [retain, setRetain] = useState(true);
   const [listed, setListed] = useState(true);
   useEffect(() => { setName((current) => current || accountName); }, [accountName]);
-  const chosen = franchises.find((f) => f.short === team) ?? franchises[0];
+  // A joiner sees the teams or garages of the room whose code they typed.
+  useEffect(() => {
+    setJoinKind('cricket');
+    if (mode !== 'join' || code.length < 4 || !supabase || !signedIn) return;
+    let gone = false;
+    supabase.rpc('room_kind', { p_code: code }).then(({ data }) => { if (!gone && data) setJoinKind(data as Kind); });
+    return () => { gone = true; };
+  }, [mode, code, signedIn]);
+  const kind = mode === 'join' ? joinKind : picked;
+  const vehicle = isVehicle(kind);
+  const count = vehicle ? vehicles.filter((v) => v.kind === kind).length : allPlayers.length;
+  const poolSize = sizeChoice === 0 ? count : sizeChoice;
+  const teams = teamsFor(kind);
+  const chosen = teams.find((f) => f.short === team) ?? teams[0];
   const ready = (offline ? mode === 'create' : signedIn) && !busy && name.trim() && (mode === 'create' || code.length >= 4);
 
   const submit = (event: FormEvent) => {
     event.preventDefault();
-    if (ready) onSubmit({ mode, name: name.trim(), team: chosen.short, roomName, code, poolSize, retain, listed });
+    if (ready) onSubmit({ mode, kind, name: name.trim(), team: chosen.short, roomName, code, poolSize, retain: retain && !vehicle, listed });
   };
 
   return (
     <div className="home">
       <section className="pitch">
-        <h1>Raise your paddle. Build your team.</h1>
-        <p>A private cricket auction for up to 15 friends, each on their own phone or laptop. {allPlayers.length} real IPL players, ₹130 Cr a purse, 7 seconds to answer every bid.</p>
-        <DemoAuction />
+        <h1>Raise your paddle. Build your {vehicle ? 'garage' : 'team'}.</h1>
+        <p>A private cricket, car or bike auction for up to 15 friends, each on their own phone or laptop. {count} {vehicle ? `${noun(kind)}s with photos` : 'real IPL players'}, ₹130 Cr a purse, 7 seconds to answer every bid.</p>
+        {!vehicle && <DemoAuction />}
       </section>
 
       <div className="entry">
@@ -61,25 +78,31 @@ export function Home({ signedIn, offline, onResume, accountName, busy, lastCode,
           </label>
           {mode === 'create' ? (
             <>
+              <div className="switch three" role="group" aria-label="What to auction">
+                {([['cricket', '🏏 Cricket'], ['car', '🚗 Cars'], ['bike', '🏍️ Bikes']] as const).map(([value, label]) => (
+                  <button key={value} type="button" aria-pressed={picked === value} onClick={() => { setKind(value); setPoolSize(50); }}>{label}</button>
+                ))}
+              </div>
               <label>Room name
                 <input value={roomName} maxLength={40} onChange={(e) => setRoomName(e.target.value)} />
               </label>
-              <label>Players in the auction
-                <select value={poolSize} onChange={(e) => setPoolSize(Number(e.target.value))}>
-                  <option value={50}>50 players (quick game)</option>
-                  <option value={100}>100 players</option>
-                  <option value={allPlayers.length}>All {allPlayers.length} players (long game)</option>
+              <label>{vehicle ? `${noun(kind) === 'car' ? 'Cars' : 'Bikes'} in the auction` : 'Players in the auction'}
+                <select value={sizeChoice} onChange={(e) => setPoolSize(Number(e.target.value))}>
+                  {vehicle && <option value={25}>25 {noun(kind)}s (short game)</option>}
+                  <option value={50}>50 {noun(kind)}s (quick game)</option>
+                  {count > 100 && <option value={100}>100 {noun(kind)}s</option>}
+                  <option value={0}>All {count} {noun(kind)}s (long game)</option>
                 </select>
               </label>
-              <p className="hint">Players and their order are shuffled for every game.</p>
+              <p className="hint">{vehicle ? `${noun(kind) === 'car' ? 'Cars' : 'Bikes'}` : 'Players'} and their order are shuffled for every game.</p>
               <label className="check">
                 <input type="checkbox" checked={listed} onChange={(e) => setListed(e.target.checked)} />
                 <span>Show this auction on the home page<small>Anyone with an account can see it, with your name, and join. Untick to keep it to your invite code.</small></span>
               </label>
-              <label className="check">
+              {!vehicle && <label className="check">
                 <input type="checkbox" checked={retain} onChange={(e) => setRetain(e.target.checked)} />
                 <span>Let managers retain players<small>Before the start, each manager can keep up to 8 of their real team’s players, or none. Salaries come out of the ₹130 Cr.</small></span>
-              </label>
+              </label>}
             </>
           ) : (
             <label>Invite code
@@ -89,11 +112,11 @@ export function Home({ signedIn, offline, onResume, accountName, busy, lastCode,
           )}
 
           <fieldset>
-            <legend>Your paddle: <b>{chosen.name}</b></legend>
+            <legend>Your {vehicle ? 'garage' : 'paddle'}: <b>{chosen.name}</b></legend>
             <div className="rack">
-              {franchises.map((f) => (
+              {teams.map((f) => (
                 <label key={f.short} className="rack-slot" style={teamStyle(f)} title={f.name}>
-                  <input type="radio" name="team" value={f.short} checked={team === f.short} onChange={() => setTeam(f.short)} aria-label={f.name} />
+                  <input type="radio" name="team" value={f.short} checked={chosen.short === f.short} onChange={() => setTeam(f.short)} aria-label={f.name} />
                   <Paddle team={f} />
                 </label>
               ))}

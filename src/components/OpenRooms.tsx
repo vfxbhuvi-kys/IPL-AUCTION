@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { supabase } from '../supabase';
 
-export type OpenRoom = { code: string; name: string; host: string; managers: number; status: 'lobby' | 'live'; mine: boolean };
+export type OpenRoom = { code: string; name: string; host: string; managers: number; status: 'lobby' | 'live'; mine: boolean; kind?: 'cricket' | 'car' | 'bike' };
 
 /** Auctions their hosts chose to show, newest first. Choosing one fills in the join form. */
 export function OpenRooms({ onPick }: { onPick: (code: string) => void }) {
@@ -27,7 +27,7 @@ export function OpenRooms({ onPick }: { onPick: (code: string) => void }) {
         {rooms.map((r) => (
           <li key={r.code}>
             <span>
-              <b>{r.name}</b>
+              <b>{r.kind === 'car' ? '🚗 ' : r.kind === 'bike' ? '🏍️ ' : '🏏 '}{r.name}</b>
               <small>{r.mine ? 'Created by you' : `Created by ${r.host}`}. {r.managers} of 15 managers, {r.status === 'live' ? 'auction running' : 'not started'}.</small>
             </span>
             <button type="button" className="primary" disabled={!r.mine && r.managers >= 15} onClick={() => onPick(r.code)}>

@@ -1,5 +1,6 @@
 // The auction run on one phone, for when there is no internet. Mirrors the rules in supabase/migrations.
 import { BID_SECONDS, franchises, jumpBid, JUMPS, keptBy, nextBid, RETAIN_LIMIT, RESULT_SECONDS, type Player } from './auction';
+import type { Kind, PoolEntry } from './vehicles';
 import type { LotPlayer, Member, RoomData } from './types';
 
 export const LOCAL_ID = 'local';
@@ -34,19 +35,17 @@ export function changeTeam(data: RoomData, userId: string, team: string): RoomDa
   return { ...data, members: data.members.map((m) => (m.user_id === userId ? { ...m, franchise_code: team, retained: [] } : m)) };
 }
 
-/** The host removes a manager. Their players go back to the end of the queue and their bids are dropped. */
+/** The host removes a manager. Their bids are dropped and their players leave the auction with them. */
 export function removeManager(data: RoomData, userId: string, now: number): RoomData {
   const { room } = data;
   if (userId === room.host_user_id) throw new Error('The host cannot be removed.');
   if (room.status === 'completed') throw new Error('The auction has ended.');
-  let order = Math.max(0, ...data.players.map((p) => p.player_order));
   return {
     ...data,
     room: { ...room, bid_deadline: room.bid_deadline && !room.paused_at ? iso(now + BID_SECONDS * 1000) : room.bid_deadline },
     members: data.members.filter((m) => m.user_id !== userId),
     bids: data.bids.filter((b) => b.bidder_user_id !== userId),
-    players: data.players.map((p) => p.sold_to !== userId ? p
-      : { ...p, status: 'upcoming', sold_to: null, sold_price_cr: null, reauction_count: 0, player_order: ++order }),
+    players: data.players.filter((p) => p.sold_to !== userId),
   };
 }
 
@@ -64,10 +63,10 @@ export function setRetained(data: RoomData, userId: string, ids: string[]): Room
 }
 
 /** `pool` is already in lot order. */
-export function newLocalGame(roomName: string, hostName: string, team: string, pool: Player[], retainSize: number | null = null): RoomData {
+export function newLocalGame(roomName: string, hostName: string, team: string, pool: PoolEntry[], retainSize: number | null = null, kind: Kind = 'cricket'): RoomData {
   const empty: RoomData = {
     room: {
-      id: LOCAL_ID, invite_code: 'LOCAL', name: roomName.trim() || 'Auction Arena', host_user_id: 'local-1', status: 'lobby',
+      id: LOCAL_ID, kind, invite_code: 'LOCAL', name: roomName.trim() || 'Auction Arena', host_user_id: 'local-1', status: 'lobby',
       purse_cr: PURSE, squad_limit: SQUAD_LIMIT, overseas_limit: OVERSEAS_LIMIT,
       pool_size: retainSize, current_player_id: null, bid_deadline: null, next_lot_at: null, paused_at: null,
     },
@@ -77,7 +76,7 @@ export function newLocalGame(roomName: string, hostName: string, team: string, p
       base_price_cr: p.base, is_overseas: p.overseas, batting: p.batting, bowling: p.bowling, status: 'upcoming',
       sold_to: null, sold_price_cr: null, player_order: i + 1, reauction_count: 0,
       actual_sold_price_cr: p.actualSoldPrice, actual_winner: p.actualTeam,
-      retained_by: retainSize ? keptBy(p) : null,
+      retained_by: retainSize ? keptBy(p as Player) : null,
     })),
   };
   return addManager(empty, hostName, team);
@@ -176,6 +175,20 @@ function nextLot(data: RoomData, now: number): RoomData {
   const next = data.players.find((p) => p.status === 'upcoming');
   if (next) return openLot(data, next, now);
   return { ...data, room: { ...data.room, status: 'completed', next_lot_at: null } };
+}
+
+/** The host stops the auction. The open lot goes to its top bidder; everyone still waiting is unsold. Mirrors end_auction. */
+export function endAuction(data: RoomData): RoomData {
+  if (data.room.status !== 'live') throw new Error('The auction is not running.');
+  const open = data.players.find((p) => p.id === data.room.current_player_id);
+  const leader = open && topBid(data, open);
+  return {
+    ...data,
+    room: { ...data.room, status: 'completed', current_player_id: null, bid_deadline: null, next_lot_at: null, paused_at: null },
+    players: data.players.map((p) => leader && p.id === open!.id
+      ? { ...p, status: 'sold', sold_to: leader.bidder_user_id, sold_price_cr: leader.amount_cr }
+      : p.status === 'upcoming' || p.status === 'live' ? { ...p, status: 'unsold' } : p),
+  };
 }
 
 /** Moves the auction on when a clock runs out. Returns the same object when nothing is due. */

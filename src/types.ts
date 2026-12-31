@@ -3,6 +3,7 @@ export type Room = {
   status: 'lobby' | 'live' | 'completed';
   purse_cr: number; squad_limit: number; overseas_limit: number;
   pool_size?: number | null;
+  kind?: 'cricket' | 'car' | 'bike';
   current_player_id: string | null; bid_deadline: string | null; next_lot_at: string | null; paused_at: string | null;
 };
 export type Member = { room_id: string; user_id: string; display_name: string; franchise_code: string | null; retained?: string[] };

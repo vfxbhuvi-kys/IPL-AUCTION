@@ -1,9 +1,11 @@
 // End-of-auction awards, scored on each player's IPL 2026 season.
 import { playerById, type Player } from './auction';
 import type { LotPlayer, Member, RoomData } from './types';
+import { isVehicle, vehicleById } from './vehicles';
 
 /** Only the best eleven count, so a bigger squad does not win by size alone. */
 export const TEAM_SIZE = 11;
+export const GARAGE_SIZE = 5;
 
 export type Scored = { player: LotPlayer; batting: number; bowling: number; points: number };
 export type TeamAwards = {
@@ -19,15 +21,25 @@ function score(player: LotPlayer, stats: Map<string, Player>): Scored {
   return { player, batting, bowling, points: batting + bowling };
 }
 
+/** For a vehicle, `batting` holds its power and `bowling` its top speed. */
+function scoreVehicle(player: LotPlayer): Scored {
+  const v = vehicleById.get(player.source_player_id);
+  const batting = v?.hp ?? 0;
+  const bowling = v?.speed ?? 0;
+  return { player, batting, bowling, points: batting + bowling };
+}
+
 /** The highest scorer on `key`, if anyone scored at all. */
 const top = (list: Scored[], key: 'batting' | 'bowling' | 'points') =>
   list.reduce<Scored | undefined>((best, s) => (s[key] > (best?.[key] ?? 0) ? s : best), undefined);
 
 export function awards(data: RoomData, stats: Map<string, Player> = playerById) {
-  const sold = data.players.filter((p) => p.status === 'sold').map((p) => score(p, stats));
+  const vehicle = isVehicle(data.room.kind);
+  const size = vehicle ? GARAGE_SIZE : TEAM_SIZE;
+  const sold = data.players.filter((p) => p.status === 'sold').map((p) => (vehicle ? scoreVehicle(p) : score(p, stats)));
   const teams: TeamAwards[] = data.members.map((member) => {
     const squad = sold.filter((s) => s.player.sold_to === member.user_id);
-    const eleven = squad.map((s) => s.points).sort((a, b) => b - a).slice(0, TEAM_SIZE);
+    const eleven = squad.map((s) => s.points).sort((a, b) => b - a).slice(0, size);
     return {
       member,
       points: eleven.reduce((sum, n) => sum + n, 0),

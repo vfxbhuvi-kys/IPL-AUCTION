@@ -2,13 +2,15 @@ import { useRef, type CSSProperties } from 'react';
 import { REACTIONS, setName } from '../auction';
 import type { LotPlayer, RoomData } from '../types';
 import type { Reaction } from '../useRoom';
+import { isVehicle } from '../vehicles';
 
 /** Which set is being sold and which comes after it. */
 export function UpNext({ data, lastPlayer }: { data: RoomData; lastPlayer?: LotPlayer }) {
   const live = data.players.find((p) => p.id === data.room.current_player_id);
   const upcoming = data.players.filter((p) => p.status === 'upcoming');
   const queue = live ? [live, ...upcoming] : upcoming;
-  if (data.room.status !== 'live' || queue.length === 0) return null;
+  // Cars and bikes are fully shuffled, so they have no sets to announce.
+  if (data.room.status !== 'live' || queue.length === 0 || isVehicle(data.room.kind)) return null;
 
   const set = (p: LotPlayer) => setName(p.role, p.bowling);
   const now = set(queue[0]);

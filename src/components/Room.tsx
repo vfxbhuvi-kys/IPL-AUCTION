@@ -1,6 +1,6 @@
 import { useRef, useState, type FormEvent } from 'react';
-import { awards, TEAM_SIZE, type Scored } from '../awards';
-import { BID_SECONDS, franchises, jumpBid, JUMPS, nextBid, playerById, RESULT_SECONDS } from '../auction';
+import { awards, GARAGE_SIZE, TEAM_SIZE, type Scored } from '../awards';
+import { BID_SECONDS, jumpBid, JUMPS, nextBid, playerById, RESULT_SECONDS } from '../auction';
 import type { LotPlayer, Member, RoomData } from '../types';
 import { Confetti, Gavel } from './Effects';
 import { Paddle, teamStyle } from './Paddle';
@@ -12,12 +12,13 @@ import { useSounds } from '../useSounds';
 import { budgetWarning, SQUAD_TARGET } from '../budget';
 import { MyTeam, Rivals } from './Teams';
 
-import { cr, teamOf, total } from '../format';
+import { cr, tagOf, teamOf, total } from '../format';
+import { isVehicle, noun, teamsFor, vehicleById } from '../vehicles';
 
 type Props = {
   data: RoomData; userId: string; msLeft: number | null; msToNext: number | null; busy: boolean;
   onStart: () => void; onRetain: (memberId: string, ids: string[]) => void;
-  onTeam: (memberId: string, team: string) => void; onKick: (memberId: string) => void; onBid: (playerId: string, amount: number, bidderId?: string) => void;
+  onTeam: (memberId: string, team: string) => void; onKick: (memberId: string) => void; onEnd: () => void; onBid: (playerId: string, amount: number, bidderId?: string) => void;
   onUnsold: () => void; onPause: (paused: boolean) => void; onPickNext: (playerId: string) => void;
   reactions: Reaction[]; onReact: (emoji: string) => void; onCopy: () => void; onExit: () => void; onClose: () => void;
   /** Set when the auction runs on this one phone, with no internet. */
@@ -47,6 +48,11 @@ export function Room(props: Props) {
         {room.status === 'live' && room.host_user_id === userId && (
           <button className="control" disabled={props.busy} onClick={() => props.onPause(!room.paused_at)}>{room.paused_at ? '▶' : '⏸'}<span className="wide"> {room.paused_at ? 'Resume' : 'Pause'}</span></button>
         )}
+        {room.status === 'live' && isHost && (
+          <button className="control" disabled={props.busy} onClick={() => {
+            if (window.confirm(`End the auction now and show the final results? A ${noun(room.kind)} with a bid goes to the top bidder. This cannot be undone.`)) props.onEnd();
+          }}>End auction</button>
+        )}
         <button className="control" onClick={sound.toggle} aria-pressed={!sound.muted} aria-label={sound.muted ? 'Sound off' : 'Sound on'}>{sound.muted ? '🔇' : '🔊'}<span className="wide"> {sound.muted ? 'Sound off' : 'Sound on'}</span></button>
         <button className="quiet" onClick={onExit} title={props.local ? 'The auction is saved on this phone.' : 'Your seat is kept. Rejoin with the same code.'}>Exit<span className="wide"> to home</span></button>
         {isHost && <button className="control danger" disabled={props.busy} onClick={close}>Close room</button>}
@@ -57,9 +63,9 @@ export function Room(props: Props) {
           <ul>
             {members.filter((m) => m.user_id !== room.host_user_id).map((m) => (
               <li key={m.user_id}>
-                <span>{m.display_name} ({m.franchise_code})</span>
+                <span>{m.display_name} ({tagOf(m, room.kind)})</span>
                 <button className="control danger" disabled={props.busy} onClick={() => {
-                  if (window.confirm(`Remove ${m.display_name}? Their players go back into the auction and they cannot rejoin this room.`)) props.onKick(m.user_id);
+                  if (window.confirm(`Remove ${m.display_name}? Their ${noun(room.kind)}s leave the auction with them and they cannot rejoin this room.`)) props.onKick(m.user_id);
                 }}>Remove</button>
               </li>
             ))}
@@ -76,22 +82,23 @@ function Lobby({ data, userId, busy, onStart, onRetain, onTeam, local }: Props) 
   const isHost = room.host_user_id === userId;
   const seated = members.filter((m) => m.franchise_code).length;
   const me = local ? undefined : members.find((m) => m.user_id === userId);
-  const myTeam = teamOf(me);
+  const myTeam = teamOf(me, room.kind);
+  const teams = teamsFor(room.kind);
   return (
     <section className="lobby">
       <h2>Who’s at the table</h2>
       {local ? <AddManager data={data} onAdd={local.onAddManager} /> : <a className="whatsapp" target="_blank" rel="noreferrer"
-        href={`https://wa.me/?text=${encodeURIComponent(`Join my cricket auction "${room.name}". Room code: ${room.invite_code}\n${window.location.origin}/?room=${room.invite_code}`)}`}>
+        href={`https://wa.me/?text=${encodeURIComponent(`Join my ${room.kind ?? 'cricket'} auction "${room.name}". Room code: ${room.invite_code}\n${window.location.origin}/?room=${room.invite_code}`)}`}>
         Invite on WhatsApp
       </a>}
       {me && myTeam && (
         <div className="my-banner" style={teamStyle(myTeam)}>
           <Paddle team={myTeam} />
-          <span><b>You are {myTeam.name}</b><small>Tap any free team to switch.</small></span>
+          <span><b>You are {myTeam.name}</b><small>Tap any free {isVehicle(room.kind) ? 'garage' : 'team'} to switch.</small></span>
         </div>
       )}
       <ul className="seats">
-        {franchises.map((f) => {
+        {teams.map((f) => {
           const member = members.find((m) => m.franchise_code === f.short);
           const seat = <>
             <Paddle team={f} size="large" />
@@ -113,7 +120,7 @@ function Lobby({ data, userId, busy, onStart, onRetain, onTeam, local }: Props) 
             <li key={m.user_id}>
               <b>{m.display_name}</b>
               <select aria-label={`${m.display_name}’s team`} value={m.franchise_code ?? ''} onChange={(e) => onTeam(m.user_id, e.target.value)}>
-                {franchises.filter((f) => f.short === m.franchise_code || !members.some((x) => x.franchise_code === f.short))
+                {teams.filter((f) => f.short === m.franchise_code || !members.some((x) => x.franchise_code === f.short))
                   .map((f) => <option key={f.short} value={f.short}>{f.name}</option>)}
               </select>
             </li>
@@ -133,7 +140,7 @@ function Lobby({ data, userId, busy, onStart, onRetain, onTeam, local }: Props) 
 function AddManager({ data, onAdd }: { data: RoomData; onAdd: (name: string, team: string) => void }) {
   const [name, setName] = useState('');
   const [picked, setPicked] = useState('');
-  const open = franchises.filter((f) => !data.members.some((m) => m.franchise_code === f.short));
+  const open = teamsFor(data.room.kind).filter((f) => !data.members.some((m) => m.franchise_code === f.short));
   const team = open.find((f) => f.short === picked) ?? open[0];
   if (!team) return null;
   const submit = (event: FormEvent) => {
@@ -178,7 +185,7 @@ function Floor(props: Props) {
           onKick={room.host_user_id === userId && room.status === 'live' ? props.onKick : undefined} busy={props.busy} />
       </div>
       <nav className="tabs" aria-label="Show">
-        {[['mine', 'My team'], ['rivals', 'Other teams'], ['catalogue', 'Still to come']].map(([id, label]) => (
+        {[['mine', isVehicle(room.kind) ? 'My garage' : 'My team'], ['rivals', isVehicle(room.kind) ? 'Other garages' : 'Other teams'], ['catalogue', 'Still to come']].map(([id, label]) => (
           <button key={id} aria-pressed={tab === id} onClick={() => setTab(id)}>{label}</button>
         ))}
       </nav>
@@ -201,7 +208,7 @@ function Lot({ player, data, userId, msLeft, busy, onBid, onUnsold, local }: Pro
   const closed = msLeft === 0;
   /** Why this manager cannot bid right now, or an empty string. */
   const blockedFor = (managerId: string, amount: number) => {
-    const myTeam = teamOf(members.find((m) => m.user_id === managerId));
+    const myTeam = teamOf(members.find((m) => m.user_id === managerId), room.kind);
     const squad = players.filter((p) => p.sold_to === managerId);
     return !myTeam ? 'You have no franchise' :
     room.paused_at ? 'Paused' :
@@ -215,7 +222,8 @@ function Lot({ player, data, userId, msLeft, busy, onBid, onUnsold, local }: Pro
   const bidders = local ? members : members.filter((m) => m.user_id === userId);
   const secondsLeft = msLeft === null ? BID_SECONDS : Math.ceil(msLeft / 1000);
   const fraction = msLeft === null ? 1 : Math.min(1, msLeft / (BID_SECONDS * 1000));
-  const leadTeam = teamOf(leaderMember);
+  const leadTeam = teamOf(leaderMember, room.kind);
+  const vehicle = vehicleById.get(player.source_player_id);
   const real = playerById.get(player.source_player_id);
   const form = real?.form;
 
@@ -231,11 +239,16 @@ function Lot({ player, data, userId, msLeft, busy, onBid, onUnsold, local }: Pro
         <div className="profile">
           <h2>{player.player_name}</h2>
           <p className="style-line">
-            {[player.batting === 'LHB' ? 'Left-hand bat' : player.batting === 'RHB' ? 'Right-hand bat' : '',
+            {vehicle ? vehicle.brand : [player.batting === 'LHB' ? 'Left-hand bat' : player.batting === 'RHB' ? 'Right-hand bat' : '',
               player.bowling && player.bowling !== '—' ? player.bowling.toLowerCase() : ''].filter(Boolean).join(', ')}
           </p>
           <p className="style-line">Base price <b>{cr(player.base_price_cr)}</b></p>
-          {form ? (
+          {vehicle ? (
+            <dl className="form" aria-label="Figures">
+              <div><dt>Power (hp)</dt><dd>{vehicle.hp}</dd></div>
+              <div><dt>Top speed (km/h)</dt><dd>{vehicle.speed}</dd></div>
+            </dl>
+          ) : form ? (
             <dl className="form" aria-label="IPL 2026 season">
               <div><dt>Matches</dt><dd>{form.matches}</dd></div>
               <div><dt>Runs</dt><dd>{form.runs}</dd></div>
@@ -245,6 +258,7 @@ function Lot({ player, data, userId, msLeft, busy, onBid, onUnsold, local }: Pro
             </dl>
           ) : <p className="style-line">Did not play in IPL 2026, so there are no season figures.</p>}
           {form && <small className="season">IPL 2026 season</small>}
+          {vehicle && <small className="season">Approximate figures. The price is a game value.</small>}
         </div>
       </div>
 
@@ -255,7 +269,7 @@ function Lot({ player, data, userId, msLeft, busy, onBid, onUnsold, local }: Pro
           <span>{leader ? 'Highest bid' : 'Opens at'}</span>
           {leadTeam && <span className="raised" key={leader.id}><Paddle team={leadTeam} /></span>}
           <strong key={price}>{cr(price)}</strong>
-          <span className="holder">{leaderMember ? `${leaderMember.display_name} (${leaderMember.franchise_code})` : 'No bids yet'}</span>
+          <span className="holder">{leaderMember ? `${leaderMember.display_name} (${tagOf(leaderMember, room.kind)})` : 'No bids yet'}</span>
         </div>
         <div className={`clock ${secondsLeft <= 3 ? 'urgent' : ''}`} role="timer" aria-label={`${secondsLeft} seconds left`}>
           <svg viewBox="0 0 100 100" aria-hidden="true">
@@ -268,21 +282,21 @@ function Lot({ player, data, userId, msLeft, busy, onBid, onUnsold, local }: Pro
 
       <ol className="trail" aria-label="Recent bids">
         {lotBids.slice(0, 4).map((bid) => {
-          const team = teamOf(members.find((m) => m.user_id === bid.bidder_user_id));
-          return <li key={bid.id} style={team && teamStyle(team)}><b>{team?.short}</b> {cr(Number(bid.amount_cr))}</li>;
+          const team = teamOf(members.find((m) => m.user_id === bid.bidder_user_id), room.kind);
+          return <li key={bid.id} style={team && teamStyle(team)}><b>{team?.tag ?? team?.short}</b> {cr(Number(bid.amount_cr))}</li>;
         })}
       </ol>
 
       <div className={local ? 'actions shared' : 'actions'}>
         {bidders.map((manager) => {
-          const team = teamOf(manager);
+          const team = teamOf(manager, room.kind);
           const blocked = blockedFor(manager.user_id, ask);
           const squad = players.filter((p) => p.sold_to === manager.user_id);
           // What winning at this price would leave for the places still empty.
-          const warning = !blocked && budgetWarning(squad.length + 1, Number(room.purse_cr) - total(squad) - ask);
+          const warning = !blocked && !isVehicle(room.kind) && budgetWarning(squad.length + 1, Number(room.purse_cr) - total(squad) - ask);
           return (
             <div key={manager.user_id} className="bidder" style={team && teamStyle(team)}>
-              {local && <small>{manager.display_name} ({team?.short})</small>}
+              {local && <small>{manager.display_name} ({team?.tag ?? team?.short})</small>}
               <button className="bid" disabled={busy || !!blocked} onClick={() => onBid(player.id, ask, manager.user_id)}>
                 {blocked || <><span>Bid</span> <b>{cr(ask)}</b></>}
               </button>
@@ -321,7 +335,8 @@ function Between({ data, msToNext, lastId }: Props & { lastId: string }) {
   const lastSale = bids.map((bid) => players.find((p) => p.id === bid.player_id)).find((p) => p?.status === 'sold');
   const last = players.find((p) => p.id === lastId) ?? lastSale;
   const buyer = members.find((m) => m.user_id === last?.sold_to);
-  const team = teamOf(buyer);
+  const team = teamOf(buyer, data.room.kind);
+  const item = noun(data.room.kind);
   const seconds = Math.min(RESULT_SECONDS, Math.ceil((msToNext ?? 0) / 1000));
   return (
     <article className="lot result">
@@ -331,10 +346,10 @@ function Between({ data, msToNext, lastId }: Props & { lastId: string }) {
           <span className={`stamp ${last.status}`}>{last.status === 'sold' ? 'Sold' : 'Unsold'}</span>
           <PlayerPhoto player={last} />
           <h2>{last.player_name}</h2>
-          <p>{last.status === 'sold' ? `To ${buyer?.display_name} (${buyer?.franchise_code}) for ${cr(Number(last.sold_price_cr))}.` : 'No bids.'}</p>
+          <p>{last.status === 'sold' ? `To ${buyer?.display_name} (${tagOf(buyer, data.room.kind)}) for ${cr(Number(last.sold_price_cr))}.` : 'No bids.'}</p>
         </>
-      ) : <h2>Ready for the next player</h2>}
-      <p className="hint" role="status">{data.room.paused_at ? 'Paused' : seconds > 0 ? `Next player in ${seconds}…` : 'Bringing out the next player…'}</p>
+      ) : <h2>Ready for the next {item}</h2>}
+      <p className="hint" role="status">{data.room.paused_at ? 'Paused' : seconds > 0 ? `Next ${item} in ${seconds}…` : `Bringing out the next ${item}…`}</p>
     </article>
   );
 }
@@ -342,42 +357,51 @@ function Between({ data, msToNext, lastId }: Props & { lastId: string }) {
 function Awards({ data }: { data: RoomData }) {
   const { teams, best } = awards(data);
   if (!best) return null;
+  const { kind } = data.room;
+  const vehicle = isVehicle(kind);
   const owner = data.members.find((m) => m.user_id === best.player.sold_to);
   const line = (label: string, pick: Scored | undefined, points: number | undefined) => (
     <div><dt>{label}</dt><dd>{pick ? <>{pick.player.player_name} <small>{points}</small></> : '–'}</dd></div>
   );
   return (
     <section className="awards">
-      <h3>Winner: {teams[0].member.display_name} ({teams[0].member.franchise_code})</h3>
-      <p>Best player of the auction: <b>{best.player.player_name}</b>, {best.points} points ({owner?.franchise_code}).</p>
+      <h3>Winner: {teams[0].member.display_name} ({tagOf(teams[0].member, kind)})</h3>
+      <p>Best {noun(kind)} of the auction: <b>{best.player.player_name}</b>, {best.points} points ({tagOf(owner, kind)}).</p>
       <ol>
         {teams.map((t) => {
-          const team = teamOf(t.member);
+          const team = teamOf(t.member, kind);
           return (
             <li key={t.member.user_id} style={team && teamStyle(team)}>
-              <header><b>{t.member.display_name} ({t.member.franchise_code})</b><span>{t.points} points</span></header>
+              <header><b>{t.member.display_name} ({tagOf(t.member, kind)})</b><span>{t.points} points</span></header>
               <dl>
-                {line('Best batter', t.batter, t.batter?.batting)}
-                {line('Best bowler', t.bowler, t.bowler?.bowling)}
-                {line('Best all-rounder', t.allRounder, t.allRounder?.points)}
+                {line(vehicle ? 'Most powerful (hp)' : 'Best batter', t.batter, t.batter?.batting)}
+                {line(vehicle ? 'Fastest (km/h)' : 'Best bowler', t.bowler, t.bowler?.bowling)}
+                {!vehicle && line('Best all-rounder', t.allRounder, t.allRounder?.points)}
                 {line('Best overall', t.best, t.best?.points)}
               </dl>
             </li>
           );
         })}
       </ol>
-      <small>Points come from IPL 2026: runs weighted by strike rate, plus 25 a wicket weighted by economy. A team’s total is its best {TEAM_SIZE} players. Players who did not play in IPL 2026 score 0.</small>
+      <small>{vehicle
+        ? `A ${noun(kind)} scores its power in hp plus its top speed in km/h. A garage’s total is its best ${GARAGE_SIZE} ${noun(kind)}s.`
+        : `Points come from IPL 2026: runs weighted by strike rate, plus 25 a wicket weighted by economy. A team’s total is its best ${TEAM_SIZE} players. Players who did not play in IPL 2026 score 0.`}</small>
     </section>
   );
 }
 
 function Finished({ data }: Props) {
   const sold = data.players.filter((p) => p.status === 'sold');
+  const { kind } = data.room;
   const exportCsv = () => {
-    const rows = [['Player', 'Country', 'Role', 'Franchise', 'Manager', 'Sold price (Cr)', 'Overseas'],
+    const columns = isVehicle(kind)
+      ? [noun(kind) === 'car' ? 'Car' : 'Bike', 'Country', 'Type', 'Garage', 'Manager', 'Sold price (Cr)']
+      : ['Player', 'Country', 'Role', 'Franchise', 'Manager', 'Sold price (Cr)', 'Overseas'];
+    const rows = [columns,
       ...sold.map((p) => {
         const m = data.members.find((x) => x.user_id === p.sold_to);
-        return [p.player_name, p.country, p.role, m?.franchise_code ?? '', m?.display_name ?? '', Number(p.sold_price_cr).toFixed(2), p.is_overseas ? 'Yes' : 'No'];
+        const team = isVehicle(kind) ? teamOf(m, kind)?.name : m?.franchise_code;
+        return [p.player_name, p.country, p.role, team ?? '', m?.display_name ?? '', Number(p.sold_price_cr).toFixed(2), p.is_overseas ? 'Yes' : 'No'].slice(0, columns.length);
       })];
     // Leading =+-@ would be run as a formula by spreadsheet apps.
     const cell = (v: string) => `"${(/^[=+\-@]/.test(v) ? `'${v}` : v).replace(/"/g, '""')}"`;
@@ -389,7 +413,7 @@ function Finished({ data }: Props) {
   return (
     <article className="lot result">
       <h2>That’s the auction</h2>
-      <p>{sold.length} players sold for {cr(total(sold))}.</p>
+      <p>{sold.length} {noun(kind)}s sold for {cr(total(sold))}.</p>
       <Awards data={data} />
       <button className="primary" onClick={exportCsv}>Download results (CSV)</button>
     </article>
@@ -405,12 +429,14 @@ function Catalogue({ data, busy, onPickNext }: { data: RoomData; busy: boolean; 
   const waiting = data.players.filter((p) => p.status === 'upcoming');
   const next = data.players.filter((p) => p.status === 'upcoming').sort((a, b) => a.player_order - b.player_order)[0];
   const shown = waiting.filter((p) => (role === 'All' || p.role === role) && `${p.player_name} ${p.country}`.toLowerCase().includes(query));
+  const { kind } = data.room;
+  const roles = isVehicle(kind) ? ['All', ...new Set(data.players.map((p) => p.role).sort())] : ROLES;
   return (
     <aside className="catalogue">
       <h3>Still to come <span>{waiting.length}</span></h3>
-      <input type="search" aria-label="Search players" placeholder="Search name or country" value={search} onChange={(e) => setSearch(e.target.value)} />
+      <input type="search" aria-label={`Search ${noun(kind)}s`} placeholder="Search name or country" value={search} onChange={(e) => setSearch(e.target.value)} />
       <div className="chips">
-        {ROLES.map((r) => <button key={r} aria-pressed={role === r} onClick={() => setRole(r)}>{r === 'WK-Batter' ? 'Keeper' : r}</button>)}
+        {roles.map((r) => <button key={r} aria-pressed={role === r} onClick={() => setRole(r)}>{r === 'WK-Batter' ? 'Keeper' : r}</button>)}
       </div>
       <ol>
         {shown.map((p) => (
@@ -423,7 +449,7 @@ function Catalogue({ data, busy, onPickNext }: { data: RoomData; busy: boolean; 
           </li>
         ))}
       </ol>
-      {shown.length === 0 && <p className="hint">No players match.</p>}
+      {shown.length === 0 && <p className="hint">No {noun(kind)}s match.</p>}
     </aside>
   );
 }

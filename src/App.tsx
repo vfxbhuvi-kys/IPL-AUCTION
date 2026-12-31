@@ -1,8 +1,9 @@
 import { useCallback, useEffect, useState } from 'react';
 import { drawPool, keptBy, withReserves } from './auction';
+import { asEntry, drawVehicles, isVehicle, type PoolEntry } from './vehicles';
 import { Home, type Entry } from './components/Home';
 import { Room } from './components/Room';
-import { addManager, bid, changeTeam, closeLot, LOCAL_ID, newLocalGame, pickNext, removeManager, setPaused, setRetained, start } from './local';
+import { addManager, bid, changeTeam, closeLot, endAuction, LOCAL_ID, newLocalGame, pickNext, removeManager, setPaused, setRetained, start } from './local';
 import { supabase } from './supabase';
 import { useAuth } from './useAuth';
 import { useConnection } from './useConnection';
@@ -67,11 +68,14 @@ export default function App() {
     finally { await refresh(); }
   });
 
-  const pool = (size: number) => {
-    const last = new Set<number>(JSON.parse(localStorage.getItem('auction-last-players') ?? '[]'));
-    const drawn = drawPool(size, last);
-    localStorage.setItem('auction-last-players', JSON.stringify(drawn.map((p) => p.id)));
-    return drawn;
+  /** The draw for a new room, remembering it so the next game brings different names. */
+  const pool = ({ kind, poolSize, retain }: Entry): PoolEntry[] => {
+    const key = isVehicle(kind) ? `auction-last-${kind}s` : 'auction-last-players';
+    const last = JSON.parse(localStorage.getItem(key) ?? '[]');
+    const drawn = kind === 'cricket' ? drawPool(poolSize, new Set<number>(last)) : drawVehicles(kind, poolSize, new Set<string>(last));
+    localStorage.setItem(key, JSON.stringify(drawn.map((p) => p.id)));
+    if (kind !== 'cricket') return (drawn as ReturnType<typeof drawVehicles>).map(asEntry);
+    return retain ? withReserves(drawn as ReturnType<typeof drawPool>) : (drawn as ReturnType<typeof drawPool>);
   };
 
   const enter = (entry: Entry) => run(async () => {
@@ -79,21 +83,20 @@ export default function App() {
     localStorage.setItem('auction-team', entry.team);
     if (!connected) {
       if (entry.mode === 'join') throw new Error('Joining with a code needs internet.');
-      const drawn = pool(entry.poolSize);
-      phone.create(newLocalGame(entry.roomName, entry.name, entry.team, entry.retain ? withReserves(drawn) : drawn, entry.retain ? entry.poolSize : null));
+      phone.create(newLocalGame(entry.roomName, entry.name, entry.team, pool(entry), entry.retain ? entry.poolSize : null, entry.kind));
       openLocal();
       return;
     }
     let code = entry.code;
     if (entry.mode === 'create') {
-      const drawn = pool(entry.poolSize);
-      const players = (entry.retain ? withReserves(drawn) : drawn).map((player) => {
-        const { form, how, ...p } = player;
-        return { ...p, id: String(p.id), retainedBy: entry.retain ? keptBy(player) : null };
+      const players = pool(entry).map((player) => {
+        const { form, how, ...p } = player as Extract<PoolEntry, { how: string }>;
+        return { ...p, id: String(p.id), retainedBy: entry.retain ? keptBy(player as Extract<PoolEntry, { how: string }>) : null };
       });
       const created = await call<{ invite_code: string; room_id: string }>('create_auction_room', {
         p_name: entry.roomName, p_display_name: entry.name, p_players: players, p_purse: 130, p_squad_limit: 25, p_overseas_limit: 8,
       });
+      if (entry.kind !== 'cricket') await call('set_room_kind', { p_room_id: created.room_id, p_kind: entry.kind });
       if (entry.listed) await call('set_room_listed', { p_room_id: created.room_id, p_listed: true });
       if (entry.retain) await call('set_room_retention', { p_room_id: created.room_id, p_pool_size: entry.poolSize });
       code = created.invite_code;
@@ -146,6 +149,7 @@ export default function App() {
             onClose={() => { phone.close(); forgetRoom(); }} onCopy={() => {}} onExit={exit} reactions={[]} onReact={() => {}}
             onPause={(paused) => phone.change((game, now) => setPaused(game, paused, now))}
             onStart={() => phone.change(start)}
+            onEnd={() => phone.change(endAuction)}
             onPickNext={(playerId) => phone.change((game) => pickNext(game, playerId))}
             onKick={(memberId) => phone.change((game, now) => removeManager(game, memberId, now))}
             onRetain={(memberId, ids) => phone.change((game) => setRetained(game, memberId, ids))}
@@ -156,6 +160,7 @@ export default function App() {
           <Room data={data} userId={userId} msLeft={msLeft} msToNext={msToNext} busy={busy} onClose={closeRoom} onCopy={copy} onExit={exit}
             reactions={reactions} onReact={react} onPause={(paused) => act('set_auction_paused', { p_paused: paused })}
             onStart={() => act('start_auction')}
+            onEnd={() => act('end_auction')}
             onPickNext={(playerId) => act('pick_next_player', { p_player_id: playerId })}
             onKick={(memberId) => act('kick_manager', { p_user_id: memberId })}
             onRetain={(_, ids) => act('set_my_retentions', { p_ids: ids })}

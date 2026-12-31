@@ -2,11 +2,12 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { allPlayers, drawPool, franchises, type Player } from '../src/auction';
-import { addManager, bid, changeTeam, newLocalGame, pickNext, removeManager, reopen, setPaused, setRetained, start, tick } from '../src/local';
+import { addManager, bid, changeTeam, endAuction, newLocalGame, pickNext, removeManager, reopen, setPaused, setRetained, start, tick } from '../src/local';
 import { awards } from '../src/awards';
 import { cr } from '../src/format';
 import { budgetWarning } from '../src/budget';
 import { coalesce } from '../src/coalesce';
+import { asEntry, drawVehicles, garages, teamsFor, vehicles } from '../src/vehicles';
 
 const player = (id: number, extra: Partial<Player> = {}): Player => ({
   id, name: `Player ${id}`, country: 'India', role: 'Batter', base: 2, batting: 'RHB', bowling: '—', overseas: false,
@@ -173,7 +174,7 @@ test('a manager can move to a free team in the lobby, which drops their picks', 
   assert.throws(() => changeTeam(start(g, 0), 'local-1', 'CSK'), /locked/);
 });
 
-test('removing a manager returns their players and bids, and never reuses their seat number', () => {
+test('removing a manager takes their players and bids out of the auction, and never reuses their seat number', () => {
   let g = addManager(two(), 'Meena', 'RCB');
   g = start(g, 0);
   g = bid(g, 'local-2', g.room.current_player_id!, 2, 1000);
@@ -181,8 +182,7 @@ test('removing a manager returns their players and bids, and never reuses their 
   assert.throws(() => removeManager(g, 'local-1', 9000), /host/);
   g = removeManager(g, 'local-2', 9000);
   assert.equal(g.bids.length, 0);
-  assert.equal(g.players[0].status, 'upcoming');
-  assert.equal(g.players[0].player_order, 3);
+  assert.deepEqual(g.players.map((p) => p.id), ['lot-2']); // the player they bought is gone for good
   g = { ...g, room: { ...g.room, status: 'lobby' } };
   assert.equal(addManager(g, 'New', 'MI').members.at(-1)!.user_id, 'local-4');
 });
@@ -227,4 +227,53 @@ test('a manager can retain eight players but not nine', () => {
   const ids = pool.map((p) => String(p.id));
   assert.equal(setRetained(g, 'local-1', ids.slice(0, 8)).members[0].retained!.length, 8);
   assert.throws(() => setRetained(g, 'local-1', ids), /up to 8/);
+});
+
+test('the host can end the auction early, and the open lot goes to its top bidder', () => {
+  let g = start(two([player(1), player(2), player(3)]), 0);
+  g = bid(g, 'local-2', 'lot-1', 2, 1000);
+  g = endAuction(setPaused(g, true, 2000));
+  assert.equal(g.room.status, 'completed');
+  assert.deepEqual([g.room.current_player_id, g.room.bid_deadline, g.room.next_lot_at, g.room.paused_at], [null, null, null, null]);
+  assert.deepEqual(g.players.map((p) => p.status), ['sold', 'unsold', 'unsold']);
+  assert.equal(g.players[0].sold_to, 'local-2');
+  assert.equal(g.players[0].sold_price_cr, 2);
+  assert.equal(tick(g, 60000), g);
+  assert.throws(() => endAuction(g), /not running/);
+});
+
+test('ending with no bid on the open lot leaves that player unsold', () => {
+  const g = endAuction(start(two(), 0));
+  assert.deepEqual(g.players.map((p) => p.status), ['unsold', 'unsold']);
+  assert.throws(() => endAuction(two()), /not running/);
+});
+
+test('a car or bike draw holds only that kind, each with a photo, new ones first', () => {
+  for (const kind of ['car', 'bike'] as const) {
+    const first = drawVehicles(kind, 30);
+    assert.equal(new Set(first.map((v) => v.id)).size, 30);
+    assert.ok(first.every((v) => v.kind === kind && v.photo.src && v.photo.licence && v.base > 0 && v.hp > 0 && v.speed > 0));
+    const next = drawVehicles(kind, 30, new Set(first.map((v) => v.id)));
+    assert.ok(next.every((v) => !first.some((w) => w.id === v.id)));
+  }
+  assert.equal(new Set(vehicles.map((v) => v.id)).size, vehicles.length);
+});
+
+test('every garage uses a team code the database accepts', () => {
+  assert.deepEqual(garages.map((g) => g.short), franchises.map((f) => f.short));
+  assert.equal(new Set(garages.map((g) => g.tag)).size, garages.length);
+  assert.equal(teamsFor('cricket'), franchises);
+  assert.equal(teamsFor('bike'), garages);
+});
+
+test('a car auction is won by the best five cars on power plus top speed', () => {
+  const pool = drawVehicles('car', 7);
+  let g = addManager(newLocalGame('Test', 'Asha', 'CSK', pool.map(asEntry), null, 'car'), 'Ravi', 'MI');
+  assert.equal(g.room.kind, 'car');
+  g = { ...g, players: g.players.map((p, i) => ({ ...p, status: 'sold' as const, sold_to: i < 6 ? 'local-1' : 'local-2', sold_price_cr: 1 })) };
+  const result = awards(g);
+  const points = pool.slice(0, 6).map((v) => v.hp + v.speed).sort((a, b) => b - a);
+  const total = result.teams.find((t) => t.member.user_id === 'local-1')!.points;
+  assert.equal(total, points.slice(0, 5).reduce((a, b) => a + b, 0));
+  assert.equal(result.best!.points, Math.max(...pool.map((v) => v.hp + v.speed)));
 });

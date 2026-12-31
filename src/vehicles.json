@@ -1,0 +1,4201 @@
+[
+ {
+  "id": "car-ferrari-f40",
+  "kind": "car",
+  "name": "Ferrari F40",
+  "brand": "Ferrari",
+  "country": "Italy",
+  "type": "Supercar",
+  "hp": 471,
+  "speed": 324,
+  "base": 12,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/F40_Ferrari_20090509.jpg/500px-F40_Ferrari_20090509.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:F40_Ferrari_20090509.jpg",
+   "author": "Will ainsworth",
+   "licence": "CC BY-SA 3.0"
+  }
+ },
+ {
+  "id": "car-ferrari-f50",
+  "kind": "car",
+  "name": "Ferrari F50",
+  "brand": "Ferrari",
+  "country": "Italy",
+  "type": "Supercar",
+  "hp": 512,
+  "speed": 325,
+  "base": 14,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/1999_Ferrari_F50.jpg/500px-1999_Ferrari_F50.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:1999_Ferrari_F50.jpg",
+   "author": "MrWalkr",
+   "licence": "CC BY-SA 4.0"
+  }
+ },
+ {
+  "id": "car-ferrari-enzo",
+  "kind": "car",
+  "name": "Ferrari Enzo",
+  "brand": "Ferrari",
+  "country": "Italy",
+  "type": "Hypercar",
+  "hp": 651,
+  "speed": 355,
+  "base": 15,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/Orange_Enzo_Ferrari_%287191948164%29.jpg/500px-Orange_Enzo_Ferrari_%287191948164%29.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Orange_Enzo_Ferrari_(7191948164).jpg",
+   "author": "Axion23",
+   "licence": "CC BY 2.0"
+  }
+ },
+ {
+  "id": "car-ferrari-laferrari",
+  "kind": "car",
+  "name": "Ferrari LaFerrari",
+  "brand": "Ferrari",
+  "country": "Italy",
+  "type": "Hypercar",
+  "hp": 950,
+  "speed": 350,
+  "base": 16,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/LaFerrari_in_Beverly_Hills_%2814563979888%29.jpg/500px-LaFerrari_in_Beverly_Hills_%2814563979888%29.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:LaFerrari_in_Beverly_Hills_(14563979888).jpg",
+   "author": "Axion23",
+   "licence": "CC BY 2.0"
+  }
+ },
+ {
+  "id": "car-ferrari-sf90-stradale",
+  "kind": "car",
+  "name": "Ferrari SF90 Stradale",
+  "brand": "Ferrari",
+  "country": "Italy",
+  "type": "Supercar",
+  "hp": 986,
+  "speed": 340,
+  "base": 7,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Red_2019_Ferrari_SF90_Stradale_%2848264238897%29_%28cropped%29.jpg/500px-Red_2019_Ferrari_SF90_Stradale_%2848264238897%29_%28cropped%29.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Red_2019_Ferrari_SF90_Stradale_(48264238897)_(cropped).jpg",
+   "author": "Alexandre Prevot from Nancy, France",
+   "licence": "CC BY-SA 2.0"
+  }
+ },
+ {
+  "id": "car-ferrari-488",
+  "kind": "car",
+  "name": "Ferrari 488",
+  "brand": "Ferrari",
+  "country": "Italy",
+  "type": "Supercar",
+  "hp": 661,
+  "speed": 330,
+  "base": 4,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/2018_Ferrari_488_GTB_Spider_S-A_3.9_Front.jpg/500px-2018_Ferrari_488_GTB_Spider_S-A_3.9_Front.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:2018_Ferrari_488_GTB_Spider_S-A_3.9_Front.jpg",
+   "author": "Vauxford",
+   "licence": "CC BY-SA 4.0"
+  }
+ },
+ {
+  "id": "car-ferrari-f8",
+  "kind": "car",
+  "name": "Ferrari F8",
+  "brand": "Ferrari",
+  "country": "Italy",
+  "type": "Supercar",
+  "hp": 710,
+  "speed": 340,
+  "base": 4.5,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/2020_Ferrari_F8_Tributo_3.9.jpg/500px-2020_Ferrari_F8_Tributo_3.9.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:2020_Ferrari_F8_Tributo_3.9.jpg",
+   "author": "Sam N",
+   "licence": "CC BY-SA 4.0"
+  }
+ },
+ {
+  "id": "car-ferrari-458",
+  "kind": "car",
+  "name": "Ferrari 458",
+  "brand": "Ferrari",
+  "country": "Italy",
+  "type": "Supercar",
+  "hp": 562,
+  "speed": 325,
+  "base": 3.5,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/Ferrari_458_Fort_Worth_June_2016_56_%28Ferrari%29_%28cropped-2%29.jpg/500px-Ferrari_458_Fort_Worth_June_2016_56_%28Ferrari%29_%28cropped-2%29.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Ferrari_458_Fort_Worth_June_2016_56_(Ferrari)_(cropped-2).jpg",
+   "author": "Michael Barera",
+   "licence": "CC BY-SA 4.0"
+  }
+ },
+ {
+  "id": "car-ferrari-testarossa",
+  "kind": "car",
+  "name": "Ferrari Testarossa",
+  "brand": "Ferrari",
+  "country": "Italy",
+  "type": "Classic",
+  "hp": 385,
+  "speed": 290,
+  "base": 3,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/Ferrari_Testarossa_IMG_3043.jpg/500px-Ferrari_Testarossa_IMG_3043.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Ferrari_Testarossa_IMG_3043.jpg",
+   "author": "Alexander Migl",
+   "licence": "CC BY-SA 4.0"
+  }
+ },
+ {
+  "id": "car-ferrari-250-gto",
+  "kind": "car",
+  "name": "Ferrari 250 GTO",
+  "brand": "Ferrari",
+  "country": "Italy",
+  "type": "Classic",
+  "hp": 296,
+  "speed": 280,
+  "base": 20,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/1962_Ferrari_250_GTO_SP25.jpg/500px-1962_Ferrari_250_GTO_SP25.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:1962_Ferrari_250_GTO_SP25.jpg",
+   "author": "MrWalkr",
+   "licence": "CC BY-SA 4.0"
+  }
+ },
+ {
+  "id": "car-ferrari-812-superfast",
+  "kind": "car",
+  "name": "Ferrari 812 Superfast",
+  "brand": "Ferrari",
+  "country": "Italy",
+  "type": "Sports",
+  "hp": 789,
+  "speed": 340,
+  "base": 5,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/2019_Ferrari_812_Superfast_S-A_6.5.jpg/500px-2019_Ferrari_812_Superfast_S-A_6.5.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:2019_Ferrari_812_Superfast_S-A_6.5.jpg",
+   "author": "Vauxford",
+   "licence": "CC BY-SA 4.0"
+  }
+ },
+ {
+  "id": "car-ferrari-roma",
+  "kind": "car",
+  "name": "Ferrari Roma",
+  "brand": "Ferrari",
+  "country": "Italy",
+  "type": "Sports",
+  "hp": 612,
+  "speed": 320,
+  "base": 3.8,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/2021_Ferrari_Roma_in_Rosso_Fiorano%2C_front_right.jpg/500px-2021_Ferrari_Roma_in_Rosso_Fiorano%2C_front_right.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:2021_Ferrari_Roma_in_Rosso_Fiorano,_front_right.jpg",
+   "author": "Mr.choppers",
+   "licence": "CC BY-SA 3.0"
+  }
+ },
+ {
+  "id": "car-ferrari-purosangue",
+  "kind": "car",
+  "name": "Ferrari Purosangue",
+  "brand": "Ferrari",
+  "country": "Italy",
+  "type": "SUV",
+  "hp": 715,
+  "speed": 310,
+  "base": 10,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/Ferrari_Purosangue_DSC_7008.jpg/500px-Ferrari_Purosangue_DSC_7008.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Ferrari_Purosangue_DSC_7008.jpg",
+   "author": "Alexander Migl",
+   "licence": "CC BY-SA 4.0"
+  }
+ },
+ {
+  "id": "car-lamborghini-miura",
+  "kind": "car",
+  "name": "Lamborghini Miura",
+  "brand": "Lamborghini",
+  "country": "Italy",
+  "type": "Classic",
+  "hp": 380,
+  "speed": 285,
+  "base": 10,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/1971_Lamborghini_Miura_P400_SV.jpg/500px-1971_Lamborghini_Miura_P400_SV.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:1971_Lamborghini_Miura_P400_SV.jpg",
+   "author": "Chelsea Jay",
+   "licence": "CC BY-SA 4.0"
+  }
+ },
+ {
+  "id": "car-lamborghini-countach",
+  "kind": "car",
+  "name": "Lamborghini Countach",
+  "brand": "Lamborghini",
+  "country": "Italy",
+  "type": "Classic",
+  "hp": 449,
+  "speed": 295,
+  "base": 6,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/Lamborghini_Countach_-_Flickr_-_exfordy_%282%29_%28cropped-2%29.jpg/500px-Lamborghini_Countach_-_Flickr_-_exfordy_%282%29_%28cropped-2%29.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Lamborghini_Countach_-_Flickr_-_exfordy_(2)_(cropped-2).jpg",
+   "author": "Brian Snelson from Hockley, Essex, England",
+   "licence": "CC BY 2.0"
+  }
+ },
+ {
+  "id": "car-lamborghini-diablo",
+  "kind": "car",
+  "name": "Lamborghini Diablo",
+  "brand": "Lamborghini",
+  "country": "Italy",
+  "type": "Supercar",
+  "hp": 485,
+  "speed": 325,
+  "base": 4,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/1995_Lamborghini_Diablo_SE_30.jpg/500px-1995_Lamborghini_Diablo_SE_30.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:1995_Lamborghini_Diablo_SE_30.jpg",
+   "author": "MrWalkr",
+   "licence": "CC BY-SA 4.0"
+  }
+ },
+ {
+  "id": "car-lamborghini-murcie-lago",
+  "kind": "car",
+  "name": "Lamborghini Murciélago",
+  "brand": "Lamborghini",
+  "country": "Italy",
+  "type": "Supercar",
+  "hp": 572,
+  "speed": 330,
+  "base": 3.5,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/53/Lamborghini_Murci%C3%A9lago_LP-640_-_Flickr_-_Alexandre_Pr%C3%A9vot_%2840%29.jpg/500px-Lamborghini_Murci%C3%A9lago_LP-640_-_Flickr_-_Alexandre_Pr%C3%A9vot_%2840%29.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Lamborghini_Murci%C3%A9lago_LP-640_-_Flickr_-_Alexandre_Pr%C3%A9vot_(40).jpg",
+   "author": "Alexandre Prévot from Nancy, France",
+   "licence": "CC BY-SA 2.0"
+  }
+ },
+ {
+  "id": "car-lamborghini-gallardo",
+  "kind": "car",
+  "name": "Lamborghini Gallardo",
+  "brand": "Lamborghini",
+  "country": "Italy",
+  "type": "Supercar",
+  "hp": 493,
+  "speed": 310,
+  "base": 2,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/Lamborghini_Superleggera-20180708.jpg/500px-Lamborghini_Superleggera-20180708.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Lamborghini_Superleggera-20180708.jpg",
+   "author": "JoachimKohler-HB",
+   "licence": "CC BY-SA 4.0"
+  }
+ },
+ {
+  "id": "car-lamborghini-aventador",
+  "kind": "car",
+  "name": "Lamborghini Aventador",
+  "brand": "Lamborghini",
+  "country": "Italy",
+  "type": "Supercar",
+  "hp": 690,
+  "speed": 350,
+  "base": 6,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/Lamborghini_Aventador_S_%2844554%29.jpg/500px-Lamborghini_Aventador_S_%2844554%29.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Lamborghini_Aventador_S_(44554).jpg",
+   "author": "Calreyn88",
+   "licence": "CC BY-SA 4.0"
+  }
+ },
+ {
+  "id": "car-lamborghini-huraca-n",
+  "kind": "car",
+  "name": "Lamborghini Huracán",
+  "brand": "Lamborghini",
+  "country": "Italy",
+  "type": "Supercar",
+  "hp": 602,
+  "speed": 325,
+  "base": 3.5,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/2017_Lamborghini_Huracan_LP610.jpg/500px-2017_Lamborghini_Huracan_LP610.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:2017_Lamborghini_Huracan_LP610.jpg",
+   "author": "MrWalkr",
+   "licence": "CC BY-SA 4.0"
+  }
+ },
+ {
+  "id": "car-lamborghini-revuelto",
+  "kind": "car",
+  "name": "Lamborghini Revuelto",
+  "brand": "Lamborghini",
+  "country": "Italy",
+  "type": "Hypercar",
+  "hp": 1001,
+  "speed": 350,
+  "base": 9,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Lamborghini_Revuelto_DSC_6985_%28cropped%29.jpg/500px-Lamborghini_Revuelto_DSC_6985_%28cropped%29.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Lamborghini_Revuelto_DSC_6985_(cropped).jpg",
+   "author": "Alexander Migl",
+   "licence": "CC BY-SA 4.0"
+  }
+ },
+ {
+  "id": "car-lamborghini-urus",
+  "kind": "car",
+  "name": "Lamborghini Urus",
+  "brand": "Lamborghini",
+  "country": "Italy",
+  "type": "SUV",
+  "hp": 641,
+  "speed": 305,
+  "base": 4,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/Lamborghini_Urus_SE_DSC_8524.jpg/500px-Lamborghini_Urus_SE_DSC_8524.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Lamborghini_Urus_SE_DSC_8524.jpg",
+   "author": "Alexander Migl",
+   "licence": "CC BY-SA 4.0"
+  }
+ },
+ {
+  "id": "car-maserati-mc20",
+  "kind": "car",
+  "name": "Maserati MC20",
+  "brand": "Maserati",
+  "country": "Italy",
+  "type": "Supercar",
+  "hp": 621,
+  "speed": 325,
+  "base": 3.6,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/Maserati_MC20_IAA_2021_1X7A0087.jpg/500px-Maserati_MC20_IAA_2021_1X7A0087.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Maserati_MC20_IAA_2021_1X7A0087.jpg",
+   "author": "Alexander Migl",
+   "licence": "CC BY-SA 4.0"
+  }
+ },
+ {
+  "id": "car-maserati-granturismo",
+  "kind": "car",
+  "name": "Maserati GranTurismo",
+  "brand": "Maserati",
+  "country": "Italy",
+  "type": "Sports",
+  "hp": 454,
+  "speed": 300,
+  "base": 2.5,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Maserati_GranTurismo_Trofeo_1X7A0828.jpg/500px-Maserati_GranTurismo_Trofeo_1X7A0828.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Maserati_GranTurismo_Trofeo_1X7A0828.jpg",
+   "author": "Alexander-93",
+   "licence": "CC BY-SA 4.0"
+  }
+ },
+ {
+  "id": "car-alfa-romeo-giulia",
+  "kind": "car",
+  "name": "Alfa Romeo Giulia",
+  "brand": "Alfa Romeo",
+  "country": "Italy",
+  "type": "Sedan",
+  "hp": 505,
+  "speed": 307,
+  "base": 1.4,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Alfa_952_26.06.19_JM_%281%29_%28cropped%29.jpg/500px-Alfa_952_26.06.19_JM_%281%29_%28cropped%29.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Alfa_952_26.06.19_JM_(1)_(cropped).jpg",
+   "author": "Johannes Maximilian",
+   "licence": "GFDL 1.2"
+  }
+ },
+ {
+  "id": "car-alfa-romeo-4c",
+  "kind": "car",
+  "name": "Alfa Romeo 4C",
+  "brand": "Alfa Romeo",
+  "country": "Italy",
+  "type": "Sports",
+  "hp": 237,
+  "speed": 258,
+  "base": 0.9,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/Festival_automobile_international_2014_-_Alfa_Romeo_4C_-_009.jpg/500px-Festival_automobile_international_2014_-_Alfa_Romeo_4C_-_009.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Festival_automobile_international_2014_-_Alfa_Romeo_4C_-_009.jpg",
+   "author": "Thesupermat",
+   "licence": "CC BY-SA 3.0"
+  }
+ },
+ {
+  "id": "car-fiat-500",
+  "kind": "car",
+  "name": "Fiat 500",
+  "brand": "Fiat",
+  "country": "Italy",
+  "type": "Hatchback",
+  "hp": 99,
+  "speed": 182,
+  "base": 0.3,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/Fiat_500_%282007%29_02.JPG/500px-Fiat_500_%282007%29_02.JPG",
+   "page": "https://commons.wikimedia.org/wiki/File:Fiat_500_(2007)_02.JPG",
+   "author": "Ad Meskens",
+   "licence": "CC BY-SA 3.0"
+  }
+ },
+ {
+  "id": "car-pagani-zonda",
+  "kind": "car",
+  "name": "Pagani Zonda",
+  "brand": "Pagani",
+  "country": "Italy",
+  "type": "Hypercar",
+  "hp": 602,
+  "speed": 345,
+  "base": 14,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/Pagani_Zonda_C12_%27chassis_001%27_Genf_2019_1Y7A5539.jpg/500px-Pagani_Zonda_C12_%27chassis_001%27_Genf_2019_1Y7A5539.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Pagani_Zonda_C12_%27chassis_001%27_Genf_2019_1Y7A5539.jpg",
+   "author": "Alexander Migl",
+   "licence": "CC BY-SA 4.0"
+  }
+ },
+ {
+  "id": "car-pagani-huayra",
+  "kind": "car",
+  "name": "Pagani Huayra",
+  "brand": "Pagani",
+  "country": "Italy",
+  "type": "Hypercar",
+  "hp": 720,
+  "speed": 370,
+  "base": 15,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Pagani%2C_GIMS_2019%2C_Le_Grand-Saconnex_%28GIMS0023%29.jpg/500px-Pagani%2C_GIMS_2019%2C_Le_Grand-Saconnex_%28GIMS0023%29.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Pagani,_GIMS_2019,_Le_Grand-Saconnex_(GIMS0023).jpg",
+   "author": "Matti Blume",
+   "licence": "CC BY-SA 4.0"
+  }
+ },
+ {
+  "id": "car-pagani-utopia",
+  "kind": "car",
+  "name": "Pagani Utopia",
+  "brand": "Pagani",
+  "country": "Italy",
+  "type": "Hypercar",
+  "hp": 852,
+  "speed": 350,
+  "base": 16,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/Pagani_Utopia.jpg/500px-Pagani_Utopia.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Pagani_Utopia.jpg",
+   "author": "MrWalkr",
+   "licence": "CC BY-SA 4.0"
+  }
+ },
+ {
+  "id": "car-lancia-stratos",
+  "kind": "car",
+  "name": "Lancia Stratos",
+  "brand": "Lancia",
+  "country": "Italy",
+  "type": "Classic",
+  "hp": 190,
+  "speed": 230,
+  "base": 4,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/1974_Lancia_Stratos_Stradale_at_Greenwich_2021%2C_front_left.jpg/500px-1974_Lancia_Stratos_Stradale_at_Greenwich_2021%2C_front_left.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:1974_Lancia_Stratos_Stradale_at_Greenwich_2021,_front_left.jpg",
+   "author": "Mr.choppers",
+   "licence": "CC BY-SA 3.0"
+  }
+ },
+ {
+  "id": "car-bugatti-veyron",
+  "kind": "car",
+  "name": "Bugatti Veyron",
+  "brand": "Bugatti",
+  "country": "France",
+  "type": "Hypercar",
+  "hp": 987,
+  "speed": 407,
+  "base": 15,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Bugatti_Veyron_16.4_%E2%80%93_Frontansicht_%281%29%2C_5._April_2012%2C_D%C3%BCsseldorf.jpg/500px-Bugatti_Veyron_16.4_%E2%80%93_Frontansicht_%281%29%2C_5._April_2012%2C_D%C3%BCsseldorf.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Bugatti_Veyron_16.4_%E2%80%93_Frontansicht_(1),_5._April_2012,_D%C3%BCsseldorf.jpg",
+   "author": "M 93",
+   "licence": "CC BY-SA 3.0 de"
+  }
+ },
+ {
+  "id": "car-bugatti-chiron",
+  "kind": "car",
+  "name": "Bugatti Chiron",
+  "brand": "Bugatti",
+  "country": "France",
+  "type": "Hypercar",
+  "hp": 1479,
+  "speed": 420,
+  "base": 18,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/Bugatti_Chiron_1.jpg/500px-Bugatti_Chiron_1.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Bugatti_Chiron_1.jpg",
+   "author": "Calreyn88",
+   "licence": "CC BY-SA 4.0"
+  }
+ },
+ {
+  "id": "car-bugatti-eb-110",
+  "kind": "car",
+  "name": "Bugatti EB 110",
+  "brand": "Bugatti",
+  "country": "France",
+  "type": "Classic",
+  "hp": 553,
+  "speed": 343,
+  "base": 12,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6a/1995_Bugatti_EB110SS_in_Blu_Bugatti%2C_front_left_%28Greenwich%29.jpg/500px-1995_Bugatti_EB110SS_in_Blu_Bugatti%2C_front_left_%28Greenwich%29.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:1995_Bugatti_EB110SS_in_Blu_Bugatti,_front_left_(Greenwich).jpg",
+   "author": "Mr.choppers",
+   "licence": "CC BY-SA 3.0"
+  }
+ },
+ {
+  "id": "car-alpine-a110",
+  "kind": "car",
+  "name": "Alpine A110",
+  "brand": "Alpine",
+  "country": "France",
+  "type": "Sports",
+  "hp": 249,
+  "speed": 250,
+  "base": 0.9,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/Alpine_A110_S_Automesse_Ludwigsburg_2022_1X7A5946.jpg/500px-Alpine_A110_S_Automesse_Ludwigsburg_2022_1X7A5946.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Alpine_A110_S_Automesse_Ludwigsburg_2022_1X7A5946.jpg",
+   "author": "Alexander Migl",
+   "licence": "CC BY-SA 4.0"
+  }
+ },
+ {
+  "id": "car-peugeot-205",
+  "kind": "car",
+  "name": "Peugeot 205",
+  "brand": "Peugeot",
+  "country": "France",
+  "type": "Hatchback",
+  "hp": 128,
+  "speed": 206,
+  "base": 0.3,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Peugeot_205_front_20080121.jpg/500px-Peugeot_205_front_20080121.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Peugeot_205_front_20080121.jpg",
+   "author": "Rudolf Stricker",
+   "licence": "CC BY-SA 3.0"
+  }
+ },
+ {
+  "id": "car-renault-5",
+  "kind": "car",
+  "name": "Renault 5",
+  "brand": "Renault",
+  "country": "France",
+  "type": "Classic",
+  "hp": 108,
+  "speed": 185,
+  "base": 0.3,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/1990_Renault_5_1.4_Auto_%289743019740%29.jpg/500px-1990_Renault_5_1.4_Auto_%289743019740%29.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:1990_Renault_5_1.4_Auto_(9743019740).jpg",
+   "author": "Charlie from United Kingdom",
+   "licence": "CC BY 2.0"
+  }
+ },
+ {
+  "id": "car-citroe-n-ds",
+  "kind": "car",
+  "name": "Citroën DS",
+  "brand": "Citroën",
+  "country": "France",
+  "type": "Classic",
+  "hp": 109,
+  "speed": 170,
+  "base": 0.5,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/Bornholm_Rundt_2012_%282012-07-08%29%2C_by_Klugschnacker_modified.jpg/500px-Bornholm_Rundt_2012_%282012-07-08%29%2C_by_Klugschnacker_modified.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Bornholm_Rundt_2012_(2012-07-08),_by_Klugschnacker_modified.jpg",
+   "author": "Klugschnacker",
+   "licence": "CC BY-SA 3.0"
+  }
+ },
+ {
+  "id": "car-porsche-911",
+  "kind": "car",
+  "name": "Porsche 911",
+  "brand": "Porsche",
+  "country": "Germany",
+  "type": "Sports",
+  "hp": 443,
+  "speed": 308,
+  "base": 2,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/Porsche_911_No_1000000%2C_70_Years_Porsche_Sports_Car%2C_Berlin_%281X7A3888%29.jpg/500px-Porsche_911_No_1000000%2C_70_Years_Porsche_Sports_Car%2C_Berlin_%281X7A3888%29.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Porsche_911_No_1000000,_70_Years_Porsche_Sports_Car,_Berlin_(1X7A3888).jpg",
+   "author": "Matti Blume",
+   "licence": "CC BY-SA 4.0"
+  }
+ },
+ {
+  "id": "car-porsche-918-spyder",
+  "kind": "car",
+  "name": "Porsche 918 Spyder",
+  "brand": "Porsche",
+  "country": "Germany",
+  "type": "Hypercar",
+  "hp": 875,
+  "speed": 345,
+  "base": 14,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/2015_Porsche_918_Spyder_Platinum_Silver_Metallic_SCD_24.jpg/500px-2015_Porsche_918_Spyder_Platinum_Silver_Metallic_SCD_24.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:2015_Porsche_918_Spyder_Platinum_Silver_Metallic_SCD_24.jpg",
+   "author": "MrWalkr",
+   "licence": "CC BY-SA 4.0"
+  }
+ },
+ {
+  "id": "car-porsche-carrera-gt",
+  "kind": "car",
+  "name": "Porsche Carrera GT",
+  "brand": "Porsche",
+  "country": "Germany",
+  "type": "Supercar",
+  "hp": 603,
+  "speed": 330,
+  "base": 10,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Porsche_Carrera_GT_-_Goodwood_Breakfast_Club_%28July_2008%29.jpg/500px-Porsche_Carrera_GT_-_Goodwood_Breakfast_Club_%28July_2008%29.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Porsche_Carrera_GT_-_Goodwood_Breakfast_Club_(July_2008).jpg",
+   "author": "Brian Snelson from Hockley, Essex, England",
+   "licence": "CC BY 2.0"
+  }
+ },
+ {
+  "id": "car-porsche-959",
+  "kind": "car",
+  "name": "Porsche 959",
+  "brand": "Porsche",
+  "country": "Germany",
+  "type": "Classic",
+  "hp": 444,
+  "speed": 317,
+  "base": 9,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/Porsche_959_%E2%80%93_Frontansicht_%282%29%2C_21._M%C3%A4rz_2013%2C_D%C3%BCsseldorf.jpg/500px-Porsche_959_%E2%80%93_Frontansicht_%282%29%2C_21._M%C3%A4rz_2013%2C_D%C3%BCsseldorf.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Porsche_959_%E2%80%93_Frontansicht_(2),_21._M%C3%A4rz_2013,_D%C3%BCsseldorf.jpg",
+   "author": "M 93",
+   "licence": "CC BY-SA 3.0 de"
+  }
+ },
+ {
+  "id": "car-porsche-taycan",
+  "kind": "car",
+  "name": "Porsche Taycan",
+  "brand": "Porsche",
+  "country": "Germany",
+  "type": "Electric",
+  "hp": 751,
+  "speed": 260,
+  "base": 1.8,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/2020_Porsche_Taycan_4S_79kWh_Front.jpg/500px-2020_Porsche_Taycan_4S_79kWh_Front.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:2020_Porsche_Taycan_4S_79kWh_Front.jpg",
+   "author": "Vauxford",
+   "licence": "CC BY-SA 4.0"
+  }
+ },
+ {
+  "id": "car-porsche-cayenne",
+  "kind": "car",
+  "name": "Porsche Cayenne",
+  "brand": "Porsche",
+  "country": "Germany",
+  "type": "SUV",
+  "hp": 348,
+  "speed": 248,
+  "base": 1.4,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fb/Porsche_Cayenne_%28III%2C_Facelift%29_%E2%80%93_f_01012025.jpg/500px-Porsche_Cayenne_%28III%2C_Facelift%29_%E2%80%93_f_01012025.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Porsche_Cayenne_(III,_Facelift)_%E2%80%93_f_01012025.jpg",
+   "author": "© M 93",
+   "licence": "CC BY-SA 3.0 de"
+  }
+ },
+ {
+  "id": "car-porsche-panamera",
+  "kind": "car",
+  "name": "Porsche Panamera",
+  "brand": "Porsche",
+  "country": "Germany",
+  "type": "Sedan",
+  "hp": 348,
+  "speed": 272,
+  "base": 1.7,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Porsche_972_Turbo_E-Hybrid_IMG_0445.jpg/500px-Porsche_972_Turbo_E-Hybrid_IMG_0445.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Porsche_972_Turbo_E-Hybrid_IMG_0445.jpg",
+   "author": "Alexander-93",
+   "licence": "CC BY-SA 4.0"
+  }
+ },
+ {
+  "id": "car-porsche-718-cayman",
+  "kind": "car",
+  "name": "Porsche 718 Cayman",
+  "brand": "Porsche",
+  "country": "Germany",
+  "type": "Sports",
+  "hp": 295,
+  "speed": 275,
+  "base": 1.3,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d8/2018_Porsche_718_Cayman_S_S-A_2.5_Front.jpg/500px-2018_Porsche_718_Cayman_S_S-A_2.5_Front.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:2018_Porsche_718_Cayman_S_S-A_2.5_Front.jpg",
+   "author": "Vauxford",
+   "licence": "CC BY-SA 4.0"
+  }
+ },
+ {
+  "id": "car-bmw-m3",
+  "kind": "car",
+  "name": "BMW M3",
+  "brand": "BMW",
+  "country": "Germany",
+  "type": "Sedan",
+  "hp": 473,
+  "speed": 290,
+  "base": 1.3,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/BMW_M3_Competition_%28G80%29_IMG_4041.jpg/500px-BMW_M3_Competition_%28G80%29_IMG_4041.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:BMW_M3_Competition_(G80)_IMG_4041.jpg",
+   "author": "Alexander Migl",
+   "licence": "CC BY-SA 4.0"
+  }
+ },
+ {
+  "id": "car-bmw-m5",
+  "kind": "car",
+  "name": "BMW M5",
+  "brand": "BMW",
+  "country": "Germany",
+  "type": "Sedan",
+  "hp": 600,
+  "speed": 305,
+  "base": 2,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/BMW_M5_%28G90%29_IMG_3266.jpg/500px-BMW_M5_%28G90%29_IMG_3266.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:BMW_M5_(G90)_IMG_3266.jpg",
+   "author": "Alexander Migl",
+   "licence": "CC BY-SA 4.0"
+  }
+ },
+ {
+  "id": "car-bmw-m1",
+  "kind": "car",
+  "name": "BMW M1",
+  "brand": "BMW",
+  "country": "Germany",
+  "type": "Classic",
+  "hp": 273,
+  "speed": 260,
+  "base": 5,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/BMW_M1%2C_front_right_%28Brooklyn%29.jpg/500px-BMW_M1%2C_front_right_%28Brooklyn%29.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:BMW_M1,_front_right_(Brooklyn).jpg",
+   "author": "Mr.choppers",
+   "licence": "CC BY-SA 3.0"
+  }
+ },
+ {
+  "id": "car-bmw-i8",
+  "kind": "car",
+  "name": "BMW i8",
+  "brand": "BMW",
+  "country": "Germany",
+  "type": "Electric",
+  "hp": 369,
+  "speed": 250,
+  "base": 2.2,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/2016_BMW_i8.jpg/500px-2016_BMW_i8.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:2016_BMW_i8.jpg",
+   "author": "Vauxford",
+   "licence": "CC BY-SA 4.0"
+  }
+ },
+ {
+  "id": "car-bmw-x5",
+  "kind": "car",
+  "name": "BMW X5",
+  "brand": "BMW",
+  "country": "Germany",
+  "type": "SUV",
+  "hp": 335,
+  "speed": 243,
+  "base": 1,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/2019_BMW_X5_M50d_Automatic_3.0.jpg/500px-2019_BMW_X5_M50d_Automatic_3.0.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:2019_BMW_X5_M50d_Automatic_3.0.jpg",
+   "author": "Vauxford",
+   "licence": "CC BY-SA 4.0"
+  }
+ },
+ {
+  "id": "car-bmw-z4",
+  "kind": "car",
+  "name": "BMW Z4",
+  "brand": "BMW",
+  "country": "Germany",
+  "type": "Sports",
+  "hp": 382,
+  "speed": 250,
+  "base": 0.9,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/BMW_G29_Z4_M40i_%28Facelift%29_1X7A6946-with-less-seller-info.jpg/500px-BMW_G29_Z4_M40i_%28Facelift%29_1X7A6946-with-less-seller-info.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:BMW_G29_Z4_M40i_(Facelift)_1X7A6946-with-less-seller-info.jpg",
+   "author": "Alexander-93",
+   "licence": "CC BY 4.0"
+  }
+ },
+ {
+  "id": "car-bmw-3-series",
+  "kind": "car",
+  "name": "BMW 3 Series",
+  "brand": "BMW",
+  "country": "Germany",
+  "type": "Sedan",
+  "hp": 255,
+  "speed": 250,
+  "base": 0.6,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/BMW_G20_%282022%29_IMG_7316_%282%29.jpg/500px-BMW_G20_%282022%29_IMG_7316_%282%29.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:BMW_G20_(2022)_IMG_7316_(2).jpg",
+   "author": "Alexander-93",
+   "licence": "CC BY-SA 4.0"
+  }
+ },
+ {
+  "id": "car-bmw-7-series",
+  "kind": "car",
+  "name": "BMW 7 Series",
+  "brand": "BMW",
+  "country": "Germany",
+  "type": "Luxury",
+  "hp": 375,
+  "speed": 250,
+  "base": 1.8,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/BMW_730d_%28G11%2C_Facelift%29_%E2%80%93_f_16012021.jpg/500px-BMW_730d_%28G11%2C_Facelift%29_%E2%80%93_f_16012021.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:BMW_730d_(G11,_Facelift)_%E2%80%93_f_16012021.jpg",
+   "author": "© M 93",
+   "licence": "CC BY-SA 3.0 de"
+  }
+ },
+ {
+  "id": "car-mercedes-benz-300-sl",
+  "kind": "car",
+  "name": "Mercedes-Benz 300 SL",
+  "brand": "Mercedes-Benz",
+  "country": "Germany",
+  "type": "Classic",
+  "hp": 212,
+  "speed": 250,
+  "base": 14,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/Fox_Classic_Car_Collection%2C_2008_%2802%29.JPG/500px-Fox_Classic_Car_Collection%2C_2008_%2802%29.JPG",
+   "page": "https://commons.wikimedia.org/wiki/File:Fox_Classic_Car_Collection,_2008_(02).JPG",
+   "author": "Bahnfrend",
+   "licence": "CC BY-SA 4.0"
+  }
+ },
+ {
+  "id": "car-mercedes-amg-gt",
+  "kind": "car",
+  "name": "Mercedes-AMG GT",
+  "brand": "Mercedes-AMG",
+  "country": "Germany",
+  "type": "Sports",
+  "hp": 523,
+  "speed": 312,
+  "base": 2.7,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/Festival_automobile_international_2015_-_Mercedes_AMG_GT_-_003.jpg/500px-Festival_automobile_international_2015_-_Mercedes_AMG_GT_-_003.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Festival_automobile_international_2015_-_Mercedes_AMG_GT_-_003.jpg",
+   "author": "Thesupermat",
+   "licence": "CC BY-SA 4.0"
+  }
+ },
+ {
+  "id": "car-mercedes-benz-slr-mclaren",
+  "kind": "car",
+  "name": "Mercedes-Benz SLR McLaren",
+  "brand": "Mercedes-Benz",
+  "country": "Germany",
+  "type": "Supercar",
+  "hp": 617,
+  "speed": 334,
+  "base": 5,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/Mercedes-Benz_SLR_McLaren_%288615164079%29.jpg/500px-Mercedes-Benz_SLR_McLaren_%288615164079%29.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Mercedes-Benz_SLR_McLaren_(8615164079).jpg",
+   "author": "Alexandre Prévot from Nancy, France",
+   "licence": "CC BY-SA 2.0"
+  }
+ },
+ {
+  "id": "car-mercedes-benz-sls-amg",
+  "kind": "car",
+  "name": "Mercedes-Benz SLS AMG",
+  "brand": "Mercedes-Benz",
+  "country": "Germany",
+  "type": "Supercar",
+  "hp": 563,
+  "speed": 317,
+  "base": 4,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/Mercedes-Benz_SLS_AMG_%28C_197%29_%E2%80%93_Frontansicht_ge%C3%B6ffnet%2C_10._August_2011%2C_D%C3%BCsseldorf.jpg/500px-Mercedes-Benz_SLS_AMG_%28C_197%29_%E2%80%93_Frontansicht_ge%C3%B6ffnet%2C_10._August_2011%2C_D%C3%BCsseldorf.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Mercedes-Benz_SLS_AMG_(C_197)_%E2%80%93_Frontansicht_ge%C3%B6ffnet,_10._August_2011,_D%C3%BCsseldorf.jpg",
+   "author": "M 93",
+   "licence": "CC BY-SA 3.0 de"
+  }
+ },
+ {
+  "id": "car-mercedes-amg-one",
+  "kind": "car",
+  "name": "Mercedes-AMG One",
+  "brand": "Mercedes-AMG",
+  "country": "Germany",
+  "type": "Hypercar",
+  "hp": 1049,
+  "speed": 352,
+  "base": 18,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/Mercedes-AMG_One_at_the_2022_Goodwood_Festival_of_Speed.jpg/500px-Mercedes-AMG_One_at_the_2022_Goodwood_Festival_of_Speed.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Mercedes-AMG_One_at_the_2022_Goodwood_Festival_of_Speed.jpg",
+   "author": "Andrew Basterfield",
+   "licence": "CC BY-SA 2.0"
+  }
+ },
+ {
+  "id": "car-mercedes-benz-g-class",
+  "kind": "car",
+  "name": "Mercedes-Benz G-Class",
+  "brand": "Mercedes-Benz",
+  "country": "Germany",
+  "type": "SUV",
+  "hp": 577,
+  "speed": 220,
+  "base": 2.6,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/Mercedes-Benz_W463_G_350_BlueTEC_01_%28cropped%29.jpg/500px-Mercedes-Benz_W463_G_350_BlueTEC_01_%28cropped%29.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Mercedes-Benz_W463_G_350_BlueTEC_01_(cropped).jpg",
+   "author": "Julian Herzog (Website)",
+   "licence": "CC BY 4.0"
+  }
+ },
+ {
+  "id": "car-mercedes-benz-s-class",
+  "kind": "car",
+  "name": "Mercedes-Benz S-Class",
+  "brand": "Mercedes-Benz",
+  "country": "Germany",
+  "type": "Luxury",
+  "hp": 429,
+  "speed": 250,
+  "base": 1.8,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/2026_Mercedes-Benz_V223_IMG_7632.jpg/500px-2026_Mercedes-Benz_V223_IMG_7632.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:2026_Mercedes-Benz_V223_IMG_7632.jpg",
+   "author": "Alexander Migl",
+   "licence": "CC BY-SA 4.0"
+  }
+ },
+ {
+  "id": "car-mercedes-benz-e-class",
+  "kind": "car",
+  "name": "Mercedes-Benz E-Class",
+  "brand": "Mercedes-Benz",
+  "country": "Germany",
+  "type": "Sedan",
+  "hp": 255,
+  "speed": 250,
+  "base": 0.8,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/Mercedes-Benz_W214_1X7A1841.jpg/500px-Mercedes-Benz_W214_1X7A1841.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Mercedes-Benz_W214_1X7A1841.jpg",
+   "author": "Alexander-93",
+   "licence": "CC BY-SA 4.0"
+  }
+ },
+ {
+  "id": "car-audi-r8",
+  "kind": "car",
+  "name": "Audi R8",
+  "brand": "Audi",
+  "country": "Germany",
+  "type": "Supercar",
+  "hp": 602,
+  "speed": 330,
+  "base": 2.7,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/2018_Audi_R8_Coupe_V10_plus_Front.jpg/500px-2018_Audi_R8_Coupe_V10_plus_Front.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:2018_Audi_R8_Coupe_V10_plus_Front.jpg",
+   "author": "Vauxford",
+   "licence": "CC BY-SA 4.0"
+  }
+ },
+ {
+  "id": "car-audi-quattro",
+  "kind": "car",
+  "name": "Audi Quattro",
+  "brand": "Audi",
+  "country": "Germany",
+  "type": "Classic",
+  "hp": 197,
+  "speed": 222,
+  "base": 1,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/1985_Audi_Quattro.jpg/500px-1985_Audi_Quattro.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:1985_Audi_Quattro.jpg",
+   "author": "Calreyn88",
+   "licence": "CC0"
+  }
+ },
+ {
+  "id": "car-audi-tt",
+  "kind": "car",
+  "name": "Audi TT",
+  "brand": "Audi",
+  "country": "Germany",
+  "type": "Sports",
+  "hp": 228,
+  "speed": 250,
+  "base": 0.6,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/2019_Audi_TT_Sport_40_TFSi_S-A_2.0_Front.jpg/500px-2019_Audi_TT_Sport_40_TFSi_S-A_2.0_Front.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:2019_Audi_TT_Sport_40_TFSi_S-A_2.0_Front.jpg",
+   "author": "Vauxford",
+   "licence": "CC BY-SA 4.0"
+  }
+ },
+ {
+  "id": "car-audi-rs-6",
+  "kind": "car",
+  "name": "Audi RS 6",
+  "brand": "Audi",
+  "country": "Germany",
+  "type": "Sedan",
+  "hp": 591,
+  "speed": 305,
+  "base": 2.2,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/2021_Audi_RS6_Avant_in_Nardo_Gray%2C_front_right.jpg/500px-2021_Audi_RS6_Avant_in_Nardo_Gray%2C_front_right.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:2021_Audi_RS6_Avant_in_Nardo_Gray,_front_right.jpg",
+   "author": "Mr.choppers",
+   "licence": "CC BY-SA 3.0"
+  }
+ },
+ {
+  "id": "car-audi-e-tron-gt",
+  "kind": "car",
+  "name": "Audi e-tron GT",
+  "brand": "Audi",
+  "country": "Germany",
+  "type": "Electric",
+  "hp": 637,
+  "speed": 250,
+  "base": 1.7,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/Audi_e-tron_GT_IMG_5689.jpg/500px-Audi_e-tron_GT_IMG_5689.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Audi_e-tron_GT_IMG_5689.jpg",
+   "author": "Alexander Migl",
+   "licence": "CC BY-SA 4.0"
+  }
+ },
+ {
+  "id": "car-volkswagen-golf-gti",
+  "kind": "car",
+  "name": "Volkswagen Golf GTI",
+  "brand": "Volkswagen",
+  "country": "Germany",
+  "type": "Hatchback",
+  "hp": 241,
+  "speed": 250,
+  "base": 0.5,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/2020_Volkswagen_Golf_Style_1.5_Front.jpg/500px-2020_Volkswagen_Golf_Style_1.5_Front.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:2020_Volkswagen_Golf_Style_1.5_Front.jpg",
+   "author": "Vauxford",
+   "licence": "CC BY-SA 4.0"
+  }
+ },
+ {
+  "id": "car-volkswagen-beetle",
+  "kind": "car",
+  "name": "Volkswagen Beetle",
+  "brand": "Volkswagen",
+  "country": "Germany",
+  "type": "Classic",
+  "hp": 40,
+  "speed": 130,
+  "base": 0.3,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/VW_K%C3%A4fer_Baujahr_1966.jpg/500px-VW_K%C3%A4fer_Baujahr_1966.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:VW_K%C3%A4fer_Baujahr_1966.jpg",
+   "author": "Vwexport1300",
+   "licence": "CC BY-SA 3.0"
+  }
+ },
+ {
+  "id": "car-volkswagen-polo",
+  "kind": "car",
+  "name": "Volkswagen Polo",
+  "brand": "Volkswagen",
+  "country": "Germany",
+  "type": "Hatchback",
+  "hp": 108,
+  "speed": 190,
+  "base": 0.3,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/VW_Polo_beats_%28VI%29_%E2%80%93_f_03032019.jpg/500px-VW_Polo_beats_%28VI%29_%E2%80%93_f_03032019.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:VW_Polo_beats_(VI)_%E2%80%93_f_03032019.jpg",
+   "author": "© M 93",
+   "licence": "CC BY-SA 3.0 de"
+  }
+ },
+ {
+  "id": "car-mclaren-f1",
+  "kind": "car",
+  "name": "McLaren F1",
+  "brand": "McLaren",
+  "country": "United Kingdom",
+  "type": "Hypercar",
+  "hp": 618,
+  "speed": 386,
+  "base": 20,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/1996_McLaren_F1_Chassis_No_63_6.1_Front.jpg/500px-1996_McLaren_F1_Chassis_No_63_6.1_Front.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:1996_McLaren_F1_Chassis_No_63_6.1_Front.jpg",
+   "author": "Chelsea Jay",
+   "licence": "CC BY-SA 4.0"
+  }
+ },
+ {
+  "id": "car-mclaren-p1",
+  "kind": "car",
+  "name": "McLaren P1",
+  "brand": "McLaren",
+  "country": "United Kingdom",
+  "type": "Hypercar",
+  "hp": 903,
+  "speed": 350,
+  "base": 15,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/McLaren_P1.jpg/500px-McLaren_P1.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:McLaren_P1.jpg",
+   "author": "Axion23 (original) Tony Patt (cropped)",
+   "licence": "CC BY 2.0"
+  }
+ },
+ {
+  "id": "car-mclaren-720s",
+  "kind": "car",
+  "name": "McLaren 720S",
+  "brand": "McLaren",
+  "country": "United Kingdom",
+  "type": "Supercar",
+  "hp": 710,
+  "speed": 341,
+  "base": 4.7,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/2018_McLaren_720S_V8_S-A_4.0.jpg/500px-2018_McLaren_720S_V8_S-A_4.0.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:2018_McLaren_720S_V8_S-A_4.0.jpg",
+   "author": "Vauxford",
+   "licence": "CC BY-SA 4.0"
+  }
+ },
+ {
+  "id": "car-mclaren-senna",
+  "kind": "car",
+  "name": "McLaren Senna",
+  "brand": "McLaren",
+  "country": "United Kingdom",
+  "type": "Hypercar",
+  "hp": 789,
+  "speed": 335,
+  "base": 10,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/McLaren_Senna_IMG_3279.jpg/500px-McLaren_Senna_IMG_3279.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:McLaren_Senna_IMG_3279.jpg",
+   "author": "Alexander Migl",
+   "licence": "CC BY-SA 4.0"
+  }
+ },
+ {
+  "id": "car-mclaren-artura",
+  "kind": "car",
+  "name": "McLaren Artura",
+  "brand": "McLaren",
+  "country": "United Kingdom",
+  "type": "Supercar",
+  "hp": 671,
+  "speed": 330,
+  "base": 5,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/2021_McLaren_Artura_%281%29.jpg/500px-2021_McLaren_Artura_%281%29.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:2021_McLaren_Artura_(1).jpg",
+   "author": "Liam Walker",
+   "licence": "CC BY-SA 4.0"
+  }
+ },
+ {
+  "id": "car-aston-martin-db5",
+  "kind": "car",
+  "name": "Aston Martin DB5",
+  "brand": "Aston Martin",
+  "country": "United Kingdom",
+  "type": "Classic",
+  "hp": 282,
+  "speed": 233,
+  "base": 7,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/Aston_Martin_DB5_%28Skyfall%29.jpg/500px-Aston_Martin_DB5_%28Skyfall%29.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Aston_Martin_DB5_(Skyfall).jpg",
+   "author": "DeFacto",
+   "licence": "CC BY-SA 4.0"
+  }
+ },
+ {
+  "id": "car-aston-martin-db11",
+  "kind": "car",
+  "name": "Aston Martin DB11",
+  "brand": "Aston Martin",
+  "country": "United Kingdom",
+  "type": "Sports",
+  "hp": 600,
+  "speed": 322,
+  "base": 3.3,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/2018_Aston_Martin_DB11_V8_Automatic_4.0_Front.jpg/500px-2018_Aston_Martin_DB11_V8_Automatic_4.0_Front.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:2018_Aston_Martin_DB11_V8_Automatic_4.0_Front.jpg",
+   "author": "Vauxford",
+   "licence": "CC BY-SA 4.0"
+  }
+ },
+ {
+  "id": "car-aston-martin-vantage",
+  "kind": "car",
+  "name": "Aston Martin Vantage",
+  "brand": "Aston Martin",
+  "country": "United Kingdom",
+  "type": "Sports",
+  "hp": 503,
+  "speed": 314,
+  "base": 3,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/2019_Aston_Martin_Vantage_V8_Automatic_4.0_%281%29.jpg/500px-2019_Aston_Martin_Vantage_V8_Automatic_4.0_%281%29.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:2019_Aston_Martin_Vantage_V8_Automatic_4.0_(1).jpg",
+   "author": "Vauxford",
+   "licence": "CC BY-SA 4.0"
+  }
+ },
+ {
+  "id": "car-aston-martin-dbx",
+  "kind": "car",
+  "name": "Aston Martin DBX",
+  "brand": "Aston Martin",
+  "country": "United Kingdom",
+  "type": "SUV",
+  "hp": 542,
+  "speed": 291,
+  "base": 3.8,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/2021_Aston_Martin_DBX_in_Midnight_Blue%2C_front_left.jpg/500px-2021_Aston_Martin_DBX_in_Midnight_Blue%2C_front_left.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:2021_Aston_Martin_DBX_in_Midnight_Blue,_front_left.jpg",
+   "author": "Mr.choppers",
+   "licence": "CC BY-SA 3.0"
+  }
+ },
+ {
+  "id": "car-aston-martin-valkyrie",
+  "kind": "car",
+  "name": "Aston Martin Valkyrie",
+  "brand": "Aston Martin",
+  "country": "United Kingdom",
+  "type": "Hypercar",
+  "hp": 1139,
+  "speed": 355,
+  "base": 18,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Aston_Martin_Valkyrie_Verification_Prototype_001_Genf_2019_1Y7A5569.jpg/500px-Aston_Martin_Valkyrie_Verification_Prototype_001_Genf_2019_1Y7A5569.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Aston_Martin_Valkyrie_Verification_Prototype_001_Genf_2019_1Y7A5569.jpg",
+   "author": "Alexander Migl",
+   "licence": "CC BY-SA 4.0"
+  }
+ },
+ {
+  "id": "car-rolls-royce-phantom",
+  "kind": "car",
+  "name": "Rolls-Royce Phantom",
+  "brand": "Rolls-Royce",
+  "country": "United Kingdom",
+  "type": "Luxury",
+  "hp": 563,
+  "speed": 250,
+  "base": 9.5,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/2019_Rolls-Royce_Phantom_V12_Automatic_6.75.jpg/500px-2019_Rolls-Royce_Phantom_V12_Automatic_6.75.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:2019_Rolls-Royce_Phantom_V12_Automatic_6.75.jpg",
+   "author": "Vauxford",
+   "licence": "CC BY-SA 4.0"
+  }
+ },
+ {
+  "id": "car-rolls-royce-ghost",
+  "kind": "car",
+  "name": "Rolls-Royce Ghost",
+  "brand": "Rolls-Royce",
+  "country": "United Kingdom",
+  "type": "Luxury",
+  "hp": 563,
+  "speed": 250,
+  "base": 7,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/2022_Rolls-Royce_Ghost_Black_Badge_in_Arctic_White%2C_front_left.jpg/500px-2022_Rolls-Royce_Ghost_Black_Badge_in_Arctic_White%2C_front_left.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:2022_Rolls-Royce_Ghost_Black_Badge_in_Arctic_White,_front_left.jpg",
+   "author": "Mr.choppers",
+   "licence": "CC BY-SA 3.0"
+  }
+ },
+ {
+  "id": "car-rolls-royce-cullinan",
+  "kind": "car",
+  "name": "Rolls-Royce Cullinan",
+  "brand": "Rolls-Royce",
+  "country": "United Kingdom",
+  "type": "SUV",
+  "hp": 563,
+  "speed": 250,
+  "base": 7,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/2019_Rolls-Royce_Cullinan_V12_Automatic_6.75_Front.jpg/500px-2019_Rolls-Royce_Cullinan_V12_Automatic_6.75_Front.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:2019_Rolls-Royce_Cullinan_V12_Automatic_6.75_Front.jpg",
+   "author": "Vauxford",
+   "licence": "CC BY-SA 4.0"
+  }
+ },
+ {
+  "id": "car-rolls-royce-spectre",
+  "kind": "car",
+  "name": "Rolls-Royce Spectre",
+  "brand": "Rolls-Royce",
+  "country": "United Kingdom",
+  "type": "Electric",
+  "hp": 577,
+  "speed": 250,
+  "base": 7.5,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/2024_Rolls-Royce_Spectre_in_Midnight_Sapphire_over_Silver%2C_front_left.jpg/500px-2024_Rolls-Royce_Spectre_in_Midnight_Sapphire_over_Silver%2C_front_left.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:2024_Rolls-Royce_Spectre_in_Midnight_Sapphire_over_Silver,_front_left.jpg",
+   "author": "Mr.choppers",
+   "licence": "CC BY-SA 3.0"
+  }
+ },
+ {
+  "id": "car-bentley-continental-gt",
+  "kind": "car",
+  "name": "Bentley Continental GT",
+  "brand": "Bentley",
+  "country": "United Kingdom",
+  "type": "Luxury",
+  "hp": 626,
+  "speed": 333,
+  "base": 4,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/Bentley_Continental_GT_First_Edition_%2849919050697%29_%28cropped%29_%28cropped%29.jpg/500px-Bentley_Continental_GT_First_Edition_%2849919050697%29_%28cropped%29_%28cropped%29.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Bentley_Continental_GT_First_Edition_(49919050697)_(cropped)_(cropped).jpg",
+   "author": "Alexandre Prevot from Nancy, France",
+   "licence": "CC BY-SA 2.0"
+  }
+ },
+ {
+  "id": "car-bentley-bentayga",
+  "kind": "car",
+  "name": "Bentley Bentayga",
+  "brand": "Bentley",
+  "country": "United Kingdom",
+  "type": "SUV",
+  "hp": 542,
+  "speed": 290,
+  "base": 4,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/Bentley_Bentayga_V8_%28FL%29_IMG_0005.jpg/500px-Bentley_Bentayga_V8_%28FL%29_IMG_0005.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Bentley_Bentayga_V8_(FL)_IMG_0005.jpg",
+   "author": "Alexander Migl",
+   "licence": "CC BY-SA 4.0"
+  }
+ },
+ {
+  "id": "car-jaguar-e-type",
+  "kind": "car",
+  "name": "Jaguar E-Type",
+  "brand": "Jaguar",
+  "country": "United Kingdom",
+  "type": "Classic",
+  "hp": 265,
+  "speed": 241,
+  "base": 2.5,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Jaguar_E-Type_Series_1_3.8_Litre_1961.jpg/500px-Jaguar_E-Type_Series_1_3.8_Litre_1961.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Jaguar_E-Type_Series_1_3.8_Litre_1961.jpg",
+   "author": "DeFacto",
+   "licence": "CC BY-SA 4.0"
+  }
+ },
+ {
+  "id": "car-jaguar-xj220",
+  "kind": "car",
+  "name": "Jaguar XJ220",
+  "brand": "Jaguar",
+  "country": "United Kingdom",
+  "type": "Supercar",
+  "hp": 542,
+  "speed": 349,
+  "base": 5,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/JaguarXJ220.jpg/500px-JaguarXJ220.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:JaguarXJ220.jpg",
+   "author": "Brian Snelson",
+   "licence": "CC BY 2.0"
+  }
+ },
+ {
+  "id": "car-jaguar-f-type",
+  "kind": "car",
+  "name": "Jaguar F-Type",
+  "brand": "Jaguar",
+  "country": "United Kingdom",
+  "type": "Sports",
+  "hp": 444,
+  "speed": 300,
+  "base": 1.3,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/2017_Jaguar_F-Type_V6_R-Dynamic_Automatic_3.0_Front.jpg/500px-2017_Jaguar_F-Type_V6_R-Dynamic_Automatic_3.0_Front.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:2017_Jaguar_F-Type_V6_R-Dynamic_Automatic_3.0_Front.jpg",
+   "author": "Vauxford",
+   "licence": "CC BY-SA 4.0"
+  }
+ },
+ {
+  "id": "car-land-rover-defender",
+  "kind": "car",
+  "name": "Land Rover Defender",
+  "brand": "Land Rover",
+  "country": "United Kingdom",
+  "type": "SUV",
+  "hp": 395,
+  "speed": 209,
+  "base": 1,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/2015_Land_Rover_Defender_%28L316_MY15%29_90_3-door_wagon_%282015-10-24%29_01.jpg/500px-2015_Land_Rover_Defender_%28L316_MY15%29_90_3-door_wagon_%282015-10-24%29_01.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:2015_Land_Rover_Defender_(L316_MY15)_90_3-door_wagon_(2015-10-24)_01.jpg",
+   "author": "OSX",
+   "licence": "Public domain"
+  }
+ },
+ {
+  "id": "car-land-rover-range-rover",
+  "kind": "car",
+  "name": "Land Rover Range Rover",
+  "brand": "Land Rover",
+  "country": "United Kingdom",
+  "type": "SUV",
+  "hp": 523,
+  "speed": 250,
+  "base": 2.4,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/2022_Land_Rover_Range_Rover_SE_P440e_AWD_Automatic_3.0_Front.jpg/500px-2022_Land_Rover_Range_Rover_SE_P440e_AWD_Automatic_3.0_Front.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:2022_Land_Rover_Range_Rover_SE_P440e_AWD_Automatic_3.0_Front.jpg",
+   "author": "Vauxford",
+   "licence": "CC BY-SA 4.0"
+  }
+ },
+ {
+  "id": "car-lotus-elise",
+  "kind": "car",
+  "name": "Lotus Elise",
+  "brand": "Lotus",
+  "country": "United Kingdom",
+  "type": "Sports",
+  "hp": 217,
+  "speed": 234,
+  "base": 0.8,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/Lotus_Elise_Club_Racer_%28front_quarter%29.jpg/500px-Lotus_Elise_Club_Racer_%28front_quarter%29.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Lotus_Elise_Club_Racer_(front_quarter).jpg",
+   "author": "Overlaet",
+   "licence": "CC BY-SA 3.0"
+  }
+ },
+ {
+  "id": "car-lotus-evija",
+  "kind": "car",
+  "name": "Lotus Evija",
+  "brand": "Lotus",
+  "country": "United Kingdom",
+  "type": "Electric",
+  "hp": 1973,
+  "speed": 350,
+  "base": 17,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/2020_Lotus_Evija.jpg/500px-2020_Lotus_Evija.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:2020_Lotus_Evija.jpg",
+   "author": "Liam Walker",
+   "licence": "CC BY-SA 4.0"
+  }
+ },
+ {
+  "id": "car-mini-hatch",
+  "kind": "car",
+  "name": "Mini Hatch",
+  "brand": "Mini",
+  "country": "United Kingdom",
+  "type": "Hatchback",
+  "hp": 189,
+  "speed": 235,
+  "base": 0.5,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Mini_Hatch_%28J01%29_Ditzingen_Mobil_IMG_9772_%28cropped%29.jpg/500px-Mini_Hatch_%28J01%29_Ditzingen_Mobil_IMG_9772_%28cropped%29.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Mini_Hatch_(J01)_Ditzingen_Mobil_IMG_9772_(cropped).jpg",
+   "author": "Alexander-93",
+   "licence": "CC BY-SA 4.0"
+  }
+ },
+ {
+  "id": "car-ariel-atom",
+  "kind": "car",
+  "name": "Ariel Atom",
+  "brand": "Ariel",
+  "country": "United Kingdom",
+  "type": "Sports",
+  "hp": 320,
+  "speed": 250,
+  "base": 1.2,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/ArielAtomGoodwood.jpg/500px-ArielAtomGoodwood.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:ArielAtomGoodwood.jpg",
+   "author": "Brian Snelson",
+   "licence": "CC BY 2.0"
+  }
+ },
+ {
+  "id": "car-ford-gt",
+  "kind": "car",
+  "name": "Ford GT",
+  "brand": "Ford",
+  "country": "United States",
+  "type": "Supercar",
+  "hp": 647,
+  "speed": 348,
+  "base": 7,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Ford_GT_2018_and_Ford_GT_1968_at_Legendy_2019_in_Prague_%28cropped%29.jpg/500px-Ford_GT_2018_and_Ford_GT_1968_at_Legendy_2019_in_Prague_%28cropped%29.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Ford_GT_2018_and_Ford_GT_1968_at_Legendy_2019_in_Prague_(cropped).jpg",
+   "author": "Jiří Sedláček",
+   "licence": "CC BY-SA 4.0"
+  }
+ },
+ {
+  "id": "car-ford-gt40",
+  "kind": "car",
+  "name": "Ford GT40",
+  "brand": "Ford",
+  "country": "United States",
+  "type": "Classic",
+  "hp": 380,
+  "speed": 322,
+  "base": 18,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/GT40_at_Goodwood.jpg/500px-GT40_at_Goodwood.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:GT40_at_Goodwood.jpg",
+   "author": "edvvc from London, UK",
+   "licence": "CC BY 2.0"
+  }
+ },
+ {
+  "id": "car-ford-mustang",
+  "kind": "car",
+  "name": "Ford Mustang",
+  "brand": "Ford",
+  "country": "United States",
+  "type": "Sports",
+  "hp": 450,
+  "speed": 250,
+  "base": 0.8,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Ford_Mustang_VII_GT_Rutesheimer_Autoschau_2025_DSC_9234.jpg/500px-Ford_Mustang_VII_GT_Rutesheimer_Autoschau_2025_DSC_9234.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Ford_Mustang_VII_GT_Rutesheimer_Autoschau_2025_DSC_9234.jpg",
+   "author": "Alexander Migl",
+   "licence": "CC BY-SA 4.0"
+  }
+ },
+ {
+  "id": "car-ford-f-150",
+  "kind": "car",
+  "name": "Ford F-150",
+  "brand": "Ford",
+  "country": "United States",
+  "type": "Pickup",
+  "hp": 400,
+  "speed": 180,
+  "base": 0.8,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/2018_Ford_F-150_XLT_Crew_Cab%2C_front_11.10.19.jpg/500px-2018_Ford_F-150_XLT_Crew_Cab%2C_front_11.10.19.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:2018_Ford_F-150_XLT_Crew_Cab,_front_11.10.19.jpg",
+   "author": "Kevauto",
+   "licence": "CC BY-SA 4.0"
+  }
+ },
+ {
+  "id": "car-ford-bronco",
+  "kind": "car",
+  "name": "Ford Bronco",
+  "brand": "Ford",
+  "country": "United States",
+  "type": "SUV",
+  "hp": 330,
+  "speed": 180,
+  "base": 0.9,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/Ford_Bronco_%286th_generation%29_Outer_Banks_1X7A0384.jpg/500px-Ford_Bronco_%286th_generation%29_Outer_Banks_1X7A0384.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Ford_Bronco_(6th_generation)_Outer_Banks_1X7A0384.jpg",
+   "author": "Alexander Migl",
+   "licence": "CC BY-SA 4.0"
+  }
+ },
+ {
+  "id": "car-chevrolet-corvette",
+  "kind": "car",
+  "name": "Chevrolet Corvette",
+  "brand": "Chevrolet",
+  "country": "United States",
+  "type": "Supercar",
+  "hp": 495,
+  "speed": 312,
+  "base": 1.5,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/Chevrolet_Corvette_C8_IAA_2021_1X7A0156.jpg/500px-Chevrolet_Corvette_C8_IAA_2021_1X7A0156.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Chevrolet_Corvette_C8_IAA_2021_1X7A0156.jpg",
+   "author": "Alexander Migl",
+   "licence": "CC BY-SA 4.0"
+  }
+ },
+ {
+  "id": "car-chevrolet-camaro",
+  "kind": "car",
+  "name": "Chevrolet Camaro",
+  "brand": "Chevrolet",
+  "country": "United States",
+  "type": "Sports",
+  "hp": 455,
+  "speed": 290,
+  "base": 0.8,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/2019_Chevrolet_Camaro_2SS_6.2L_front_3.16.19.jpg/500px-2019_Chevrolet_Camaro_2SS_6.2L_front_3.16.19.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:2019_Chevrolet_Camaro_2SS_6.2L_front_3.16.19.jpg",
+   "author": "Kevauto",
+   "licence": "CC BY-SA 4.0"
+  }
+ },
+ {
+  "id": "car-dodge-viper",
+  "kind": "car",
+  "name": "Dodge Viper",
+  "brand": "Dodge",
+  "country": "United States",
+  "type": "Sports",
+  "hp": 645,
+  "speed": 332,
+  "base": 2,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/%22_14_Fiat-Chrysler_SRT_Viper_GTS_%28cropped%29.jpg/500px-%22_14_Fiat-Chrysler_SRT_Viper_GTS_%28cropped%29.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:%22_14_Fiat-Chrysler_SRT_Viper_GTS_(cropped).jpg",
+   "author": "Patrick Corcoran",
+   "licence": "CC BY 2.0 it"
+  }
+ },
+ {
+  "id": "car-dodge-challenger",
+  "kind": "car",
+  "name": "Dodge Challenger",
+  "brand": "Dodge",
+  "country": "United States",
+  "type": "Sports",
+  "hp": 717,
+  "speed": 320,
+  "base": 1.2,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/Dodge_Challenger_SRT8_%282015%29_Hirschaid-20220709-RM-120221_%28cropped%29.jpg/500px-Dodge_Challenger_SRT8_%282015%29_Hirschaid-20220709-RM-120221_%28cropped%29.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Dodge_Challenger_SRT8_(2015)_Hirschaid-20220709-RM-120221_(cropped).jpg",
+   "author": "Ermell",
+   "licence": "CC BY-SA 4.0"
+  }
+ },
+ {
+  "id": "car-dodge-charger-classic",
+  "kind": "car",
+  "name": "Dodge Charger (classic)",
+  "brand": "Dodge",
+  "country": "United States",
+  "type": "Classic",
+  "hp": 425,
+  "speed": 225,
+  "base": 1.5,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/1969_Dodge_Charger_R-T%2C_front_right_%282022_Ellwood_City_Fall_Fest_%26_Car_Cruise%29.jpg/500px-1969_Dodge_Charger_R-T%2C_front_right_%282022_Ellwood_City_Fall_Fest_%26_Car_Cruise%29.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:1969_Dodge_Charger_R-T,_front_right_(2022_Ellwood_City_Fall_Fest_%26_Car_Cruise).jpg",
+   "author": "MercurySable99",
+   "licence": "CC BY-SA 4.0"
+  }
+ },
+ {
+  "id": "car-shelby-cobra",
+  "kind": "car",
+  "name": "Shelby Cobra",
+  "brand": "Shelby",
+  "country": "United States",
+  "type": "Classic",
+  "hp": 425,
+  "speed": 264,
+  "base": 8,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/Shelby_AC_427_Cobra_vl_blue.jpg/500px-Shelby_AC_427_Cobra_vl_blue.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Shelby_AC_427_Cobra_vl_blue.jpg",
+   "author": "Stahlkocher",
+   "licence": "CC BY-SA 3.0"
+  }
+ },
+ {
+  "id": "car-tesla-model-s",
+  "kind": "car",
+  "name": "Tesla Model S",
+  "brand": "Tesla",
+  "country": "United States",
+  "type": "Electric",
+  "hp": 1020,
+  "speed": 322,
+  "base": 1.6,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/Tesla_Model_S_%28Facelift_ab_04-2016%29_%28cropped%29.jpg/500px-Tesla_Model_S_%28Facelift_ab_04-2016%29_%28cropped%29.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Tesla_Model_S_(Facelift_ab_04-2016)_(cropped).jpg",
+   "author": "Peteratkins",
+   "licence": "CC BY-SA 4.0"
+  }
+ },
+ {
+  "id": "car-tesla-model-3",
+  "kind": "car",
+  "name": "Tesla Model 3",
+  "brand": "Tesla",
+  "country": "United States",
+  "type": "Electric",
+  "hp": 510,
+  "speed": 261,
+  "base": 0.6,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Tesla_Model_3_%282023%29_Autofr%C3%BChling_Ulm_IMG_9282.jpg/500px-Tesla_Model_3_%282023%29_Autofr%C3%BChling_Ulm_IMG_9282.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Tesla_Model_3_(2023)_Autofr%C3%BChling_Ulm_IMG_9282.jpg",
+   "author": "Alexander-93",
+   "licence": "CC BY-SA 4.0"
+  }
+ },
+ {
+  "id": "car-tesla-model-x",
+  "kind": "car",
+  "name": "Tesla Model X",
+  "brand": "Tesla",
+  "country": "United States",
+  "type": "Electric",
+  "hp": 1020,
+  "speed": 262,
+  "base": 1.7,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/2017_Tesla_Model_X_100D_Front.jpg/500px-2017_Tesla_Model_X_100D_Front.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:2017_Tesla_Model_X_100D_Front.jpg",
+   "author": "Vauxford",
+   "licence": "CC BY-SA 4.0"
+  }
+ },
+ {
+  "id": "car-tesla-model-y",
+  "kind": "car",
+  "name": "Tesla Model Y",
+  "brand": "Tesla",
+  "country": "United States",
+  "type": "Electric",
+  "hp": 384,
+  "speed": 217,
+  "base": 0.7,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Tesla_Model_Y_Premium_%28Facelift%29_%E2%80%93_f_05052026.jpg/500px-Tesla_Model_Y_Premium_%28Facelift%29_%E2%80%93_f_05052026.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Tesla_Model_Y_Premium_(Facelift)_%E2%80%93_f_05052026.jpg",
+   "author": "© M 93",
+   "licence": "CC BY-SA 3.0 de"
+  }
+ },
+ {
+  "id": "car-tesla-cybertruck",
+  "kind": "car",
+  "name": "Tesla Cybertruck",
+  "brand": "Tesla",
+  "country": "United States",
+  "type": "Pickup",
+  "hp": 845,
+  "speed": 209,
+  "base": 1.4,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/2024_Tesla_Cybertruck_Foundation_Series%2C_front_left_%28Greenwich%29.jpg/500px-2024_Tesla_Cybertruck_Foundation_Series%2C_front_left_%28Greenwich%29.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:2024_Tesla_Cybertruck_Foundation_Series,_front_left_(Greenwich).jpg",
+   "author": "Mr.choppers",
+   "licence": "CC BY-SA 3.0"
+  }
+ },
+ {
+  "id": "car-cadillac-escalade",
+  "kind": "car",
+  "name": "Cadillac Escalade",
+  "brand": "Cadillac",
+  "country": "United States",
+  "type": "SUV",
+  "hp": 420,
+  "speed": 180,
+  "base": 1.5,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/2026_Cadillac_Escalade_ESV.jpg/500px-2026_Cadillac_Escalade_ESV.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:2026_Cadillac_Escalade_ESV.jpg",
+   "author": "BuickCentury04",
+   "licence": "CC BY-SA 4.0"
+  }
+ },
+ {
+  "id": "car-hummer-h1",
+  "kind": "car",
+  "name": "Hummer H1",
+  "brand": "Hummer",
+  "country": "United States",
+  "type": "SUV",
+  "hp": 300,
+  "speed": 134,
+  "base": 1.3,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/94-00_AM_General_Hummer_soft_top.jpg/500px-94-00_AM_General_Hummer_soft_top.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:94-00_AM_General_Hummer_soft_top.jpg",
+   "author": "MercurySable99",
+   "licence": "CC BY-SA 4.0"
+  }
+ },
+ {
+  "id": "car-jeep-wrangler",
+  "kind": "car",
+  "name": "Jeep Wrangler",
+  "brand": "Jeep",
+  "country": "United States",
+  "type": "SUV",
+  "hp": 285,
+  "speed": 180,
+  "base": 0.7,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/2018_Jeep_Wrangler_Sahara_Unlimited_Multijet_2.1_Front.jpg/500px-2018_Jeep_Wrangler_Sahara_Unlimited_Multijet_2.1_Front.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:2018_Jeep_Wrangler_Sahara_Unlimited_Multijet_2.1_Front.jpg",
+   "author": "Vauxford",
+   "licence": "CC BY-SA 4.0"
+  }
+ },
+ {
+  "id": "car-gmc-hummer-ev",
+  "kind": "car",
+  "name": "GMC Hummer EV",
+  "brand": "GMC",
+  "country": "United States",
+  "type": "Pickup",
+  "hp": 1000,
+  "speed": 171,
+  "base": 1.6,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/2024_GMC_Hummer_EV3X_SUV%2C_front_left%2C_10-29-2023.jpg/500px-2024_GMC_Hummer_EV3X_SUV%2C_front_left%2C_10-29-2023.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:2024_GMC_Hummer_EV3X_SUV,_front_left,_10-29-2023.jpg",
+   "author": "MercurySable99",
+   "licence": "CC BY-SA 4.0"
+  }
+ },
+ {
+  "id": "car-hennessey-venom-gt",
+  "kind": "car",
+  "name": "Hennessey Venom GT",
+  "brand": "Hennessey",
+  "country": "United States",
+  "type": "Hypercar",
+  "hp": 1244,
+  "speed": 435,
+  "base": 12,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/Hennessey_Venom_GT_%2816040233465%29_%28cropped%29.jpg/500px-Hennessey_Venom_GT_%2816040233465%29_%28cropped%29.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Hennessey_Venom_GT_(16040233465)_(cropped).jpg",
+   "author": "Axion23",
+   "licence": "CC BY 2.0"
+  }
+ },
+ {
+  "id": "car-ssc-tuatara",
+  "kind": "car",
+  "name": "SSC Tuatara",
+  "brand": "SSC",
+  "country": "United States",
+  "type": "Hypercar",
+  "hp": 1750,
+  "speed": 455,
+  "base": 16,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/2019_SSC_Tuatara_at_Pebble_Beach_Press_Conference_%28cropped%29.jpg/500px-2019_SSC_Tuatara_at_Pebble_Beach_Press_Conference_%28cropped%29.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:2019_SSC_Tuatara_at_Pebble_Beach_Press_Conference_(cropped).jpg",
+   "author": "SSCNA",
+   "licence": "CC BY-SA 4.0"
+  }
+ },
+ {
+  "id": "car-nissan-gt-r",
+  "kind": "car",
+  "name": "Nissan GT-R",
+  "brand": "Nissan",
+  "country": "Japan",
+  "type": "Sports",
+  "hp": 565,
+  "speed": 315,
+  "base": 2.1,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/2009-2010_Nissan_GT-R_%28R35%29_coupe_01.jpg/500px-2009-2010_Nissan_GT-R_%28R35%29_coupe_01.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:2009-2010_Nissan_GT-R_(R35)_coupe_01.jpg",
+   "author": "OSX",
+   "licence": "Public domain"
+  }
+ },
+ {
+  "id": "car-nissan-skyline-gt-r",
+  "kind": "car",
+  "name": "Nissan Skyline GT-R",
+  "brand": "Nissan",
+  "country": "Japan",
+  "type": "Classic",
+  "hp": 276,
+  "speed": 250,
+  "base": 1.5,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/Nissan_Skyline_GT-R_R34_V_Spec_II.jpg/500px-Nissan_Skyline_GT-R_R34_V_Spec_II.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Nissan_Skyline_GT-R_R34_V_Spec_II.jpg",
+   "author": "TTTNIS",
+   "licence": "CC0"
+  }
+ },
+ {
+  "id": "car-nissan-fairlady-z",
+  "kind": "car",
+  "name": "Nissan Fairlady Z",
+  "brand": "Nissan",
+  "country": "Japan",
+  "type": "Sports",
+  "hp": 400,
+  "speed": 250,
+  "base": 0.9,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Datsun_240Z_mfd_1970_registered_January_1971_per_dvla_2393cc.jpg/500px-Datsun_240Z_mfd_1970_registered_January_1971_per_dvla_2393cc.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Datsun_240Z_mfd_1970_registered_January_1971_per_dvla_2393cc.jpg",
+   "author": "Charles01",
+   "licence": "CC BY-SA 4.0"
+  }
+ },
+ {
+  "id": "car-nissan-patrol",
+  "kind": "car",
+  "name": "Nissan Patrol",
+  "brand": "Nissan",
+  "country": "Japan",
+  "type": "SUV",
+  "hp": 400,
+  "speed": 210,
+  "base": 1,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/2016_Nissan_Patrol_%28Y62%29_Ti-L_wagon_%282018-09-17%29_01.jpg/500px-2016_Nissan_Patrol_%28Y62%29_Ti-L_wagon_%282018-09-17%29_01.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:2016_Nissan_Patrol_(Y62)_Ti-L_wagon_(2018-09-17)_01.jpg",
+   "author": "EurovisionNim",
+   "licence": "CC BY-SA 4.0"
+  }
+ },
+ {
+  "id": "car-toyota-supra",
+  "kind": "car",
+  "name": "Toyota Supra",
+  "brand": "Toyota",
+  "country": "Japan",
+  "type": "Sports",
+  "hp": 382,
+  "speed": 250,
+  "base": 0.9,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/2020_Toyota_GR_Supra_%28United_States%29.png/500px-2020_Toyota_GR_Supra_%28United_States%29.png",
+   "page": "https://commons.wikimedia.org/wiki/File:2020_Toyota_GR_Supra_(United_States).png",
+   "author": "Gold Pony",
+   "licence": "CC BY 3.0"
+  }
+ },
+ {
+  "id": "car-toyota-2000gt",
+  "kind": "car",
+  "name": "Toyota 2000GT",
+  "brand": "Toyota",
+  "country": "Japan",
+  "type": "Classic",
+  "hp": 150,
+  "speed": 217,
+  "base": 8,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/TOYOTA_2000GT.jpg/500px-TOYOTA_2000GT.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:TOYOTA_2000GT.jpg",
+   "author": "Wikimedia Commons",
+   "licence": "CC BY-SA 3.0"
+  }
+ },
+ {
+  "id": "car-toyota-ae86",
+  "kind": "car",
+  "name": "Toyota AE86",
+  "brand": "Toyota",
+  "country": "Japan",
+  "type": "Classic",
+  "hp": 128,
+  "speed": 200,
+  "base": 0.5,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/1983_Toyota_Corolla_Levin.jpg/500px-1983_Toyota_Corolla_Levin.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:1983_Toyota_Corolla_Levin.jpg",
+   "author": "TTTNIS",
+   "licence": "Public domain"
+  }
+ },
+ {
+  "id": "car-toyota-land-cruiser",
+  "kind": "car",
+  "name": "Toyota Land Cruiser",
+  "brand": "Toyota",
+  "country": "Japan",
+  "type": "SUV",
+  "hp": 409,
+  "speed": 210,
+  "base": 2.1,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/2021_Toyota_Land_Cruiser_300_3.4_ZX_%28Colombia%29_front_view_04.png/500px-2021_Toyota_Land_Cruiser_300_3.4_ZX_%28Colombia%29_front_view_04.png",
+   "page": "https://commons.wikimedia.org/wiki/File:2021_Toyota_Land_Cruiser_300_3.4_ZX_(Colombia)_front_view_04.png",
+   "author": "Autosdeprimera",
+   "licence": "CC BY 3.0"
+  }
+ },
+ {
+  "id": "car-toyota-fortuner",
+  "kind": "car",
+  "name": "Toyota Fortuner",
+  "brand": "Toyota",
+  "country": "Japan",
+  "type": "SUV",
+  "hp": 201,
+  "speed": 180,
+  "base": 0.5,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/2015_Toyota_Fortuner_%28New_Zealand%29.jpg/500px-2015_Toyota_Fortuner_%28New_Zealand%29.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:2015_Toyota_Fortuner_(New_Zealand).jpg",
+   "author": "NZ Car Freak",
+   "licence": "CC BY-SA 4.0"
+  }
+ },
+ {
+  "id": "car-toyota-hilux",
+  "kind": "car",
+  "name": "Toyota Hilux",
+  "brand": "Toyota",
+  "country": "Japan",
+  "type": "Pickup",
+  "hp": 201,
+  "speed": 175,
+  "base": 0.4,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/2016_Toyota_HiLux_Invincible_D-4D_4WD_2.4_Front.jpg/500px-2016_Toyota_HiLux_Invincible_D-4D_4WD_2.4_Front.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:2016_Toyota_HiLux_Invincible_D-4D_4WD_2.4_Front.jpg",
+   "author": "Vauxford",
+   "licence": "CC BY-SA 4.0"
+  }
+ },
+ {
+  "id": "car-toyota-camry",
+  "kind": "car",
+  "name": "Toyota Camry",
+  "brand": "Toyota",
+  "country": "Japan",
+  "type": "Sedan",
+  "hp": 227,
+  "speed": 210,
+  "base": 0.5,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/2018_Toyota_Camry_%28ASV70R%29_Ascent_sedan_%282018-08-27%29_01.jpg/500px-2018_Toyota_Camry_%28ASV70R%29_Ascent_sedan_%282018-08-27%29_01.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:2018_Toyota_Camry_(ASV70R)_Ascent_sedan_(2018-08-27)_01.jpg",
+   "author": "EurovisionNim",
+   "licence": "CC BY-SA 4.0"
+  }
+ },
+ {
+  "id": "car-toyota-prius",
+  "kind": "car",
+  "name": "Toyota Prius",
+  "brand": "Toyota",
+  "country": "Japan",
+  "type": "Hatchback",
+  "hp": 194,
+  "speed": 180,
+  "base": 0.4,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/Toyota_Prius_2.0_HEV_Limited_%28V%29_%E2%80%93_f_18112022.jpg/500px-Toyota_Prius_2.0_HEV_Limited_%28V%29_%E2%80%93_f_18112022.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Toyota_Prius_2.0_HEV_Limited_(V)_%E2%80%93_f_18112022.jpg",
+   "author": "© M 93",
+   "licence": "CC BY-SA 3.0 de"
+  }
+ },
+ {
+  "id": "car-toyota-innova",
+  "kind": "car",
+  "name": "Toyota Innova",
+  "brand": "Toyota",
+  "country": "Japan",
+  "type": "MPV",
+  "hp": 172,
+  "speed": 170,
+  "base": 0.3,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Toyota_Innova_Zenix_2.0_V_%28III%29_%E2%80%93_f_22032025.jpg/500px-Toyota_Innova_Zenix_2.0_V_%28III%29_%E2%80%93_f_22032025.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Toyota_Innova_Zenix_2.0_V_(III)_%E2%80%93_f_22032025.jpg",
+   "author": "© M 93",
+   "licence": "CC BY-SA 3.0 de"
+  }
+ },
+ {
+  "id": "car-lexus-lfa",
+  "kind": "car",
+  "name": "Lexus LFA",
+  "brand": "Lexus",
+  "country": "Japan",
+  "type": "Supercar",
+  "hp": 553,
+  "speed": 325,
+  "base": 8,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/82/Lexus_LFA_001.JPG/500px-Lexus_LFA_001.JPG",
+   "page": "https://commons.wikimedia.org/wiki/File:Lexus_LFA_001.JPG",
+   "author": "Tennen-Gas",
+   "licence": "CC BY-SA 3.0"
+  }
+ },
+ {
+  "id": "car-lexus-lc",
+  "kind": "car",
+  "name": "Lexus LC",
+  "brand": "Lexus",
+  "country": "Japan",
+  "type": "Sports",
+  "hp": 471,
+  "speed": 270,
+  "base": 2.3,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/2023_Lexus_LC500_in_Atomic_Silver%2C_front_left.jpg/500px-2023_Lexus_LC500_in_Atomic_Silver%2C_front_left.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:2023_Lexus_LC500_in_Atomic_Silver,_front_left.jpg",
+   "author": "Mr.choppers",
+   "licence": "CC BY-SA 3.0"
+  }
+ },
+ {
+  "id": "car-lexus-lx",
+  "kind": "car",
+  "name": "Lexus LX",
+  "brand": "Lexus",
+  "country": "Japan",
+  "type": "SUV",
+  "hp": 409,
+  "speed": 210,
+  "base": 2.8,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/2018_Lexus_LX_570_%28facelift%29%2C_front_3.24.23.jpg/500px-2018_Lexus_LX_570_%28facelift%29%2C_front_3.24.23.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:2018_Lexus_LX_570_(facelift),_front_3.24.23.jpg",
+   "author": "Kevauto",
+   "licence": "CC BY-SA 4.0"
+  }
+ },
+ {
+  "id": "car-honda-nsx",
+  "kind": "car",
+  "name": "Honda NSX",
+  "brand": "Honda",
+  "country": "Japan",
+  "type": "Supercar",
+  "hp": 573,
+  "speed": 308,
+  "base": 2.5,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/AcuraNSX-05-cropped.jpg/500px-AcuraNSX-05-cropped.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:AcuraNSX-05-cropped.jpg",
+   "author": "Travis Rigel Lukas Hornung",
+   "licence": "CC BY 2.0"
+  }
+ },
+ {
+  "id": "car-honda-s2000",
+  "kind": "car",
+  "name": "Honda S2000",
+  "brand": "Honda",
+  "country": "Japan",
+  "type": "Sports",
+  "hp": 237,
+  "speed": 241,
+  "base": 0.7,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/HondaS2000-004.jpg/500px-HondaS2000-004.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:HondaS2000-004.jpg",
+   "author": "Rich Niewiroski Jr.",
+   "licence": "CC BY 2.5"
+  }
+ },
+ {
+  "id": "car-honda-civic-type-r",
+  "kind": "car",
+  "name": "Honda Civic Type R",
+  "brand": "Honda",
+  "country": "Japan",
+  "type": "Hatchback",
+  "hp": 315,
+  "speed": 275,
+  "base": 0.8,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/2024_Honda_Civic_Type_R%2C_front_right%2C_06-15-2024.jpg/500px-2024_Honda_Civic_Type_R%2C_front_right%2C_06-15-2024.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:2024_Honda_Civic_Type_R,_front_right,_06-15-2024.jpg",
+   "author": "MercurySable99",
+   "licence": "CC BY-SA 4.0"
+  }
+ },
+ {
+  "id": "car-honda-city",
+  "kind": "car",
+  "name": "Honda City",
+  "brand": "Honda",
+  "country": "Japan",
+  "type": "Sedan",
+  "hp": 119,
+  "speed": 190,
+  "base": 0.3,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Honda_City_1.5_i-VTEC_V_%28VIII%2C_Facelift%29_%E2%80%93_f_22032025.jpg/500px-Honda_City_1.5_i-VTEC_V_%28VIII%2C_Facelift%29_%E2%80%93_f_22032025.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Honda_City_1.5_i-VTEC_V_(VIII,_Facelift)_%E2%80%93_f_22032025.jpg",
+   "author": "© M 93",
+   "licence": "CC BY-SA 3.0 de"
+  }
+ },
+ {
+  "id": "car-mazda-rx-7",
+  "kind": "car",
+  "name": "Mazda RX-7",
+  "brand": "Mazda",
+  "country": "Japan",
+  "type": "Classic",
+  "hp": 276,
+  "speed": 250,
+  "base": 0.9,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/1994_Mazda_RX-7_R2_in_Vintage_Red%2C_front_left_%28Lime_Rock%29.jpg/500px-1994_Mazda_RX-7_R2_in_Vintage_Red%2C_front_left_%28Lime_Rock%29.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:1994_Mazda_RX-7_R2_in_Vintage_Red,_front_left_(Lime_Rock).jpg",
+   "author": "Mr.choppers",
+   "licence": "CC BY-SA 3.0"
+  }
+ },
+ {
+  "id": "car-mazda-mx-5",
+  "kind": "car",
+  "name": "Mazda MX-5",
+  "brand": "Mazda",
+  "country": "Japan",
+  "type": "Sports",
+  "hp": 181,
+  "speed": 219,
+  "base": 0.5,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/Mazda_Roadster_%28MX-5%29_by_Negawa_Bridge_%28cropped%29.jpg/500px-Mazda_Roadster_%28MX-5%29_by_Negawa_Bridge_%28cropped%29.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Mazda_Roadster_(MX-5)_by_Negawa_Bridge_(cropped).jpg",
+   "author": "根川大橋 (Negawa Ohashi)",
+   "licence": "CC BY-SA 4.0"
+  }
+ },
+ {
+  "id": "car-mazda-787b",
+  "kind": "car",
+  "name": "Mazda 787B",
+  "brand": "Mazda",
+  "country": "Japan",
+  "type": "Race car",
+  "hp": 700,
+  "speed": 350,
+  "base": 14,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/Mazda-787B-No55-July2011.jpg/500px-Mazda-787B-No55-July2011.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Mazda-787B-No55-July2011.jpg",
+   "author": "韋駄天狗",
+   "licence": "CC BY-SA 3.0"
+  }
+ },
+ {
+  "id": "car-subaru-impreza",
+  "kind": "car",
+  "name": "Subaru Impreza",
+  "brand": "Subaru",
+  "country": "Japan",
+  "type": "Sedan",
+  "hp": 305,
+  "speed": 255,
+  "base": 0.6,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/2024_Subaru_Impreza_Base%2C_front_right%2C_03-02-2024.jpg/500px-2024_Subaru_Impreza_Base%2C_front_right%2C_03-02-2024.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:2024_Subaru_Impreza_Base,_front_right,_03-02-2024.jpg",
+   "author": "MercurySable99",
+   "licence": "CC BY-SA 4.0"
+  }
+ },
+ {
+  "id": "car-mitsubishi-lancer-evolution",
+  "kind": "car",
+  "name": "Mitsubishi Lancer Evolution",
+  "brand": "Mitsubishi",
+  "country": "Japan",
+  "type": "Sedan",
+  "hp": 291,
+  "speed": 250,
+  "base": 0.8,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/2017-04-02_Mitsubishi_Lancer_Evolution_X_MR_SST_14_%282%29.jpg/500px-2017-04-02_Mitsubishi_Lancer_Evolution_X_MR_SST_14_%282%29.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:2017-04-02_Mitsubishi_Lancer_Evolution_X_MR_SST_14_(2).jpg",
+   "author": "Klaus Nahr",
+   "licence": "CC BY-SA 2.0"
+  }
+ },
+ {
+  "id": "car-mitsubishi-pajero",
+  "kind": "car",
+  "name": "Mitsubishi Pajero",
+  "brand": "Mitsubishi",
+  "country": "Japan",
+  "type": "SUV",
+  "hp": 187,
+  "speed": 180,
+  "base": 0.5,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Mitsubishi_V98_Pajero_Long_Body_Super_Exceed_3200_DI-D.JPG/500px-Mitsubishi_V98_Pajero_Long_Body_Super_Exceed_3200_DI-D.JPG",
+   "page": "https://commons.wikimedia.org/wiki/File:Mitsubishi_V98_Pajero_Long_Body_Super_Exceed_3200_DI-D.JPG",
+   "author": "DY5W-sport",
+   "licence": "CC BY-SA 3.0"
+  }
+ },
+ {
+  "id": "car-suzuki-jimny",
+  "kind": "car",
+  "name": "Suzuki Jimny",
+  "brand": "Suzuki",
+  "country": "Japan",
+  "type": "SUV",
+  "hp": 101,
+  "speed": 145,
+  "base": 0.3,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/2019_Suzuki_Jimny_SZ5_4X4_Automatic_1.5.jpg/500px-2019_Suzuki_Jimny_SZ5_4X4_Automatic_1.5.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:2019_Suzuki_Jimny_SZ5_4X4_Automatic_1.5.jpg",
+   "author": "Vauxford",
+   "licence": "CC BY-SA 4.0"
+  }
+ },
+ {
+  "id": "car-suzuki-swift",
+  "kind": "car",
+  "name": "Suzuki Swift",
+  "brand": "Suzuki",
+  "country": "Japan",
+  "type": "Hatchback",
+  "hp": 89,
+  "speed": 170,
+  "base": 0.3,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/Suzuki_Swift_%282024%29_hybrid_DSC_6076.jpg/500px-Suzuki_Swift_%282024%29_hybrid_DSC_6076.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Suzuki_Swift_(2024)_hybrid_DSC_6076.jpg",
+   "author": "Alexander-93",
+   "licence": "CC BY-SA 4.0"
+  }
+ },
+ {
+  "id": "car-hyundai-creta",
+  "kind": "car",
+  "name": "Hyundai Creta",
+  "brand": "Hyundai",
+  "country": "South Korea",
+  "type": "SUV",
+  "hp": 158,
+  "speed": 195,
+  "base": 0.3,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/2024_Hyundai_Creta_1.5_MPi_SX%28O%29_%28India%29_front_view.png/500px-2024_Hyundai_Creta_1.5_MPi_SX%28O%29_%28India%29_front_view.png",
+   "page": "https://commons.wikimedia.org/wiki/File:2024_Hyundai_Creta_1.5_MPi_SX(O)_(India)_front_view.png",
+   "author": "CARS WORLD Kannada",
+   "licence": "CC BY 3.0"
+  }
+ },
+ {
+  "id": "car-hyundai-ioniq-5-n",
+  "kind": "car",
+  "name": "Hyundai Ioniq 5 N",
+  "brand": "Hyundai",
+  "country": "South Korea",
+  "type": "Electric",
+  "hp": 641,
+  "speed": 260,
+  "base": 0.9,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/Hyundai_Ioniq_5_AWD_Techniq-Paket_%E2%80%93_f_31122024.jpg/500px-Hyundai_Ioniq_5_AWD_Techniq-Paket_%E2%80%93_f_31122024.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Hyundai_Ioniq_5_AWD_Techniq-Paket_%E2%80%93_f_31122024.jpg",
+   "author": "© M 93",
+   "licence": "CC BY-SA 3.0 de"
+  }
+ },
+ {
+  "id": "car-kia-stinger",
+  "kind": "car",
+  "name": "Kia Stinger",
+  "brand": "Kia",
+  "country": "South Korea",
+  "type": "Sedan",
+  "hp": 365,
+  "speed": 270,
+  "base": 0.8,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Kia_Stinger_Facelift_IMG_4468.jpg/500px-Kia_Stinger_Facelift_IMG_4468.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Kia_Stinger_Facelift_IMG_4468.jpg",
+   "author": "Alexander Migl",
+   "licence": "CC BY-SA 4.0"
+  }
+ },
+ {
+  "id": "car-genesis-g90",
+  "kind": "car",
+  "name": "Genesis G90",
+  "brand": "Genesis",
+  "country": "South Korea",
+  "type": "Luxury",
+  "hp": 409,
+  "speed": 250,
+  "base": 1.5,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fb/Genesis_G90_3.5T_RS4_Savile_Silver_%281%29_%28cropped%29.jpg/500px-Genesis_G90_3.5T_RS4_Savile_Silver_%281%29_%28cropped%29.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Genesis_G90_3.5T_RS4_Savile_Silver_(1)_(cropped).jpg",
+   "author": "Damian B Oh",
+   "licence": "CC BY-SA 4.0"
+  }
+ },
+ {
+  "id": "car-mahindra-thar",
+  "kind": "car",
+  "name": "Mahindra Thar",
+  "brand": "Mahindra",
+  "country": "India",
+  "type": "SUV",
+  "hp": 150,
+  "speed": 155,
+  "base": 0.3,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Mahindra_Thar_SUV_in_%22Red_Rage%22_color_at_Ashiana_Brahmanda%2C_East_Singbhum_India_%28Ank_Kumar%2C_Infosys_limited%29_02_%28cropped%29.jpg/500px-Mahindra_Thar_SUV_in_%22Red_Rage%22_color_at_Ashiana_Brahmanda%2C_East_Singbhum_India_%28Ank_Kumar%2C_Infosys_limited%29_02_%28cropped%29.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Mahindra_Thar_SUV_in_%22Red_Rage%22_color_at_Ashiana_Brahmanda,_East_Singbhum_India_(Ank_Kumar,_Infosys_limited)_02_(cropped).jpg",
+   "author": "Ank Kumar",
+   "licence": "CC BY-SA 4.0"
+  }
+ },
+ {
+  "id": "car-mahindra-scorpio",
+  "kind": "car",
+  "name": "Mahindra Scorpio",
+  "brand": "Mahindra",
+  "country": "India",
+  "type": "SUV",
+  "hp": 172,
+  "speed": 165,
+  "base": 0.3,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/Mahindra_Scorpio_GLX_2.6_m-Hawk_2011_%2836756517492%29.jpg/500px-Mahindra_Scorpio_GLX_2.6_m-Hawk_2011_%2836756517492%29.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Mahindra_Scorpio_GLX_2.6_m-Hawk_2011_(36756517492).jpg",
+   "author": "RL GNZLZ from Chile",
+   "licence": "CC BY-SA 2.0"
+  }
+ },
+ {
+  "id": "car-mahindra-xuv700",
+  "kind": "car",
+  "name": "Mahindra XUV700",
+  "brand": "Mahindra",
+  "country": "India",
+  "type": "SUV",
+  "hp": 197,
+  "speed": 200,
+  "base": 0.3,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/2021_Mahindra_XUV700_2.2_AX7_%28India%29_front_view.png/500px-2021_Mahindra_XUV700_2.2_AX7_%28India%29_front_view.png",
+   "page": "https://commons.wikimedia.org/wiki/File:2021_Mahindra_XUV700_2.2_AX7_(India)_front_view.png",
+   "author": "DriveSpark",
+   "licence": "CC BY 3.0"
+  }
+ },
+ {
+  "id": "car-tata-nano",
+  "kind": "car",
+  "name": "Tata Nano",
+  "brand": "Tata",
+  "country": "India",
+  "type": "Hatchback",
+  "hp": 38,
+  "speed": 105,
+  "base": 0.3,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/Tata_-_Nano_-_Kolkata_2011-09-15_5184.JPG/500px-Tata_-_Nano_-_Kolkata_2011-09-15_5184.JPG",
+   "page": "https://commons.wikimedia.org/wiki/File:Tata_-_Nano_-_Kolkata_2011-09-15_5184.JPG",
+   "author": "Biswarup Ganguly",
+   "licence": "CC BY 3.0"
+  }
+ },
+ {
+  "id": "car-tata-nexon",
+  "kind": "car",
+  "name": "Tata Nexon",
+  "brand": "Tata",
+  "country": "India",
+  "type": "SUV",
+  "hp": 118,
+  "speed": 180,
+  "base": 0.3,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/Tata_Nexon_Blue_Dual_Tone.jpg/500px-Tata_Nexon_Blue_Dual_Tone.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Tata_Nexon_Blue_Dual_Tone.jpg",
+   "author": "Keithkberger",
+   "licence": "Public domain"
+  }
+ },
+ {
+  "id": "car-tata-safari",
+  "kind": "car",
+  "name": "Tata Safari",
+  "brand": "Tata",
+  "country": "India",
+  "type": "SUV",
+  "hp": 168,
+  "speed": 175,
+  "base": 0.3,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/Tata_Safari_II_front_-_PSM_2009.jpg/500px-Tata_Safari_II_front_-_PSM_2009.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Tata_Safari_II_front_-_PSM_2009.jpg",
+   "author": "Michge",
+   "licence": "CC BY-SA 3.0"
+  }
+ },
+ {
+  "id": "car-hindustan-ambassador",
+  "kind": "car",
+  "name": "Hindustan Ambassador",
+  "brand": "Hindustan",
+  "country": "India",
+  "type": "Classic",
+  "hp": 74,
+  "speed": 145,
+  "base": 0.3,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/The_Classic_Ambassador_on_an_early_sunrise.jpg/500px-The_Classic_Ambassador_on_an_early_sunrise.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:The_Classic_Ambassador_on_an_early_sunrise.jpg",
+   "author": "Jan J George",
+   "licence": "CC BY-SA 4.0"
+  }
+ },
+ {
+  "id": "car-maruti-800",
+  "kind": "car",
+  "name": "Maruti 800",
+  "brand": "Maruti",
+  "country": "India",
+  "type": "Classic",
+  "hp": 37,
+  "speed": 144,
+  "base": 0.3,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/MHV_Maruti_Suzuki_800_01.jpg/500px-MHV_Maruti_Suzuki_800_01.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:MHV_Maruti_Suzuki_800_01.jpg",
+   "author": "MartinHansV",
+   "licence": "Public domain"
+  }
+ },
+ {
+  "id": "car-volvo-xc90",
+  "kind": "car",
+  "name": "Volvo XC90",
+  "brand": "Volvo",
+  "country": "Sweden",
+  "type": "SUV",
+  "hp": 455,
+  "speed": 210,
+  "base": 1,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/Volvo_XC90_T8_AWD_Plug-in_Hybrid_Plus_%28II%2C_2._Facelift%29_%E2%80%93_f_03102025.jpg/500px-Volvo_XC90_T8_AWD_Plug-in_Hybrid_Plus_%28II%2C_2._Facelift%29_%E2%80%93_f_03102025.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Volvo_XC90_T8_AWD_Plug-in_Hybrid_Plus_(II,_2._Facelift)_%E2%80%93_f_03102025.jpg",
+   "author": "© M 93",
+   "licence": "CC BY-SA 3.0 de"
+  }
+ },
+ {
+  "id": "car-volvo-p1800",
+  "kind": "car",
+  "name": "Volvo P1800",
+  "brand": "Volvo",
+  "country": "Sweden",
+  "type": "Classic",
+  "hp": 115,
+  "speed": 190,
+  "base": 0.6,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/1969_P1800_S.jpg/500px-1969_P1800_S.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:1969_P1800_S.jpg",
+   "author": "Calreyn88",
+   "licence": "CC BY-SA 4.0"
+  }
+ },
+ {
+  "id": "car-koenigsegg-agera",
+  "kind": "car",
+  "name": "Koenigsegg Agera",
+  "brand": "Koenigsegg",
+  "country": "Sweden",
+  "type": "Hypercar",
+  "hp": 1160,
+  "speed": 430,
+  "base": 16,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Agera_RST_Koenigsegg.jpg/500px-Agera_RST_Koenigsegg.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Agera_RST_Koenigsegg.jpg",
+   "author": "MrWalkr",
+   "licence": "CC BY-SA 4.0"
+  }
+ },
+ {
+  "id": "car-koenigsegg-regera",
+  "kind": "car",
+  "name": "Koenigsegg Regera",
+  "brand": "Koenigsegg",
+  "country": "Sweden",
+  "type": "Hypercar",
+  "hp": 1500,
+  "speed": 410,
+  "base": 18,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b6/Regera_%28light_gradient%29.png/500px-Regera_%28light_gradient%29.png",
+   "page": "https://commons.wikimedia.org/wiki/File:Regera_(light_gradient).png",
+   "author": "Aab254",
+   "licence": "CC BY 4.0"
+  }
+ },
+ {
+  "id": "car-koenigsegg-jesko",
+  "kind": "car",
+  "name": "Koenigsegg Jesko",
+  "brand": "Koenigsegg",
+  "country": "Sweden",
+  "type": "Hypercar",
+  "hp": 1578,
+  "speed": 480,
+  "base": 19,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/GIMS_2019%2C_Le_Grand-Saconnex_%28GIMS0833%29.jpg/500px-GIMS_2019%2C_Le_Grand-Saconnex_%28GIMS0833%29.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:GIMS_2019,_Le_Grand-Saconnex_(GIMS0833).jpg",
+   "author": "Matti Blume",
+   "licence": "CC BY-SA 4.0"
+  }
+ },
+ {
+  "id": "car-koenigsegg-gemera",
+  "kind": "car",
+  "name": "Koenigsegg Gemera",
+  "brand": "Koenigsegg",
+  "country": "Sweden",
+  "type": "Hypercar",
+  "hp": 1381,
+  "speed": 400,
+  "base": 15,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/Koenigsegg_Gemera.jpg/500px-Koenigsegg_Gemera.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Koenigsegg_Gemera.jpg",
+   "author": "MrWalkr",
+   "licence": "CC BY-SA 4.0"
+  }
+ },
+ {
+  "id": "car-rimac-nevera",
+  "kind": "car",
+  "name": "Rimac Nevera",
+  "brand": "Rimac",
+  "country": "Croatia",
+  "type": "Electric",
+  "hp": 1888,
+  "speed": 412,
+  "base": 17,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/Rimac_Nevera.jpg/500px-Rimac_Nevera.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Rimac_Nevera.jpg",
+   "author": "MrWalkr",
+   "licence": "CC BY-SA 4.0"
+  }
+ },
+ {
+  "id": "car-spyker-c8",
+  "kind": "car",
+  "name": "Spyker C8",
+  "brand": "Spyker",
+  "country": "Netherlands",
+  "type": "Sports",
+  "hp": 400,
+  "speed": 300,
+  "base": 2.5,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/2009_Spyker_C8_Spyder_fL.jpg/500px-2009_Spyker_C8_Spyder_fL.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:2009_Spyker_C8_Spyder_fL.jpg",
+   "author": "Mr.choppers",
+   "licence": "CC BY-SA 3.0"
+  }
+ },
+ {
+  "id": "car-byd-seal",
+  "kind": "car",
+  "name": "BYD Seal",
+  "brand": "BYD",
+  "country": "China",
+  "type": "Electric",
+  "hp": 523,
+  "speed": 180,
+  "base": 0.5,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/2022_BYD_Seal.jpg/500px-2022_BYD_Seal.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:2022_BYD_Seal.jpg",
+   "author": "User3204",
+   "licence": "CC BY-SA 4.0"
+  }
+ },
+ {
+  "id": "car-yangwang-u9",
+  "kind": "car",
+  "name": "Yangwang U9",
+  "brand": "Yangwang",
+  "country": "China",
+  "type": "Electric",
+  "hp": 1287,
+  "speed": 391,
+  "base": 2.5,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Yangwang_U9_003_%28resized%29.jpg/500px-Yangwang_U9_003_%28resized%29.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Yangwang_U9_003_(resized).jpg",
+   "author": "JustAnotherCarDesigner",
+   "licence": "CC0"
+  }
+ },
+ {
+  "id": "bike-ducati-panigale-v4",
+  "kind": "bike",
+  "name": "Ducati Panigale V4",
+  "brand": "Ducati",
+  "country": "Italy",
+  "type": "Superbike",
+  "hp": 214,
+  "speed": 299,
+  "base": 0.7,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/Ducati_Panigale_V4_-_Tuning_World_Bodensee_2018%2C_Friedrichshafen_%28OW1A0484%29.jpg/500px-Ducati_Panigale_V4_-_Tuning_World_Bodensee_2018%2C_Friedrichshafen_%28OW1A0484%29.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Ducati_Panigale_V4_-_Tuning_World_Bodensee_2018,_Friedrichshafen_(OW1A0484).jpg",
+   "author": "Matti Blume",
+   "licence": "CC BY-SA 4.0"
+  }
+ },
+ {
+  "id": "bike-ducati-1299",
+  "kind": "bike",
+  "name": "Ducati 1299",
+  "brand": "Ducati",
+  "country": "Italy",
+  "type": "Superbike",
+  "hp": 205,
+  "speed": 299,
+  "base": 0.6,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/Panigali.jpg/500px-Panigali.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Panigali.jpg",
+   "author": "Luiggi Fernando",
+   "licence": "CC BY-SA 4.0"
+  }
+ },
+ {
+  "id": "bike-ducati-916",
+  "kind": "bike",
+  "name": "Ducati 916",
+  "brand": "Ducati",
+  "country": "Italy",
+  "type": "Classic",
+  "hp": 114,
+  "speed": 260,
+  "base": 0.6,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/Ducati_916_SPS.jpg/500px-Ducati_916_SPS.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Ducati_916_SPS.jpg",
+   "author": "ScuderiaAssindia",
+   "licence": "CC BY-SA 4.0"
+  }
+ },
+ {
+  "id": "bike-ducati-monster",
+  "kind": "bike",
+  "name": "Ducati Monster",
+  "brand": "Ducati",
+  "country": "Italy",
+  "type": "Naked",
+  "hp": 111,
+  "speed": 225,
+  "base": 0.3,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/2003_Ducati_Monster_S4R.jpg/500px-2003_Ducati_Monster_S4R.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:2003_Ducati_Monster_S4R.jpg",
+   "author": "Monaroman68",
+   "licence": "CC BY-SA 4.0"
+  }
+ },
+ {
+  "id": "bike-ducati-diavel",
+  "kind": "bike",
+  "name": "Ducati Diavel",
+  "brand": "Ducati",
+  "country": "Italy",
+  "type": "Cruiser",
+  "hp": 162,
+  "speed": 270,
+  "base": 0.5,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/Ducati_Diavel_1260S%2C_GIMS_2019%2C_Le_Grand-Saconnex_%28GIMS0854%29.jpg/500px-Ducati_Diavel_1260S%2C_GIMS_2019%2C_Le_Grand-Saconnex_%28GIMS0854%29.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Ducati_Diavel_1260S,_GIMS_2019,_Le_Grand-Saconnex_(GIMS0854).jpg",
+   "author": "Matti Blume",
+   "licence": "CC BY-SA 4.0"
+  }
+ },
+ {
+  "id": "bike-ducati-multistrada",
+  "kind": "bike",
+  "name": "Ducati Multistrada",
+  "brand": "Ducati",
+  "country": "Italy",
+  "type": "Adventure",
+  "hp": 170,
+  "speed": 270,
+  "base": 0.4,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/Ducati_Multistrada-red.jpg/500px-Ducati_Multistrada-red.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Ducati_Multistrada-red.jpg",
+   "author": "Ramon FVelasquez",
+   "licence": "CC BY-SA 3.0"
+  }
+ },
+ {
+  "id": "bike-ducati-streetfighter",
+  "kind": "bike",
+  "name": "Ducati Streetfighter",
+  "brand": "Ducati",
+  "country": "Italy",
+  "type": "Naked",
+  "hp": 208,
+  "speed": 275,
+  "base": 0.6,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/Backfire_Motorcycle_Night%2C_Ballard%2C_Wa%2C_19_Aug_2009_-4.jpg/500px-Backfire_Motorcycle_Night%2C_Ballard%2C_Wa%2C_19_Aug_2009_-4.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Backfire_Motorcycle_Night,_Ballard,_Wa,_19_Aug_2009_-4.jpg",
+   "author": "elenchos from Seattle, USA",
+   "licence": "CC BY 2.0"
+  }
+ },
+ {
+  "id": "bike-ducati-desmosedici-rr",
+  "kind": "bike",
+  "name": "Ducati Desmosedici RR",
+  "brand": "Ducati",
+  "country": "Italy",
+  "type": "Superbike",
+  "hp": 200,
+  "speed": 302,
+  "base": 1.5,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/2008_Ducati_D-16_RR.jpg/500px-2008_Ducati_D-16_RR.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:2008_Ducati_D-16_RR.jpg",
+   "author": "Calreyn88",
+   "licence": "CC BY-SA 4.0"
+  }
+ },
+ {
+  "id": "bike-mv-agusta-f4",
+  "kind": "bike",
+  "name": "MV Agusta F4",
+  "brand": "MV Agusta",
+  "country": "Italy",
+  "type": "Superbike",
+  "hp": 205,
+  "speed": 305,
+  "base": 0.8,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cf/2006_MV_Agusta_F4_CC%2C_front_right_%28Greenwich_2025%29.jpg/500px-2006_MV_Agusta_F4_CC%2C_front_right_%28Greenwich_2025%29.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:2006_MV_Agusta_F4_CC,_front_right_(Greenwich_2025).jpg",
+   "author": "Mr.choppers",
+   "licence": "CC BY-SA 4.0"
+  }
+ },
+ {
+  "id": "bike-mv-agusta-brutale",
+  "kind": "bike",
+  "name": "MV Agusta Brutale",
+  "brand": "MV Agusta",
+  "country": "Italy",
+  "type": "Naked",
+  "hp": 208,
+  "speed": 300,
+  "base": 0.6,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fb/MV_Agusta_Brutale_800_2026.jpg/500px-MV_Agusta_Brutale_800_2026.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:MV_Agusta_Brutale_800_2026.jpg",
+   "author": "MotorideSA",
+   "licence": "CC BY-SA 4.0"
+  }
+ },
+ {
+  "id": "bike-aprilia-rsv4",
+  "kind": "bike",
+  "name": "Aprilia RSV4",
+  "brand": "Aprilia",
+  "country": "Italy",
+  "type": "Superbike",
+  "hp": 217,
+  "speed": 305,
+  "base": 0.6,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/Moscow%2C_Aprilia_RSV4%2C_June_2025_01.jpg/500px-Moscow%2C_Aprilia_RSV4%2C_June_2025_01.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Moscow,_Aprilia_RSV4,_June_2025_01.jpg",
+   "author": "Retired electrician",
+   "licence": "CC0"
+  }
+ },
+ {
+  "id": "bike-aprilia-tuono",
+  "kind": "bike",
+  "name": "Aprilia Tuono",
+  "brand": "Aprilia",
+  "country": "Italy",
+  "type": "Naked",
+  "hp": 175,
+  "speed": 280,
+  "base": 0.5,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/Aprilia_Tuono_V4_Factory_2023.jpg/500px-Aprilia_Tuono_V4_Factory_2023.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Aprilia_Tuono_V4_Factory_2023.jpg",
+   "author": "DesmoV4",
+   "licence": "CC BY-SA 4.0"
+  }
+ },
+ {
+  "id": "bike-aprilia-rs-660",
+  "kind": "bike",
+  "name": "Aprilia RS 660",
+  "brand": "Aprilia",
+  "country": "Italy",
+  "type": "Sports",
+  "hp": 100,
+  "speed": 220,
+  "base": 0.35,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/2026_Aprilia_RS_660.jpg/500px-2026_Aprilia_RS_660.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:2026_Aprilia_RS_660.jpg",
+   "author": "Kawasaki ninja 400",
+   "licence": "CC0"
+  }
+ },
+ {
+  "id": "bike-moto-guzzi-v7",
+  "kind": "bike",
+  "name": "Moto Guzzi V7",
+  "brand": "Moto Guzzi",
+  "country": "Italy",
+  "type": "Retro",
+  "hp": 65,
+  "speed": 180,
+  "base": 0.3,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/Moto_Guzzi_V_7_Sport_1972.jpg/500px-Moto_Guzzi_V_7_Sport_1972.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Moto_Guzzi_V_7_Sport_1972.jpg",
+   "author": "Yesterdays Antique Motorcycles",
+   "licence": "CC BY-SA 4.0"
+  }
+ },
+ {
+  "id": "bike-vespa-946",
+  "kind": "bike",
+  "name": "Vespa 946",
+  "brand": "Vespa",
+  "country": "Italy",
+  "type": "Scooter",
+  "hp": 12,
+  "speed": 100,
+  "base": 0.3,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Vespa_946_schraeg.jpg/500px-Vespa_946_schraeg.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Vespa_946_schraeg.jpg",
+   "author": "DJ Wolf, vespaforum.de",
+   "licence": "CC BY-SA 3.0"
+  }
+ },
+ {
+  "id": "bike-bmw-s1000rr",
+  "kind": "bike",
+  "name": "BMW S1000RR",
+  "brand": "BMW",
+  "country": "Germany",
+  "type": "Superbike",
+  "hp": 205,
+  "speed": 303,
+  "base": 0.6,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/BMW_S_1000_RR_-_BMW_M_1000_RR_50_Years_M_%2822121615413%29.jpg/500px-BMW_S_1000_RR_-_BMW_M_1000_RR_50_Years_M_%2822121615413%29.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:BMW_S_1000_RR_-_BMW_M_1000_RR_50_Years_M_(22121615413).jpg",
+   "author": "先従隗始",
+   "licence": "CC0"
+  }
+ },
+ {
+  "id": "bike-bmw-r1250gs",
+  "kind": "bike",
+  "name": "BMW R1250GS",
+  "brand": "BMW",
+  "country": "Germany",
+  "type": "Adventure",
+  "hp": 134,
+  "speed": 225,
+  "base": 0.45,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/BMW_R2150GS.png/500px-BMW_R2150GS.png",
+   "page": "https://commons.wikimedia.org/wiki/File:BMW_R2150GS.png",
+   "author": "Dave.biker",
+   "licence": "CC BY-SA 4.0"
+  }
+ },
+ {
+  "id": "bike-bmw-k1600",
+  "kind": "bike",
+  "name": "BMW K1600",
+  "brand": "BMW",
+  "country": "Germany",
+  "type": "Touring",
+  "hp": 160,
+  "speed": 220,
+  "base": 0.6,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/01/BMW_K_1600_GT_02.jpg/500px-BMW_K_1600_GT_02.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:BMW_K_1600_GT_02.jpg",
+   "author": "Bergfalke2",
+   "licence": "CC BY-SA 3.0"
+  }
+ },
+ {
+  "id": "bike-bmw-r-ninet",
+  "kind": "bike",
+  "name": "BMW R nineT",
+  "brand": "BMW",
+  "country": "Germany",
+  "type": "Retro",
+  "hp": 109,
+  "speed": 215,
+  "base": 0.4,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/BMW_R_nineT_in_Paris.jpg/500px-BMW_R_nineT_in_Paris.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:BMW_R_nineT_in_Paris.jpg",
+   "author": "DenisDenis from Paris, France",
+   "licence": "CC BY 2.0"
+  }
+ },
+ {
+  "id": "bike-bmw-hp4",
+  "kind": "bike",
+  "name": "BMW HP4",
+  "brand": "BMW",
+  "country": "Germany",
+  "type": "Superbike",
+  "hp": 212,
+  "speed": 300,
+  "base": 1.6,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/HP4-Race-AlexK.jpg/500px-HP4-Race-AlexK.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:HP4-Race-AlexK.jpg",
+   "author": "Alexk64",
+   "licence": "CC BY-SA 4.0"
+  }
+ },
+ {
+  "id": "bike-bmw-g310r",
+  "kind": "bike",
+  "name": "BMW G310R",
+  "brand": "BMW",
+  "country": "Germany",
+  "type": "Naked",
+  "hp": 34,
+  "speed": 145,
+  "base": 0.3,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/BMW_G_310_R_-_Akrapovi%C4%8D.jpg/500px-BMW_G_310_R_-_Akrapovi%C4%8D.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:BMW_G_310_R_-_Akrapovi%C4%8D.jpg",
+   "author": "Cjp24",
+   "licence": "CC BY-SA 4.0"
+  }
+ },
+ {
+  "id": "bike-honda-cbr1000rr",
+  "kind": "bike",
+  "name": "Honda CBR1000RR",
+  "brand": "Honda",
+  "country": "Japan",
+  "type": "Superbike",
+  "hp": 214,
+  "speed": 299,
+  "base": 0.6,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/2023_Honda_CBR1000RR-R_Fireblade_SP_30th_Anniversary_Edition_%2820241102%29.jpg/500px-2023_Honda_CBR1000RR-R_Fireblade_SP_30th_Anniversary_Edition_%2820241102%29.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:2023_Honda_CBR1000RR-R_Fireblade_SP_30th_Anniversary_Edition_(20241102).jpg",
+   "author": "オーバードライブ83",
+   "licence": "CC BY-SA 4.0"
+  }
+ },
+ {
+  "id": "bike-honda-gold-wing",
+  "kind": "bike",
+  "name": "Honda Gold Wing",
+  "brand": "Honda",
+  "country": "Japan",
+  "type": "Touring",
+  "hp": 125,
+  "speed": 180,
+  "base": 0.6,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/Honda_Gold_Wing_GL_1800_%28SC79_-_2018%29.jpg/500px-Honda_Gold_Wing_GL_1800_%28SC79_-_2018%29.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Honda_Gold_Wing_GL_1800_(SC79_-_2018).jpg",
+   "author": "Tarrakaner",
+   "licence": "CC BY-SA 4.0"
+  }
+ },
+ {
+  "id": "bike-honda-africa-twin",
+  "kind": "bike",
+  "name": "Honda Africa Twin",
+  "brand": "Honda",
+  "country": "Japan",
+  "type": "Adventure",
+  "hp": 101,
+  "speed": 195,
+  "base": 0.35,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Honda_Africatwin.jpg/500px-Honda_Africatwin.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Honda_Africatwin.jpg",
+   "author": "Rikita",
+   "licence": "CC BY-SA 3.0"
+  }
+ },
+ {
+  "id": "bike-honda-cb750",
+  "kind": "bike",
+  "name": "Honda CB750",
+  "brand": "Honda",
+  "country": "Japan",
+  "type": "Classic",
+  "hp": 67,
+  "speed": 200,
+  "base": 0.4,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/Honda_CB750.JPG/500px-Honda_CB750.JPG",
+   "page": "https://commons.wikimedia.org/wiki/File:Honda_CB750.JPG",
+   "author": "Original uploader was Slarty-bart-farst at en.wikipedia",
+   "licence": "CC BY-SA 3.0"
+  }
+ },
+ {
+  "id": "bike-honda-super-cub",
+  "kind": "bike",
+  "name": "Honda Super Cub",
+  "brand": "Honda",
+  "country": "Japan",
+  "type": "Scooter",
+  "hp": 9,
+  "speed": 90,
+  "base": 0.3,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/Honda_super_cub%2C_1st_Gen._1958%2C_Left_side.jpg/500px-Honda_super_cub%2C_1st_Gen._1958%2C_Left_side.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Honda_super_cub,_1st_Gen._1958,_Left_side.jpg",
+   "author": "Mj-bird",
+   "licence": "CC BY-SA 3.0"
+  }
+ },
+ {
+  "id": "bike-honda-vfr750r",
+  "kind": "bike",
+  "name": "Honda VFR750R",
+  "brand": "Honda",
+  "country": "Japan",
+  "type": "Classic",
+  "hp": 118,
+  "speed": 270,
+  "base": 0.7,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/HondaVFR750R.jpg/500px-HondaVFR750R.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:HondaVFR750R.jpg",
+   "author": "HONDA RC30",
+   "licence": "CC BY-SA 4.0"
+  }
+ },
+ {
+  "id": "bike-honda-cb650r",
+  "kind": "bike",
+  "name": "Honda CB650R",
+  "brand": "Honda",
+  "country": "Japan",
+  "type": "Naked",
+  "hp": 94,
+  "speed": 230,
+  "base": 0.3,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/2023_Honda_CBR650R_E-Clutch.jpg/500px-2023_Honda_CBR650R_E-Clutch.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:2023_Honda_CBR650R_E-Clutch.jpg",
+   "author": "Chanokchon",
+   "licence": "CC BY-SA 4.0"
+  }
+ },
+ {
+  "id": "bike-yamaha-yzf-r1",
+  "kind": "bike",
+  "name": "Yamaha YZF-R1",
+  "brand": "Yamaha",
+  "country": "Japan",
+  "type": "Superbike",
+  "hp": 197,
+  "speed": 299,
+  "base": 0.5,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/2015_Yamaha_YZF-R1_crop.JPG/500px-2015_Yamaha_YZF-R1_crop.JPG",
+   "page": "https://commons.wikimedia.org/wiki/File:2015_Yamaha_YZF-R1_crop.JPG",
+   "author": "Rainmaker47",
+   "licence": "CC BY-SA 4.0"
+  }
+ },
+ {
+  "id": "bike-yamaha-yzf-r6",
+  "kind": "bike",
+  "name": "Yamaha YZF-R6",
+  "brand": "Yamaha",
+  "country": "Japan",
+  "type": "Sports",
+  "hp": 117,
+  "speed": 260,
+  "base": 0.4,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/Peti_bardhal.jpg/500px-Peti_bardhal.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Peti_bardhal.jpg",
+   "author": "Tökölyi Anna",
+   "licence": "CC BY-SA 4.0"
+  }
+ },
+ {
+  "id": "bike-yamaha-yzf-r15",
+  "kind": "bike",
+  "name": "Yamaha YZF-R15",
+  "brand": "Yamaha",
+  "country": "Japan",
+  "type": "Sports",
+  "hp": 18,
+  "speed": 140,
+  "base": 0.3,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Yamaha_R15_V3.0.jpg/500px-Yamaha_R15_V3.0.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Yamaha_R15_V3.0.jpg",
+   "author": "Akshayanil919",
+   "licence": "CC BY-SA 4.0"
+  }
+ },
+ {
+  "id": "bike-yamaha-vmax",
+  "kind": "bike",
+  "name": "Yamaha VMAX",
+  "brand": "Yamaha",
+  "country": "Japan",
+  "type": "Cruiser",
+  "hp": 197,
+  "speed": 220,
+  "base": 0.55,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/VMAX_day_2009_two_bikes_and_flags.jpg/500px-VMAX_day_2009_two_bikes_and_flags.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:VMAX_day_2009_two_bikes_and_flags.jpg",
+   "author": "fotois.com from Kanagawa-ken, Japan",
+   "licence": "CC BY 2.0"
+  }
+ },
+ {
+  "id": "bike-yamaha-mt-09",
+  "kind": "bike",
+  "name": "Yamaha MT-09",
+  "brand": "Yamaha",
+  "country": "Japan",
+  "type": "Naked",
+  "hp": 117,
+  "speed": 225,
+  "base": 0.35,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/2024_Yamaha_MT-09_Y-AMT.jpg/500px-2024_Yamaha_MT-09_Y-AMT.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:2024_Yamaha_MT-09_Y-AMT.jpg",
+   "author": "Chanokchon",
+   "licence": "CC BY-SA 4.0"
+  }
+ },
+ {
+  "id": "bike-yamaha-rd350",
+  "kind": "bike",
+  "name": "Yamaha RD350",
+  "brand": "Yamaha",
+  "country": "Japan",
+  "type": "Classic",
+  "hp": 39,
+  "speed": 170,
+  "base": 0.3,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/Yamaha_RD350_maroon.jpg/500px-Yamaha_RD350_maroon.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Yamaha_RD350_maroon.jpg",
+   "author": "John Goetzinger",
+   "licence": "CC BY-SA 2.0"
+  }
+ },
+ {
+  "id": "bike-yamaha-rx-100",
+  "kind": "bike",
+  "name": "Yamaha RX 100",
+  "brand": "Yamaha",
+  "country": "Japan",
+  "type": "Classic",
+  "hp": 11,
+  "speed": 100,
+  "base": 0.3,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/2strokemaniac.jpg/500px-2strokemaniac.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:2strokemaniac.jpg",
+   "author": "Yadusneha",
+   "licence": "CC0"
+  }
+ },
+ {
+  "id": "bike-yamaha-xsr900",
+  "kind": "bike",
+  "name": "Yamaha XSR900",
+  "brand": "Yamaha",
+  "country": "Japan",
+  "type": "Retro",
+  "hp": 117,
+  "speed": 220,
+  "base": 0.35,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/Yamaha_XSR_900_2018.jpg/500px-Yamaha_XSR_900_2018.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Yamaha_XSR_900_2018.jpg",
+   "author": "AlbertoSossella",
+   "licence": "CC BY-SA 4.0"
+  }
+ },
+ {
+  "id": "bike-suzuki-hayabusa",
+  "kind": "bike",
+  "name": "Suzuki Hayabusa",
+  "brand": "Suzuki",
+  "country": "Japan",
+  "type": "Sports",
+  "hp": 187,
+  "speed": 299,
+  "base": 0.55,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/SUZUKI_Hayabusa_2007TMS.jpg/500px-SUZUKI_Hayabusa_2007TMS.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:SUZUKI_Hayabusa_2007TMS.jpg",
+   "author": "PekePON",
+   "licence": "CC BY-SA 3.0"
+  }
+ },
+ {
+  "id": "bike-suzuki-gsx-r1000",
+  "kind": "bike",
+  "name": "Suzuki GSX-R1000",
+  "brand": "Suzuki",
+  "country": "Japan",
+  "type": "Superbike",
+  "hp": 199,
+  "speed": 299,
+  "base": 0.5,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/Paris_Motor_Show_2018%2C_Paris_%281Y7A1508%29.jpg/500px-Paris_Motor_Show_2018%2C_Paris_%281Y7A1508%29.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Paris_Motor_Show_2018,_Paris_(1Y7A1508).jpg",
+   "author": "Matti Blume",
+   "licence": "CC BY-SA 4.0"
+  }
+ },
+ {
+  "id": "bike-suzuki-gsx-r750",
+  "kind": "bike",
+  "name": "Suzuki GSX-R750",
+  "brand": "Suzuki",
+  "country": "Japan",
+  "type": "Sports",
+  "hp": 148,
+  "speed": 285,
+  "base": 0.4,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/2011_Suzuki_GSX-R750.jpg/500px-2011_Suzuki_GSX-R750.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:2011_Suzuki_GSX-R750.jpg",
+   "author": "Muaddib.1402",
+   "licence": "CC BY-SA 3.0"
+  }
+ },
+ {
+  "id": "bike-suzuki-katana",
+  "kind": "bike",
+  "name": "Suzuki Katana",
+  "brand": "Suzuki",
+  "country": "Japan",
+  "type": "Retro",
+  "hp": 150,
+  "speed": 240,
+  "base": 0.35,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/Suzukikatana1100-2010.JPG/500px-Suzukikatana1100-2010.JPG",
+   "page": "https://commons.wikimedia.org/wiki/File:Suzukikatana1100-2010.JPG",
+   "author": "Allmoto",
+   "licence": "CC0"
+  }
+ },
+ {
+  "id": "bike-suzuki-v-strom",
+  "kind": "bike",
+  "name": "Suzuki V-Strom",
+  "brand": "Suzuki",
+  "country": "Japan",
+  "type": "Adventure",
+  "hp": 106,
+  "speed": 210,
+  "base": 0.3,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/2x_DL1000.jpg/500px-2x_DL1000.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:2x_DL1000.jpg",
+   "author": "Maaj01",
+   "licence": "CC BY-SA 4.0"
+  }
+ },
+ {
+  "id": "bike-suzuki-boulevard-m109r",
+  "kind": "bike",
+  "name": "Suzuki Boulevard M109R",
+  "brand": "Suzuki",
+  "country": "Japan",
+  "type": "Cruiser",
+  "hp": 127,
+  "speed": 220,
+  "base": 0.4,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/Suzuki_Boulevard_M109R_blue.jpg/500px-Suzuki_Boulevard_M109R_blue.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Suzuki_Boulevard_M109R_blue.jpg",
+   "author": "Reg Mckenna",
+   "licence": "CC BY 2.0"
+  }
+ },
+ {
+  "id": "bike-kawasaki-ninja-h2",
+  "kind": "bike",
+  "name": "Kawasaki Ninja H2",
+  "brand": "Kawasaki",
+  "country": "Japan",
+  "type": "Superbike",
+  "hp": 228,
+  "speed": 337,
+  "base": 1,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4f/Kawasaki_Ninja_H2.jpg/500px-Kawasaki_Ninja_H2.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Kawasaki_Ninja_H2.jpg",
+   "author": "Rikita",
+   "licence": "CC BY-SA 4.0"
+  }
+ },
+ {
+  "id": "bike-kawasaki-ninja-zx-10r",
+  "kind": "bike",
+  "name": "Kawasaki Ninja ZX-10R",
+  "brand": "Kawasaki",
+  "country": "Japan",
+  "type": "Superbike",
+  "hp": 200,
+  "speed": 299,
+  "base": 0.55,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Kwasaki_ZX-10R_tokyo.JPG/500px-Kwasaki_ZX-10R_tokyo.JPG",
+   "page": "https://commons.wikimedia.org/wiki/File:Kwasaki_ZX-10R_tokyo.JPG",
+   "author": "Rainmaker47",
+   "licence": "CC BY-SA 4.0"
+  }
+ },
+ {
+  "id": "bike-kawasaki-ninja-zx-6r",
+  "kind": "bike",
+  "name": "Kawasaki Ninja ZX-6R",
+  "brand": "Kawasaki",
+  "country": "Japan",
+  "type": "Sports",
+  "hp": 128,
+  "speed": 260,
+  "base": 0.4,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/2013_Kawasaki_ZX-6R.jpg/500px-2013_Kawasaki_ZX-6R.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:2013_Kawasaki_ZX-6R.jpg",
+   "author": "UKER",
+   "licence": "CC BY-SA 4.0"
+  }
+ },
+ {
+  "id": "bike-kawasaki-ninja-zx-14r",
+  "kind": "bike",
+  "name": "Kawasaki Ninja ZX-14R",
+  "brand": "Kawasaki",
+  "country": "Japan",
+  "type": "Sports",
+  "hp": 207,
+  "speed": 299,
+  "base": 0.6,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/Kawasaki_ZZR_1400_-_2018_-_Mondial_de_l%27Automobile_de_Paris_2018_-_001.jpg/500px-Kawasaki_ZZR_1400_-_2018_-_Mondial_de_l%27Automobile_de_Paris_2018_-_001.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Kawasaki_ZZR_1400_-_2018_-_Mondial_de_l%27Automobile_de_Paris_2018_-_001.jpg",
+   "author": "Thesupermat",
+   "licence": "CC BY-SA 4.0"
+  }
+ },
+ {
+  "id": "bike-kawasaki-ninja-300",
+  "kind": "bike",
+  "name": "Kawasaki Ninja 300",
+  "brand": "Kawasaki",
+  "country": "Japan",
+  "type": "Sports",
+  "hp": 39,
+  "speed": 180,
+  "base": 0.3,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/2026-06-27_Moscow_electric_vehicle_parade%2C_display_20_Kawasaki_Ninja.jpg/500px-2026-06-27_Moscow_electric_vehicle_parade%2C_display_20_Kawasaki_Ninja.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:2026-06-27_Moscow_electric_vehicle_parade,_display_20_Kawasaki_Ninja.jpg",
+   "author": "Retired electrician",
+   "licence": "CC0"
+  }
+ },
+ {
+  "id": "bike-kawasaki-z1000",
+  "kind": "bike",
+  "name": "Kawasaki Z1000",
+  "brand": "Kawasaki",
+  "country": "Japan",
+  "type": "Naked",
+  "hp": 142,
+  "speed": 250,
+  "base": 0.4,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/Kawasaki_Z1000_R_-_Mondial_de_l%27Automobile_de_Paris_2018_-_002.jpg/500px-Kawasaki_Z1000_R_-_Mondial_de_l%27Automobile_de_Paris_2018_-_002.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Kawasaki_Z1000_R_-_Mondial_de_l%27Automobile_de_Paris_2018_-_002.jpg",
+   "author": "Thesupermat",
+   "licence": "CC BY-SA 4.0"
+  }
+ },
+ {
+  "id": "bike-kawasaki-z900",
+  "kind": "bike",
+  "name": "Kawasaki Z900",
+  "brand": "Kawasaki",
+  "country": "Japan",
+  "type": "Naked",
+  "hp": 123,
+  "speed": 240,
+  "base": 0.3,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Kawasaki_Z900%2C_green.jpg/500px-Kawasaki_Z900%2C_green.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Kawasaki_Z900,_green.jpg",
+   "author": "Cjp24",
+   "licence": "CC BY-SA 4.0"
+  }
+ },
+ {
+  "id": "bike-kawasaki-versys-1000",
+  "kind": "bike",
+  "name": "Kawasaki Versys 1000",
+  "brand": "Kawasaki",
+  "country": "Japan",
+  "type": "Adventure",
+  "hp": 118,
+  "speed": 215,
+  "base": 0.35,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Kawasaki_Versys_1000_-_Akrapovi%C4%8D.jpg/500px-Kawasaki_Versys_1000_-_Akrapovi%C4%8D.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Kawasaki_Versys_1000_-_Akrapovi%C4%8D.jpg",
+   "author": "Cjp24",
+   "licence": "CC BY-SA 4.0"
+  }
+ },
+ {
+  "id": "bike-kawasaki-w800",
+  "kind": "bike",
+  "name": "Kawasaki W800",
+  "brand": "Kawasaki",
+  "country": "Japan",
+  "type": "Retro",
+  "hp": 47,
+  "speed": 165,
+  "base": 0.3,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/Kawasaki_W800_-_Mondial_de_l%27Automobile_de_Paris_2018_-_002.jpg/500px-Kawasaki_W800_-_Mondial_de_l%27Automobile_de_Paris_2018_-_002.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Kawasaki_W800_-_Mondial_de_l%27Automobile_de_Paris_2018_-_002.jpg",
+   "author": "Thesupermat",
+   "licence": "CC BY-SA 4.0"
+  }
+ },
+ {
+  "id": "bike-harley-davidson-sportster",
+  "kind": "bike",
+  "name": "Harley-Davidson Sportster",
+  "brand": "Harley-Davidson",
+  "country": "United States",
+  "type": "Cruiser",
+  "hp": 90,
+  "speed": 180,
+  "base": 0.4,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4f/Flickr_-_ronsaunders47_-_HARLEY-DAVIDSON_XR1200_SPORTSTER._2010..jpg/500px-Flickr_-_ronsaunders47_-_HARLEY-DAVIDSON_XR1200_SPORTSTER._2010..jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Flickr_-_ronsaunders47_-_HARLEY-DAVIDSON_XR1200_SPORTSTER._2010..jpg",
+   "author": "Ronald Saunders from Warrington, UK",
+   "licence": "CC BY-SA 2.0"
+  }
+ },
+ {
+  "id": "bike-harley-davidson-fat-boy",
+  "kind": "bike",
+  "name": "Harley-Davidson Fat Boy",
+  "brand": "Harley-Davidson",
+  "country": "United States",
+  "type": "Cruiser",
+  "hp": 93,
+  "speed": 180,
+  "base": 0.5,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/Harley_Davidson_Fat_Boy_2018_FLFBS.jpg/500px-Harley_Davidson_Fat_Boy_2018_FLFBS.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Harley_Davidson_Fat_Boy_2018_FLFBS.jpg",
+   "author": "Nitot",
+   "licence": "CC BY-SA 4.0"
+  }
+ },
+ {
+  "id": "bike-harley-davidson-street-750",
+  "kind": "bike",
+  "name": "Harley-Davidson Street 750",
+  "brand": "Harley-Davidson",
+  "country": "United States",
+  "type": "Cruiser",
+  "hp": 57,
+  "speed": 160,
+  "base": 0.3,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/2014-harley-davidson-street-750_640x480.jpg/500px-2014-harley-davidson-street-750_640x480.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:2014-harley-davidson-street-750_640x480.jpg",
+   "author": "Erikko85",
+   "licence": "CC BY-SA 4.0"
+  }
+ },
+ {
+  "id": "bike-harley-davidson-v-rod",
+  "kind": "bike",
+  "name": "Harley-Davidson V-Rod",
+  "brand": "Harley-Davidson",
+  "country": "United States",
+  "type": "Cruiser",
+  "hp": 125,
+  "speed": 225,
+  "base": 0.5,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Harley_5-06.jpg/500px-Harley_5-06.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Harley_5-06.jpg",
+   "author": "Wikimedia Commons",
+   "licence": "Public domain"
+  }
+ },
+ {
+  "id": "bike-harley-davidson-livewire",
+  "kind": "bike",
+  "name": "Harley-Davidson LiveWire",
+  "brand": "Harley-Davidson",
+  "country": "United States",
+  "type": "Electric",
+  "hp": 105,
+  "speed": 177,
+  "base": 0.6,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/Harley_Davidson_LiveWire_right_noBG.jpg/500px-Harley_Davidson_LiveWire_right_noBG.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Harley_Davidson_LiveWire_right_noBG.jpg",
+   "author": "Auge=mit",
+   "licence": "CC BY-SA 3.0"
+  }
+ },
+ {
+  "id": "bike-harley-davidson-cvo",
+  "kind": "bike",
+  "name": "Harley-Davidson CVO",
+  "brand": "Harley-Davidson",
+  "country": "United States",
+  "type": "Touring",
+  "hp": 115,
+  "speed": 180,
+  "base": 0.9,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/2019_Harley_Davidson_Street_Glide_CVO.jpg/500px-2019_Harley_Davidson_Street_Glide_CVO.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:2019_Harley_Davidson_Street_Glide_CVO.jpg",
+   "author": "User:Lightburst",
+   "licence": "CC BY-SA 4.0"
+  }
+ },
+ {
+  "id": "bike-indian-scout",
+  "kind": "bike",
+  "name": "Indian Scout",
+  "brand": "Indian",
+  "country": "United States",
+  "type": "Cruiser",
+  "hp": 100,
+  "speed": 200,
+  "base": 0.35,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/Indian_Scout_600_cc_1920.jpg/500px-Indian_Scout_600_cc_1920.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Indian_Scout_600_cc_1920.jpg",
+   "author": "Piero at Dutch Wikipedia",
+   "licence": "CC BY-SA 3.0"
+  }
+ },
+ {
+  "id": "bike-indian-chief",
+  "kind": "bike",
+  "name": "Indian Chief",
+  "brand": "Indian",
+  "country": "United States",
+  "type": "Cruiser",
+  "hp": 89,
+  "speed": 180,
+  "base": 0.5,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/Indian_Chief_Black_Hawk_80_cubic_inch_1950.jpg/500px-Indian_Chief_Black_Hawk_80_cubic_inch_1950.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Indian_Chief_Black_Hawk_80_cubic_inch_1950.jpg",
+   "author": "Yesterdays Antique Motorcycles",
+   "licence": "CC BY-SA 4.0"
+  }
+ },
+ {
+  "id": "bike-buell-1125r",
+  "kind": "bike",
+  "name": "Buell 1125R",
+  "brand": "Buell",
+  "country": "United States",
+  "type": "Sports",
+  "hp": 146,
+  "speed": 260,
+  "base": 0.4,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/Midnight_Black_2009_Buell_1125R.JPG/500px-Midnight_Black_2009_Buell_1125R.JPG",
+   "page": "https://commons.wikimedia.org/wiki/File:Midnight_Black_2009_Buell_1125R.JPG",
+   "author": "ATFIII",
+   "licence": "CC BY-SA 3.0"
+  }
+ },
+ {
+  "id": "bike-triumph-bonneville",
+  "kind": "bike",
+  "name": "Triumph Bonneville",
+  "brand": "Triumph",
+  "country": "United Kingdom",
+  "type": "Retro",
+  "hp": 79,
+  "speed": 185,
+  "base": 0.35,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/ZweiRadMuseumNSU_Triumph_Bonneville.JPG/500px-ZweiRadMuseumNSU_Triumph_Bonneville.JPG",
+   "page": "https://commons.wikimedia.org/wiki/File:ZweiRadMuseumNSU_Triumph_Bonneville.JPG",
+   "author": "Joachim Köhler",
+   "licence": "CC BY-SA 3.0"
+  }
+ },
+ {
+  "id": "bike-triumph-speed-triple",
+  "kind": "bike",
+  "name": "Triumph Speed Triple",
+  "brand": "Triumph",
+  "country": "United Kingdom",
+  "type": "Naked",
+  "hp": 178,
+  "speed": 250,
+  "base": 0.45,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/Triumph_Speed_Triple_1200_RX.jpg/500px-Triumph_Speed_Triple_1200_RX.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Triumph_Speed_Triple_1200_RX.jpg",
+   "author": "MotorideSA",
+   "licence": "CC BY-SA 4.0"
+  }
+ },
+ {
+  "id": "bike-triumph-daytona-675",
+  "kind": "bike",
+  "name": "Triumph Daytona 675",
+  "brand": "Triumph",
+  "country": "United Kingdom",
+  "type": "Sports",
+  "hp": 126,
+  "speed": 265,
+  "base": 0.4,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/TriumphDaytona675Side.jpg/500px-TriumphDaytona675Side.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:TriumphDaytona675Side.jpg",
+   "author": "NathanLee at English Wikipedia",
+   "licence": "Public domain"
+  }
+ },
+ {
+  "id": "bike-triumph-rocket-3",
+  "kind": "bike",
+  "name": "Triumph Rocket 3",
+  "brand": "Triumph",
+  "country": "United Kingdom",
+  "type": "Cruiser",
+  "hp": 165,
+  "speed": 220,
+  "base": 0.6,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/Black_Triumph_Rocket_3_R.jpg/500px-Black_Triumph_Rocket_3_R.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Black_Triumph_Rocket_3_R.jpg",
+   "author": "CharlesC",
+   "licence": "CC BY-SA 4.0"
+  }
+ },
+ {
+  "id": "bike-norton-commando",
+  "kind": "bike",
+  "name": "Norton Commando",
+  "brand": "Norton",
+  "country": "United Kingdom",
+  "type": "Classic",
+  "hp": 60,
+  "speed": 185,
+  "base": 0.5,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/Norton_850_Commando_1973.jpg/500px-Norton_850_Commando_1973.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Norton_850_Commando_1973.jpg",
+   "author": "Piero at Dutch Wikipedia",
+   "licence": "CC BY-SA 3.0"
+  }
+ },
+ {
+  "id": "bike-brough-superior-ss100",
+  "kind": "bike",
+  "name": "Brough Superior SS100",
+  "brand": "Brough",
+  "country": "United Kingdom",
+  "type": "Classic",
+  "hp": 45,
+  "speed": 160,
+  "base": 2.5,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/Brough_Superior_SS_1000_1925.jpg/500px-Brough_Superior_SS_1000_1925.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Brough_Superior_SS_1000_1925.jpg",
+   "author": "Lars-Göran Lindgren Sweden",
+   "licence": "CC BY-SA 4.0"
+  }
+ },
+ {
+  "id": "bike-vincent-black-shadow",
+  "kind": "bike",
+  "name": "Vincent Black Shadow",
+  "brand": "Vincent",
+  "country": "United Kingdom",
+  "type": "Classic",
+  "hp": 55,
+  "speed": 200,
+  "base": 3,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/Vincent_Series_C_Black_Shadow_1950.jpg/500px-Vincent_Series_C_Black_Shadow_1950.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Vincent_Series_C_Black_Shadow_1950.jpg",
+   "author": "Piero at Dutch Wikipedia",
+   "licence": "CC BY-SA 3.0"
+  }
+ },
+ {
+  "id": "bike-bsa-gold-star",
+  "kind": "bike",
+  "name": "BSA Gold Star",
+  "brand": "BSA",
+  "country": "United Kingdom",
+  "type": "Classic",
+  "hp": 42,
+  "speed": 170,
+  "base": 0.6,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/BSA_GOLD_STAR_MOTORCYCLE.jpg/500px-BSA_GOLD_STAR_MOTORCYCLE.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:BSA_GOLD_STAR_MOTORCYCLE.jpg",
+   "author": "Ronald Saunders",
+   "licence": "CC BY-SA 2.0"
+  }
+ },
+ {
+  "id": "bike-ktm-1290-super-duke-r",
+  "kind": "bike",
+  "name": "KTM 1290 Super Duke R",
+  "brand": "KTM",
+  "country": "Austria",
+  "type": "Naked",
+  "hp": 177,
+  "speed": 270,
+  "base": 0.55,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/KTM_1290_Super_Duke_R.jpg/500px-KTM_1290_Super_Duke_R.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:KTM_1290_Super_Duke_R.jpg",
+   "author": "Cjp24",
+   "licence": "CC BY-SA 4.0"
+  }
+ },
+ {
+  "id": "bike-ktm-390-duke",
+  "kind": "bike",
+  "name": "KTM 390 Duke",
+  "brand": "KTM",
+  "country": "Austria",
+  "type": "Naked",
+  "hp": 44,
+  "speed": 170,
+  "base": 0.3,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/Ktm_duke_390.jpg/500px-Ktm_duke_390.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Ktm_duke_390.jpg",
+   "author": "28pg",
+   "licence": "CC BY-SA 4.0"
+  }
+ },
+ {
+  "id": "bike-ktm-1190-adventure",
+  "kind": "bike",
+  "name": "KTM 1190 Adventure",
+  "brand": "KTM",
+  "country": "Austria",
+  "type": "Adventure",
+  "hp": 148,
+  "speed": 250,
+  "base": 0.45,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/KTM_1190_Adventure_-_HTM_2014.JPG/500px-KTM_1190_Adventure_-_HTM_2014.JPG",
+   "page": "https://commons.wikimedia.org/wiki/File:KTM_1190_Adventure_-_HTM_2014.JPG",
+   "author": "San Andreas",
+   "licence": "CC BY-SA 3.0"
+  }
+ },
+ {
+  "id": "bike-royal-enfield-bullet",
+  "kind": "bike",
+  "name": "Royal Enfield Bullet",
+  "brand": "Royal Enfield",
+  "country": "India",
+  "type": "Classic",
+  "hp": 27,
+  "speed": 130,
+  "base": 0.3,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/Royal_Enfield_Bullet_500_-_2002_model.jpg/500px-Royal_Enfield_Bullet_500_-_2002_model.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Royal_Enfield_Bullet_500_-_2002_model.jpg",
+   "author": "Samihasib",
+   "licence": "CC BY-SA 3.0"
+  }
+ },
+ {
+  "id": "bike-royal-enfield-classic",
+  "kind": "bike",
+  "name": "Royal Enfield Classic",
+  "brand": "Royal Enfield",
+  "country": "India",
+  "type": "Retro",
+  "hp": 20,
+  "speed": 120,
+  "base": 0.3,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/Royal_Enfield_Classic_350_%282017_Model_Year%29.jpg/500px-Royal_Enfield_Classic_350_%282017_Model_Year%29.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Royal_Enfield_Classic_350_(2017_Model_Year).jpg",
+   "author": "Samihasib",
+   "licence": "CC BY-SA 4.0"
+  }
+ },
+ {
+  "id": "bike-royal-enfield-himalayan",
+  "kind": "bike",
+  "name": "Royal Enfield Himalayan",
+  "brand": "Royal Enfield",
+  "country": "India",
+  "type": "Adventure",
+  "hp": 40,
+  "speed": 150,
+  "base": 0.3,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/Royal_Enfield_Himalyana_DB2K5445.jpg/500px-Royal_Enfield_Himalyana_DB2K5445.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Royal_Enfield_Himalyana_DB2K5445.jpg",
+   "author": "Ashley Pomeroy",
+   "licence": "CC0"
+  }
+ },
+ {
+  "id": "bike-royal-enfield-interceptor-650",
+  "kind": "bike",
+  "name": "Royal Enfield Interceptor 650",
+  "brand": "Royal Enfield",
+  "country": "India",
+  "type": "Retro",
+  "hp": 47,
+  "speed": 170,
+  "base": 0.3,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Royal_Enfield_650_02.jpeg/500px-Royal_Enfield_650_02.jpeg",
+   "page": "https://commons.wikimedia.org/wiki/File:Royal_Enfield_650_02.jpeg",
+   "author": "AxelKing",
+   "licence": "CC BY-SA 3.0 de"
+  }
+ },
+ {
+  "id": "bike-bajaj-pulsar",
+  "kind": "bike",
+  "name": "Bajaj Pulsar",
+  "brand": "Bajaj",
+  "country": "India",
+  "type": "Sports",
+  "hp": 40,
+  "speed": 154,
+  "base": 0.3,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/Bajaj-NS400Z.jpg/500px-Bajaj-NS400Z.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Bajaj-NS400Z.jpg",
+   "author": "HiveMynd",
+   "licence": "CC BY-SA 4.0"
+  }
+ },
+ {
+  "id": "bike-tvs-apache",
+  "kind": "bike",
+  "name": "TVS Apache",
+  "brand": "TVS",
+  "country": "India",
+  "type": "Sports",
+  "hp": 34,
+  "speed": 163,
+  "base": 0.3,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/Apache_rtr_310.jpg/500px-Apache_rtr_310.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Apache_rtr_310.jpg",
+   "author": "Crazyranga",
+   "licence": "CC BY-SA 4.0"
+  }
+ },
+ {
+  "id": "bike-energica-ego",
+  "kind": "bike",
+  "name": "Energica Ego",
+  "brand": "Energica",
+  "country": "Italy",
+  "type": "Electric",
+  "hp": 145,
+  "speed": 240,
+  "base": 0.5,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/Electric_motorcycles_stand_at_the_TT-Hall_motor_show%2C_Assen_%282018%29_01.jpg/500px-Electric_motorcycles_stand_at_the_TT-Hall_motor_show%2C_Assen_%282018%29_01.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Electric_motorcycles_stand_at_the_TT-Hall_motor_show,_Assen_(2018)_01.jpg",
+   "author": "Donald Trung",
+   "licence": "CC BY-SA 4.0"
+  }
+ },
+ {
+  "id": "bike-lightning-ls-218",
+  "kind": "bike",
+  "name": "Lightning LS-218",
+  "brand": "Lightning",
+  "country": "United States",
+  "type": "Electric",
+  "hp": 200,
+  "speed": 350,
+  "base": 0.8,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/Lightning_LS-218_%2819805047992%29.jpg/500px-Lightning_LS-218_%2819805047992%29.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Lightning_LS-218_(19805047992).jpg",
+   "author": "Daniel Hartwig from San Mateo, CA, USA",
+   "licence": "CC BY 2.0"
+  }
+ },
+ {
+  "id": "bike-ural-sidecar",
+  "kind": "bike",
+  "name": "Ural Sidecar",
+  "brand": "Ural",
+  "country": "Russia",
+  "type": "Classic",
+  "hp": 41,
+  "speed": 110,
+  "base": 0.3,
+  "photo": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/Ural_Motorcycles_Feature.jpg/500px-Ural_Motorcycles_Feature.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Ural_Motorcycles_Feature.jpg",
+   "author": "JMDetroit",
+   "licence": "CC BY-SA 4.0"
+  }
+ }
+]

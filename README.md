@@ -2,6 +2,10 @@
 
 A friends-only IPL-style fantasy auction built with React, TypeScript, Vite and Supabase.
 
+## Cricket, cars or bikes
+
+The host picks what a room auctions. Cars and bikes (`src/vehicles.json`, built by `node scripts/build-vehicles.cjs`) come with Wikimedia Commons photos and credits. Power and top speed are approximate and opening prices are game values. Managers run a garage instead of a franchise, there is no overseas limit or retention, and the winner is the best five vehicles on power plus top speed. It is a chosen collection, not every model made.
+
 ## Multiplayer features
 
 - Private rooms with 4-character invite codes (letters and numbers).
@@ -19,7 +23,8 @@ A friends-only IPL-style fantasy auction built with React, TypeScript, Vite and 
 - Optional retentions (on by default): before the start each manager picks up to 8 of their real team’s players to keep, paid out of the ₹130 Cr purse. The data is in `src/players.json` (`how`, `actualTeam`).
 - A warning when a manager is spending too fast to reach 20 players.
 - A host can show their auction, with their name, in the "Open auctions" list on the home page.
-- The host can remove a manager; that manager's players return to the auction and they cannot rejoin the room.
+- The host can remove a manager; that manager's players leave the auction with them and they cannot rejoin the room.
+- The host can end the auction early to get the final results. A player with a bid goes to the top bidder.
 - In the lobby a manager can switch to any free team.
 - Managers can join after the auction has started, with a full purse.
 - Every game draws a new, shuffled set of players, skipping the ones from your last game where it can.

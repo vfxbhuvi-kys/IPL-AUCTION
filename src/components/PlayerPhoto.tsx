@@ -2,6 +2,7 @@ import { useState } from 'react';
 import mine from '../my-photos.json';
 import photos from '../photos.json';
 import type { LotPlayer } from '../types';
+import { vehicleById } from '../vehicles';
 
 type Photo = { src: string; page?: string; author?: string; licence?: string };
 const byId = photos as Record<string, Photo>;
@@ -11,10 +12,10 @@ const ROLE_COLOR: Record<string, string> = { Batter: '#2633b4', Bowler: '#c11f2e
 /** A credited Wikimedia photo where one exists, otherwise a drawn card in the role's colour. */
 export function PlayerPhoto({ player }: { player: LotPlayer }) {
   const [failed, setFailed] = useState('');
-  const photo: Photo | undefined = own[player.player_name] ? { src: own[player.player_name] } : byId[player.source_player_id];
+  const photo: Photo | undefined = own[player.player_name] ? { src: own[player.player_name] } : vehicleById.get(player.source_player_id)?.photo ?? byId[player.source_player_id];
   const initials = player.player_name.split(' ').map((word) => word[0]).slice(0, 2).join('');
   return (
-    <figure className="portrait" style={{ background: ROLE_COLOR[player.role] }}>
+    <figure className="portrait" style={{ background: ROLE_COLOR[player.role] ?? '#1d3557' }}>
       {photo && failed !== photo.src ? (
         <>
           <span className="frame">
