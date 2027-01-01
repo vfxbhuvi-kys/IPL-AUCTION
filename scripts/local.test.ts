@@ -8,6 +8,8 @@ import { cr } from '../src/format';
 import { budgetWarning } from '../src/budget';
 import { coalesce } from '../src/coalesce';
 import { asEntry, drawVehicles, garages, teamsFor, vehicles } from '../src/vehicles';
+import { heroes } from '../src/heroes';
+import { teamOf, who } from '../src/format';
 
 const player = (id: number, extra: Partial<Player> = {}): Player => ({
   id, name: `Player ${id}`, country: 'India', role: 'Batter', base: 2, batting: 'RHB', bowling: '—', overseas: false,
@@ -276,4 +278,41 @@ test('a car auction is won by the best five cars on power plus top speed', () =>
   const total = result.teams.find((t) => t.member.user_id === 'local-1')!.points;
   assert.equal(total, points.slice(0, 5).reduce((a, b) => a + b, 0));
   assert.equal(result.best!.points, Math.max(...pool.map((v) => v.hp + v.speed)));
+});
+
+test('there are about a hundred characters, each scored and priced', () => {
+  assert.ok(heroes.length >= 100);
+  assert.equal(new Set(heroes.map((h) => h.id)).size, heroes.length);
+  assert.equal(new Set(heroes.map((h) => h.name)).size, heroes.length);
+  for (const h of heroes) {
+    assert.ok([h.strength, h.speed, h.intelligence, h.fighting].every((n) => n >= 1 && n <= 100), h.name);
+    assert.ok(h.base > 0 && h.power && h.side, h.name);
+  }
+});
+
+test('a marvel draw is shuffled without repeats, new characters first', () => {
+  const first = drawVehicles('marvel', 30);
+  assert.equal(new Set(first.map((h) => h.id)).size, 30);
+  const next = drawVehicles('marvel', 30, new Set(first.map((h) => h.id)));
+  assert.ok(next.every((h) => !first.some((w) => w.id === h.id)));
+});
+
+test('a marvel team is called by its manager’s name only', () => {
+  const g = newLocalGame('Test', 'Siddharth Raja', 'CSK', drawVehicles('marvel', 2).map(asEntry), null, 'marvel');
+  const team = teamOf(g.members[0], 'marvel')!;
+  assert.equal(team.name, 'Siddharth Raja');
+  assert.equal(team.tag, 'SR');
+  assert.equal(who(g.members[0], 'marvel'), 'Siddharth Raja');
+  assert.equal(who(g.members[0], 'car'), 'Siddharth Raja (RED)');
+  assert.deepEqual(teamsFor('marvel').map((t) => t.short), franchises.map((f) => f.short));
+});
+
+test('a marvel auction is won by the best five characters on their four scores', () => {
+  const pool = drawVehicles('marvel', 7);
+  let g = addManager(newLocalGame('Test', 'Asha', 'CSK', pool.map(asEntry), null, 'marvel'), 'Ravi', 'MI');
+  g = { ...g, players: g.players.map((p, i) => ({ ...p, status: 'sold' as const, sold_to: i < 6 ? 'local-1' : 'local-2', sold_price_cr: 1 })) };
+  const sum = (h: (typeof heroes)[number]) => h.strength + h.speed + h.intelligence + h.fighting;
+  const result = awards(g);
+  const points = (pool as typeof heroes).slice(0, 6).map(sum).sort((a, b) => b - a);
+  assert.equal(result.teams.find((t) => t.member.user_id === 'local-1')!.points, points.slice(0, 5).reduce((a, b) => a + b, 0));
 });

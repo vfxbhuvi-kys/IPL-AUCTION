@@ -18,6 +18,14 @@ for (const p of players) {
   if (file) mine[p.name] = `/players/${encodeURIComponent(file)}`;
   files.delete(slug(p.name));
 }
+// Marvel pictures go in public/heroes/, named after the character (iron-man.jpg).
+const heroDir = path.join(root, 'public', 'heroes');
+const heroNames = [...fs.readFileSync(path.join(root, 'src', 'heroes.ts'), 'utf8').matchAll(/\['([^']+)', '[^']+', \d+/g)].map((m) => m[1]);
+for (const f of fs.existsSync(heroDir) ? fs.readdirSync(heroDir).filter((f) => /\.(jpe?g|png|webp)$/i.test(f)) : []) {
+  const name = heroNames.find((n) => slug(n) === slug(f.replace(/\.[^.]+$/, '')));
+  if (name) mine[name] = `/heroes/${encodeURIComponent(f)}`;
+  else console.log(`No character matches: ${f}`);
+}
 fs.writeFileSync(path.join(root, 'src', 'my-photos.json'), JSON.stringify(mine, null, 1) + '\n');
 
 const missing = players.filter((p) => !mine[p.name] && !wiki[p.id]);

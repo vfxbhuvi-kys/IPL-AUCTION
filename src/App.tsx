@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { drawPool, keptBy, withReserves } from './auction';
-import { asEntry, drawVehicles, isVehicle, type PoolEntry } from './vehicles';
+import { asEntry, drawVehicles, isCards, noun, type PoolEntry } from './vehicles';
 import { Home, type Entry } from './components/Home';
 import { Room } from './components/Room';
 import { addManager, bid, changeTeam, closeLot, endAuction, LOCAL_ID, newLocalGame, pickNext, removeManager, setPaused, setRetained, start } from './local';
@@ -70,7 +70,7 @@ export default function App() {
 
   /** The draw for a new room, remembering it so the next game brings different names. */
   const pool = ({ kind, poolSize, retain }: Entry): PoolEntry[] => {
-    const key = isVehicle(kind) ? `auction-last-${kind}s` : 'auction-last-players';
+    const key = isCards(kind) ? `auction-last-${noun(kind)}s` : 'auction-last-players';
     const last = JSON.parse(localStorage.getItem(key) ?? '[]');
     const drawn = kind === 'cricket' ? drawPool(poolSize, new Set<number>(last)) : drawVehicles(kind, poolSize, new Set<string>(last));
     localStorage.setItem(key, JSON.stringify(drawn.map((p) => p.id)));
@@ -181,7 +181,7 @@ export default function App() {
       </main>
 
       {notice && <div className="notice" role="alert">{notice}<button onClick={() => setNotice('')} aria-label="Dismiss">×</button></div>}
-      <footer>A fan-made game, not affiliated with the IPL, BCCI or any franchise. Player data from <a href="https://iplt20players.com/data">iplt20players.com</a> (CC BY 4.0) and <a href="https://cricsheet.org">Cricsheet</a>.</footer>
+      <footer>A fan-made game, not affiliated with the IPL, BCCI, any franchise or Marvel. Player data from <a href="https://iplt20players.com/data">iplt20players.com</a> (CC BY 4.0) and <a href="https://cricsheet.org">Cricsheet</a>.</footer>
     </div>
   );
 }

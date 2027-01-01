@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { teamsFor } from './vehicles';
+import { teamOf } from './format';
 import type { RoomData } from './types';
 
 let audio: AudioContext | undefined;
@@ -72,8 +72,8 @@ export function useSounds({ room, bids, members }: RoomData, msLeft: number | nu
     knock(0);
     knock(0.22);
     [523, 659, 784, 1047].forEach((note, i) => tone(note, i === 3 ? 0.6 : 0.16, 'triangle', 0.45 + i * 0.12, 0.3));
-    const team = members.find((m) => m.user_id === winning.bidder_user_id)?.franchise_code;
-    say(`Sold to ${teamsFor(room.kind).find((f) => f.short === team)?.name ?? 'the highest bidder'}!`);
+    const buyer = members.find((m) => m.user_id === winning.bidder_user_id);
+    say(`Sold to ${teamOf(buyer, room.kind)?.name ?? 'the highest bidder'}!`);
     // Only the lot closing should play this, not later bid or member updates.
   }, [room.current_player_id, muted]);
 

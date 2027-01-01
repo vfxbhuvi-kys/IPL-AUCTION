@@ -60,7 +60,8 @@ input:focus { border-color: var(--floor); }
 .switch { display: grid; grid-template-columns: 1fr 1fr; background: #eef0fa; border-radius: 12px; padding: 4px; }
 .switch button { background: none; padding: 10px; border-radius: 9px; font-weight: 700; }
 .switch button[aria-pressed='true'] { background: var(--floor); color: #fff; }
-.switch.three { grid-template-columns: 1fr 1fr 1fr; }
+.switch.four { grid-template-columns: 1fr 1fr; }
+@media (min-width: 420px) { .switch.four { grid-template-columns: repeat(4, 1fr); } }
 fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
 legend { font-size: 14px; margin-bottom: 10px; }
 .rack { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }

@@ -1,8 +1,9 @@
 // The car and bike auctions. Rebuild the list with scripts/build-vehicles.cjs.
 import { franchises, type Franchise, type Player } from './auction';
+import { heroes, type Hero } from './heroes';
 import data from './vehicles.json';
 
-export type Kind = 'cricket' | 'car' | 'bike';
+export type Kind = 'cricket' | 'car' | 'bike' | 'marvel';
 export type Vehicle = {
   id: string; kind: 'car' | 'bike'; name: string; brand: string; country: string; type: string;
   /** Approximate engine or motor power and top speed (km/h). */
@@ -15,22 +16,29 @@ export type Vehicle = {
 export const vehicles = data as Vehicle[];
 export const vehicleById = new Map(vehicles.map((v) => [v.id, v]));
 
-export const isVehicle = (kind?: Kind) => kind === 'car' || kind === 'bike';
-export const noun = (kind?: Kind) => (kind === 'car' ? 'car' : kind === 'bike' ? 'bike' : 'player');
+/** Cars, bikes and Marvel characters are drawn as cards: no overseas limit, retentions or sets. */
+export const isCards = (kind?: Kind) => kind === 'car' || kind === 'bike' || kind === 'marvel';
+export const noun = (kind?: Kind) => (kind === 'car' ? 'car' : kind === 'bike' ? 'bike' : kind === 'marvel' ? 'character' : 'player');
+/** What a manager's side is called. */
+export const side = (kind?: Kind) => (kind === 'car' || kind === 'bike' ? 'garage' : 'team');
 
 /** A shuffled draw of one kind, taking those that were not in the last game first. */
-export function drawVehicles(kind: 'car' | 'bike', size: number, lastGame: Set<string> = new Set(), random: () => number = Math.random) {
-  const shuffled = vehicles.filter((v) => v.kind === kind)
+export function drawVehicles(kind: 'car' | 'bike' | 'marvel', size: number, lastGame: Set<string> = new Set(), random: () => number = Math.random) {
+  const cards: (Vehicle | Hero)[] = kind === 'marvel' ? heroes : vehicles.filter((v) => v.kind === kind);
+  const shuffled = cards
     .map((v) => ({ v, at: random() + (lastGame.has(v.id) ? 1 : 0) }))
     .sort((a, b) => a.at - b.at)
     .map((x) => x.v);
   return shuffled.slice(0, size).map((v) => ({ v, at: random() })).sort((a, b) => a.at - b.at).map((x) => x.v);
 }
 
-/** A vehicle in the shape the auction rooms store: the type is the role and the brand takes the batting column. */
-export const asEntry = (v: Vehicle) => ({
-  id: v.id, name: v.name, country: v.country, role: v.type, base: v.base, batting: v.brand, bowling: '',
-  overseas: false, actualSoldPrice: null, actualTeam: null,
+/**
+ * A card in the shape the auction rooms store. For a vehicle the type is the role and the brand takes the
+ * batting column. For a character the side is the role and the main power takes the country column.
+ */
+export const asEntry = (v: Vehicle | Hero) => ({
+  id: v.id, name: v.name, base: v.base, bowling: '', overseas: false, actualSoldPrice: null, actualTeam: null,
+  ...(v.kind === 'marvel' ? { country: v.power, role: v.side, batting: '' } : { country: v.country, role: v.type, batting: v.brand }),
 });
 export type PoolEntry = Player | ReturnType<typeof asEntry>;
 
@@ -47,4 +55,8 @@ const GARAGES: [string, string, string, string][] = [
 ];
 export const garages: Franchise[] = GARAGES.map(([name, tag, color, ink], i) => ({ short: franchises[i].short, tag, name, color, ink }));
 
-export const teamsFor = (kind?: Kind) => (isVehicle(kind) ? garages : franchises);
+// A Marvel team is named after its manager, so a free seat is known only by its colour.
+const COLOURS = ['Gold', 'Blue', 'Crimson', 'Indigo', 'Orange', 'Pink', 'Cobalt', 'Scarlet', 'Carbon', 'Teal', 'Navy', 'Sky', 'Violet', 'Purple', 'Amber'];
+export const seats: Franchise[] = garages.map((g, i) => ({ ...g, name: COLOURS[i], tag: String(i + 1) }));
+
+export const teamsFor = (kind?: Kind) => (kind === 'marvel' ? seats : isCards(kind) ? garages : franchises);
