@@ -3,7 +3,7 @@
   "short_name": "Auction",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#2633b4",
-  "theme_color": "#2633b4",
+  "background_color": "#0a62f0",
+  "theme_color": "#0a62f0",
   "icons": [{ "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
 }

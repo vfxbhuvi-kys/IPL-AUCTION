@@ -1,7 +1,10 @@
 import { useCallback, useEffect, useState } from 'react';
 import { drawPool, keptBy, withReserves } from './auction';
 import { asEntry, drawVehicles, isCards, noun, type PoolEntry } from './vehicles';
+import { Logo, OwnerBadge, OwnerContext } from './components/Brand';
+import { useOwnerId } from './useOwnerId';
 import { Home, type Entry } from './components/Home';
+import { Splash } from './components/Intro';
 import { Room } from './components/Room';
 import { addManager, bid, changeTeam, closeLot, endAuction, LOCAL_ID, newLocalGame, pickNext, removeManager, setPaused, setRetained, start } from './local';
 import { supabase } from './supabase';
@@ -9,6 +12,7 @@ import { useAuth } from './useAuth';
 import { useConnection } from './useConnection';
 import { useLocalRoom } from './useLocalRoom';
 import { useRoom } from './useRoom';
+import { MAX_MANAGERS } from './settings';
 
 /** The room code from an invite link such as /?room=K7P2. */
 const invited = () => (new URLSearchParams(window.location.search).get('room') ?? '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 12);
@@ -23,6 +27,17 @@ export default function App() {
     localStorage.removeItem('auction-room-id');
     window.history.replaceState(null, '', window.location.pathname);
   }, []);
+  // The logo screen, once each time the site is opened.
+  const [splash, setSplash] = useState(() => !sessionStorage.getItem('auction-splash'));
+  useEffect(() => {
+    if (!splash) return;
+    const timer = window.setTimeout(() => {
+      sessionStorage.setItem('auction-splash', '1');
+      setSplash(false);
+    }, 1400);
+    return () => window.clearTimeout(timer);
+  }, [splash]);
+  const owner = useOwnerId(userId);
   const [busy, setBusy] = useState(false);
   const [notice, setNotice] = useState('');
 
@@ -83,7 +98,8 @@ export default function App() {
     localStorage.setItem('auction-team', entry.team);
     if (!connected) {
       if (entry.mode === 'join') throw new Error('Joining with a code needs internet.');
-      phone.create(newLocalGame(entry.roomName, entry.name, entry.team, pool(entry), entry.retain ? entry.poolSize : null, entry.kind));
+      phone.create(newLocalGame(entry.roomName, entry.name, entry.team, pool(entry), entry.retain ? entry.poolSize : null, entry.kind,
+        { purse: entry.purse, maxManagers: entry.maxManagers }));
       openLocal();
       return;
     }
@@ -94,9 +110,16 @@ export default function App() {
         return { ...p, id: String(p.id), retainedBy: entry.retain ? keptBy(player as Extract<PoolEntry, { how: string }>) : null };
       });
       const created = await call<{ invite_code: string; room_id: string }>('create_auction_room', {
-        p_name: entry.roomName, p_display_name: entry.name, p_players: players, p_purse: 130, p_squad_limit: 25, p_overseas_limit: 8,
+        p_name: entry.roomName, p_display_name: entry.name, p_players: players, p_purse: entry.purse, p_squad_limit: 25, p_overseas_limit: 8,
       });
       if (entry.kind !== 'cricket') await call('set_room_kind', { p_room_id: created.room_id, p_kind: entry.kind });
+      if (entry.maxManagers < MAX_MANAGERS) {
+        try { await call('set_room_limit', { p_room_id: created.room_id, p_max: entry.maxManagers }); }
+        catch {
+          await call('close_auction_room', { p_room_id: created.room_id });
+          throw new Error('The database cannot limit managers yet. Run migration 0020, or choose 15 managers.');
+        }
+      }
       if (entry.listed) await call('set_room_listed', { p_room_id: created.room_id, p_listed: true });
       if (entry.retain) await call('set_room_retention', { p_room_id: created.room_id, p_pool_size: entry.poolSize });
       code = created.invite_code;
@@ -131,10 +154,13 @@ export default function App() {
   };
 
   return (
+    <OwnerContext.Provider value={owner}>
     <div className="shell">
+      {splash && <Splash />}
       <header className="masthead">
-        <span className="brand">Auction Arena</span>
+        <span className="brand"><Logo />Auction Arena</span>
         <span className="account">
+          <OwnerBadge userId={userId} />
           {local || (!connected && !data)
             ? <span className="sync" role="status">{connected ? 'On this phone' : 'No internet: this phone only'}</span>
             : data && <span className={`sync ${online ? 'on' : ''}`} role="status">{online ? 'Live' : 'Reconnecting'}</span>}
@@ -183,5 +209,6 @@ export default function App() {
       {notice && <div className="notice" role="alert">{notice}<button onClick={() => setNotice('')} aria-label="Dismiss">×</button></div>}
       <footer>A fan-made game, not affiliated with the IPL, BCCI, any franchise or Marvel. Player data from <a href="https://iplt20players.com/data">iplt20players.com</a> (CC BY 4.0) and <a href="https://cricsheet.org">Cricsheet</a>.</footer>
     </div>
+    </OwnerContext.Provider>
   );
 }

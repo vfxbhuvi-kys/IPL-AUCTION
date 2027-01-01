@@ -2,9 +2,13 @@ import { budgetWarning, SQUAD_TARGET } from '../budget';
 import { cr, teamOf, total } from '../format';
 import type { Member, RoomData } from '../types';
 import { isCards, noun, side } from '../vehicles';
+import { Face, HostBadge, OwnerBadge } from './Brand';
 import { Paddle, teamStyle } from './Paddle';
+import { teamsFor } from '../vehicles';
 
 const ROLES = [['Batter', 'Batters'], ['Bowler', 'Bowlers'], ['WK-Batter', 'Wicket-keepers'], ['All-rounder', 'All-rounders']];
+
+const seatOf = (member: Member, kind: RoomData['room']['kind']) => teamsFor(kind).findIndex((f) => f.short === member.franchise_code);
 
 function standing({ room, players }: RoomData, member: Member) {
   const squad = players.filter((p) => p.sold_to === member.user_id);
@@ -24,9 +28,13 @@ export function MyTeam({ data, userId }: { data: RoomData; userId: string }) {
   const groups = cards ? [...new Set(squad.map((p) => p.role))].map((role) => [role, role]) : ROLES;
   return (
     <aside className="panel mine" style={teamStyle(team)}>
+      <div className="banner" />
+      <Face seat={seatOf(me, kind)} color={team.color} />
       <div className="team-head">
-        <Paddle team={team} />
         <span className="who"><b>{yours}</b><small>{team.name}</small></span>
+        {me.user_id === data.room.host_user_id && <HostBadge />}
+        <OwnerBadge userId={me.user_id} />
+        <Paddle team={team} />
       </div>
       <div className="purse"><small>Your purse</small><strong key={left}>{cr(left)}</strong></div>
       <span className="meter"><i style={{ width: `${percent}%` }} /></span>
@@ -63,8 +71,12 @@ export function Rivals({ data, userId, leaderId, onKick, busy }: {
         const { squad, left, percent } = standing(data, member);
         return (
           <section key={member.user_id} style={teamStyle(team)} className={member.user_id === leaderId ? 'leading' : ''}>
+            <div className="banner" />
+            <Face seat={seatOf(member, kind)} color={team.color} />
             <div className="team-head">
               <Paddle team={team} />
+              {member.user_id === data.room.host_user_id && <HostBadge />}
+              <OwnerBadge userId={member.user_id} />
               <span className="who"><b>{member.display_name}</b><small>{squad.length} {noun(kind)}s{!isCards(kind) && `, ${squad.filter((p) => p.is_overseas).length} overseas`}</small></span>
               <strong>{cr(left)}</strong>
             </div>

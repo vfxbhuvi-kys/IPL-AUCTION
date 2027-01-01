@@ -1,7 +1,8 @@
 import { useRef, useState, type FormEvent } from 'react';
 import { awards, GARAGE_SIZE, TEAM_SIZE, type Scored } from '../awards';
-import { BID_SECONDS, jumpBid, JUMPS, nextBid, playerById, RESULT_SECONDS } from '../auction';
+import { BID_SECONDS, jumpBid, JUMPS, lotCount, nextBid, playerById, RESULT_SECONDS } from '../auction';
 import type { LotPlayer, Member, RoomData } from '../types';
+import { HostBadge, OwnerBadge } from './Brand';
 import { Confetti, Gavel } from './Effects';
 import { Paddle, teamStyle } from './Paddle';
 import { PlayerPhoto } from './PlayerPhoto';
@@ -12,8 +13,10 @@ import { useSounds } from '../useSounds';
 import { budgetWarning, SQUAD_TARGET } from '../budget';
 import { MyTeam, Rivals } from './Teams';
 
+import { tier } from '../tier';
 import { cr, tagOf, teamOf, total, who } from '../format';
 import { heroById } from '../heroes';
+import { MAX_MANAGERS } from '../settings';
 import { isCards, noun, side, teamsFor, vehicleById } from '../vehicles';
 
 type Props = {
@@ -25,6 +28,9 @@ type Props = {
   /** Set when the auction runs on this one phone, with no internet. */
   local?: { onAddManager: (name: string, team: string) => void };
 };
+
+/** The Discord server where managers talk during an auction. */
+const VOICE_CHAT = 'https://discord.gg/WzGqG8w8T';
 
 export function Room(props: Props) {
   const { data, userId, onCopy, onExit } = props;
@@ -39,7 +45,7 @@ export function Room(props: Props) {
       <div className="room-bar">
         <div className="room-title">
           <h1>{room.name}</h1>
-          <p>{members.length} of 15 managers. {room.host_user_id === userId ? 'You are the host.' : ''}</p>
+          <p>{members.length} of {room.max_managers ?? MAX_MANAGERS} managers. {isHost && <HostBadge />}</p>
         </div>
         {!props.local && (
           <button className="ticket" onClick={onCopy}>
@@ -53,6 +59,9 @@ export function Room(props: Props) {
           <button className="control" disabled={props.busy} onClick={() => {
             if (window.confirm(`End the auction now and show the final results? A ${noun(room.kind)} with a bid goes to the top bidder. This cannot be undone.`)) props.onEnd();
           }}>End auction</button>
+        )}
+        {room.status !== 'lobby' && !props.local && (
+          <a className="control discord" target="_blank" rel="noreferrer" href={VOICE_CHAT} aria-label="Join voice chat on Discord">🎙️<span className="wide"> Voice chat</span></a>
         )}
         <button className="control" onClick={sound.toggle} aria-pressed={!sound.muted} aria-label={sound.muted ? 'Sound off' : 'Sound on'}>{sound.muted ? '🔇' : '🔊'}<span className="wide"> {sound.muted ? 'Sound off' : 'Sound on'}</span></button>
         <button className="quiet" onClick={onExit} title={props.local ? 'The auction is saved on this phone.' : 'Your seat is kept. Rejoin with the same code.'}>Exit<span className="wide"> to home</span></button>
@@ -92,6 +101,7 @@ function Lobby({ data, userId, busy, onStart, onRetain, onTeam, local }: Props) 
         href={`https://wa.me/?text=${encodeURIComponent(`Join my ${room.kind ?? 'cricket'} auction "${room.name}". Room code: ${room.invite_code}\n${window.location.origin}/?room=${room.invite_code}`)}`}>
         Invite on WhatsApp
       </a>}
+      {!local && <a className="discord" target="_blank" rel="noreferrer" href={VOICE_CHAT}>Join voice chat on Discord</a>}
       {me && myTeam && (
         <div className="my-banner" style={teamStyle(myTeam)}>
           <Paddle team={myTeam} />
@@ -104,6 +114,8 @@ function Lobby({ data, userId, busy, onStart, onRetain, onTeam, local }: Props) 
           const seat = <>
             <Paddle team={teamOf(member, room.kind) ?? f} size="large" />
             <b>{member ? member.display_name : me ? 'Free' : 'Open'}</b>
+            {member?.user_id === room.host_user_id && <HostBadge />}
+            <OwnerBadge userId={member?.user_id} />
             <small>{member && room.kind === 'marvel' ? '' : f.name}</small>
           </>;
           return (
@@ -143,7 +155,7 @@ function AddManager({ data, onAdd }: { data: RoomData; onAdd: (name: string, tea
   const [picked, setPicked] = useState('');
   const open = teamsFor(data.room.kind).filter((f) => !data.members.some((m) => m.franchise_code === f.short));
   const team = open.find((f) => f.short === picked) ?? open[0];
-  if (!team) return null;
+  if (!team || data.members.length >= (data.room.max_managers ?? MAX_MANAGERS)) return null;
   const submit = (event: FormEvent) => {
     event.preventDefault();
     if (!name.trim()) return;
@@ -196,6 +208,8 @@ function Floor(props: Props) {
   );
 }
 
+const BADGE = { cricket: '🏏', car: '🚗', bike: '🏍️', marvel: '⚡' };
+
 function Lot({ player, data, userId, msLeft, busy, onBid, onUnsold, local }: Props & { player: LotPlayer }) {
   const { room, members, players, bids } = data;
   const lotBids = bids
@@ -232,12 +246,17 @@ function Lot({ player, data, userId, msLeft, busy, onBid, onUnsold, local }: Pro
   return (
     <article className="lot">
       <header>
-        <span>Lot {player.player_order} of {players.filter((p) => p.player_order > 0).length}</span>
+        <span>Lot {player.player_order} of {lotCount(players)}</span>
         <span>{player.role}{!hero && `, ${player.country}`}{player.is_overseas && ' (overseas)'}</span>
       </header>
 
       <div className="showcase">
-        <PlayerPhoto player={player} />
+        <div className="tcard">
+          <PlayerPhoto player={player} />
+          <span className="tcard-tier">{tier(Number(player.base_price_cr))}</span>
+          <span className="tcard-badge" aria-hidden="true">{BADGE[room.kind ?? 'cricket']}</span>
+          <span className="tcard-price">{cr(player.base_price_cr)}</span>
+        </div>
         <div className="profile">
           <h2>{player.player_name}</h2>
           <p className="style-line">
@@ -377,6 +396,18 @@ function Awards({ data }: { data: RoomData }) {
   return (
     <section className="awards">
       <h3>Winner: {who(teams[0].member, kind)}</h3>
+      <div className="podium">
+        {[teams[1], teams[0], teams[2]].map((t) => {
+          const team = t && teamOf(t.member, kind);
+          return t && team && (
+            <div key={t.member.user_id} className={`place-${teams.indexOf(t) + 1}`} style={teamStyle(team)}>
+              <Paddle team={team} />
+              <strong>{t.points}</strong>
+              <span>{t.member.display_name}</span>
+            </div>
+          );
+        })}
+      </div>
       <p>Best {noun(kind)} of the auction: <b>{best.player.player_name}</b>, {best.points} points ({marvel ? owner?.display_name : tagOf(owner, kind)}).</p>
       <ol>
         {teams.map((t) => {
@@ -431,7 +462,7 @@ function Finished({ data }: Props) {
   return (
     <article className="lot result">
       <h2>That’s the auction</h2>
-      <p>{sold.length} {noun(kind)}s sold for {cr(total(sold))}.</p>
+      <p>{sold.length} {noun(kind)}{sold.length === 1 ? '' : 's'} sold for {cr(total(sold))}.</p>
       <Awards data={data} />
       <button className="primary" onClick={exportCsv}>Download results (CSV)</button>
     </article>

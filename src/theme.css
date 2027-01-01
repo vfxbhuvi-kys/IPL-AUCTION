@@ -1,0 +1,179 @@
+/* Blue melting into white, white cards and black main buttons. Loaded after styles.css. */
+:root {
+  --glow: #0a62f0; --floor: #0a62f0; --floor-deep: #fff; --sheet: #fff; --ink: #0c1224; --muted: #596178;
+  --line: #e2e6f0; --leather: #d92c3e; --rope: #ffc93c; --action: #101216;
+  font-family: 'Figtree', system-ui, sans-serif; color: var(--ink); background: #fff;
+}
+body { min-height: 100vh; }
+body::before { content: ''; position: fixed; inset: 0; z-index: -1; background: linear-gradient(180deg, color-mix(in srgb, var(--glow), #000 38%) 0, var(--glow) 30vh, #fff 72vh); }
+h1, h2, .brand, .wordmark, .purse strong, .price strong, .clock b, .podium strong { font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; }
+h1, h2 { line-height: .98; }
+
+.masthead, .room-title, .pitch { color: #fff; }
+.brand, .wordmark { display: inline-flex; align-items: center; gap: 10px; }
+.logo { width: 34px; height: 34px; }
+.brand { font-size: 26px; white-space: nowrap; }
+footer { color: var(--muted); opacity: 1; }
+.blank { color: #fff; }
+
+.primary, .secondary { border-radius: 14px; font-weight: 800; }
+.primary { background: var(--action); box-shadow: 0 6px 18px #0c122433; }
+.primary:hover:enabled { background: #2a2e38; }
+.secondary { background: #e9ebf0; color: var(--ink); padding: 14px 24px; font-size: 17px; }
+
+.sheet, .lot, .panel, .catalogue, .manage { background: #fff; color: var(--ink); box-shadow: 0 18px 44px #0a2a6b1f; }
+.panel li, .catalogue li, .manage li { border-color: var(--line); }
+.panel h4 { color: var(--floor); }
+.purse strong { color: var(--floor); }
+.meter { background: var(--line); }
+.meter i { background: var(--floor); }
+.chips button { background: #f2f4f9; }
+.chips button[aria-pressed='true'], .tabs button[aria-pressed='true'] { background: var(--action); color: #fff; }
+.catalogue .hint { color: var(--muted); }
+.switch { background: #f2f4f9; }
+.switch button[aria-pressed='true'] { background: var(--action); }
+input, select { background: #f7f8fc; }
+
+.room-bar .control, .room-bar .quiet { background: #ffffff2b; color: #fff; border-radius: 10px; font-weight: 700; text-decoration: none; padding: 9px 14px; font-size: 14px; }
+.room-bar .control.danger { background: var(--leather); }
+.ticket { background: #fff; border-color: var(--floor); }
+.upnext, .paused { background: var(--action); color: #fff; }
+.paused { background: var(--leather); }
+.upnext.starting { background: var(--rope); color: var(--ink); }
+.reactions button { background: #0c122410; }
+.whatsapp { color: #fff; }
+.floaters small, .notice { background: var(--action); color: #fff; }
+.price { background: var(--team, #f2f4f9); }
+
+/* Lobby */
+.room > .lobby { background: #fff; color: var(--ink); border-radius: 28px; padding: 24px; box-shadow: 0 18px 44px #0a2a6b1f; }
+.room > .lobby > h2 { color: var(--ink); }
+.room > .lobby .hint { color: var(--muted); }
+.room > .lobby .whatsapp { color: #fff; }
+
+/* Seats: name styles must not reach the letters on a garage paddle, or the paddle inside a banner. */
+.seats li .paddle-tag, .seats li.mine-seat .paddle-tag { background: none; color: #15183a; margin: 0; padding: 0; max-width: none; overflow: visible; border-radius: 0; }
+.my-banner .paddle, .retain-open .paddle { display: inline-flex; flex-direction: column; align-items: center; line-height: 1; }
+.my-banner .paddle-face, .retain-open .paddle-face { display: grid; }
+.add-manager .control { background: var(--action); color: #fff; }
+
+/* Voice chat */
+.discord { background: #5865f2; color: #fff; padding: 12px 22px; border-radius: 10px; font-weight: 700; text-decoration: none; }
+.room-bar .control.discord { background: #5865f2; padding: 9px 14px; }
+
+/* The retention room: dark text on a pale sheet, with a dark footer bar. */
+.sheet-over { color: var(--ink); background: #f2f4f9; }
+.sheet-over footer { color: #fff; }
+.sheet-over footer .primary, .sheet-over footer .primary:hover:enabled { background: #fff; color: var(--ink); }
+
+/* The host's crown */
+.host-badge { display: inline-flex; align-items: center; flex: none; gap: 0; vertical-align: middle; }
+.host-badge svg { width: 30px; height: 23px; position: relative; z-index: 1; }
+.host-badge b { margin: 0 0 0 -4px; padding: 1px 8px 1px 9px; border-radius: 0 6px 6px 0; background: #fbe6b0; color: #a4660c; font-size: 11px; font-weight: 800; font-style: italic; line-height: 1.5; }
+
+/* The site owner */
+.owner-badge { display: inline-flex; align-items: center; flex: none; gap: 3px; vertical-align: middle; padding: 1px 8px 1px 2px; border-radius: 99px; background: #efeaff; color: #4c329e; font-size: 11px; line-height: 1.5; }
+.owner-badge svg { width: 28px; height: 26px; }
+
+/* Manager profiles */
+.banner { height: 64px; border-radius: 14px; background: radial-gradient(60% 90% at 12% 10%, color-mix(in srgb, var(--team), #000 40%), transparent 70%), radial-gradient(55% 90% at 85% 5%, color-mix(in srgb, var(--team), #fff 45%), transparent 70%), radial-gradient(70% 90% at 65% 100%, color-mix(in srgb, var(--team), #2ee 30%), transparent 70%), var(--team); }
+.face { display: block; width: 60px; height: 60px; margin: -40px 0 -4px 10px; border-radius: 50%; overflow: hidden; background: #fff8e8; border: 3px solid #fff; position: relative; }
+.face svg { display: block; width: 100%; height: 100%; }
+.panel .who small { color: var(--muted); opacity: 1; }
+.team-head .host-badge + .paddle { margin-left: 0; }
+.rivals section { background: #fff; border-color: var(--line); box-shadow: 0 8px 20px #0a2a6b14; }
+.rivals section.leading { border-color: var(--floor); }
+.rivals .team-head { flex-wrap: wrap; }
+
+/* The collector card around the lot's picture */
+.tcard { position: relative; width: 100%; padding: 8px; border-radius: 24px; background: #fff; box-shadow: 0 18px 40px #0a2a6b30; }
+.showcase .tcard .portrait { width: 100%; border-radius: 18px; }
+.tcard-tier, .tcard-price { position: absolute; left: 50%; translate: -50% 0; z-index: 2; white-space: nowrap; font-weight: 800; background: #fff; }
+.tcard-tier { top: 7px; padding: 0 16px 6px; border-radius: 0 0 16px 16px; font-size: 13px; color: var(--floor); }
+.tcard-price { bottom: 7px; padding: 7px 18px 0; border-radius: 16px 16px 0 0; font-size: 16px; }
+.tcard .portrait > svg { padding: 24px 0 34px; } /* clear of the tier and price tabs */
+.tcard-badge { position: absolute; right: 2px; top: 32%; z-index: 2; padding: 6px 4px 6px 8px; border-radius: 14px 0 0 14px; background: #fff; font-size: 19px; }
+
+/* Results */
+.podium { display: flex; align-items: flex-end; justify-content: center; gap: 10px; text-align: center; color: #fff; }
+.podium > div { flex: 1; display: grid; justify-items: center; gap: 2px; padding: 14px 6px; border-radius: 18px; background: linear-gradient(var(--team), color-mix(in srgb, var(--team), #000 35%)); min-width: 0; text-shadow: 0 1px 4px #0008; }
+.podium .paddle { text-shadow: none; }
+.podium strong { font-size: 34px; line-height: 1; }
+.podium span { max-width: 100%; overflow-wrap: anywhere; font-weight: 700; }
+.podium .place-1 { min-height: 180px; }
+.podium .place-2 { min-height: 150px; }
+.podium .place-3 { min-height: 130px; }
+
+/* Splash and welcome */
+.splash { position: fixed; inset: 0; z-index: 40; display: grid; place-items: center; color: #fff; background: linear-gradient(180deg, #003a9e, #0a62f0 45%, #a9c8fb 78%, #fff); }
+.splash .wordmark { font-size: 42px; animation: drop .8s cubic-bezier(.2, .9, .2, 1) both; }
+.splash .logo { width: 52px; height: 52px; }
+.welcome { width: min(440px, 100%); margin: 0 auto; display: grid; gap: 10px; text-align: center; }
+.welcome .wordmark { justify-self: center; font-size: 36px; color: #fff; }
+.welcome .art { width: 100%; height: clamp(220px, 40vh, 360px); overflow: visible; }
+.welcome h1 { font: 800 clamp(25px, 6.5vw, 32px)/1.2 'Figtree', sans-serif; margin-bottom: 12px; }
+.shell:has(.welcome) .brand { visibility: hidden; }
+.bob { animation: bob 3.4s ease-in-out infinite alternate; }
+.bob.late { animation-delay: -1.7s; }
+@keyframes bob { to { transform: translateY(-10px); } }
+
+/* Home */
+.home { grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 28px; }
+.pitch { width: 100%; text-align: center; }
+.pitch h1 { font-size: clamp(56px, 10vw, 132px); }
+.pitch p { margin: 14px auto 0; }
+.entry { width: min(620px, 100%); }
+.fan { position: relative; height: clamp(230px, 34vh, 320px); margin-top: 24px; overflow: hidden; --spread: clamp(66px, 15vw, 200px); }
+.fan-card { position: absolute; left: 50%; top: 30px; width: clamp(150px, 20vw, 250px); height: 110%; padding: 0; overflow: hidden; border-radius: 22px 22px 0 0; background: var(--c); color: #fff; box-shadow: inset 0 0 0 2px #ffffff55, 0 -10px 34px #0a2a6b40; transform: translateX(calc(-50% + var(--i) * var(--spread))) translateY(calc(var(--d) * 22px)) rotate(calc(var(--i) * 5deg)); transition: transform .4s cubic-bezier(.2, 1.4, .4, 1); }
+.fan-card:hover, .fan-card:focus-visible { z-index: 2; transform: translateX(calc(-50% + var(--i) * var(--spread))) translateY(-6px) rotate(calc(var(--i) * 5deg)); }
+.fan-card b, .fan-card small { position: absolute; left: 14px; right: 14px; text-align: left; }
+.fan-card b { top: 12px; font: 900 clamp(26px, 3vw, 36px)/1 'Big Shoulders Display', sans-serif; }
+.fan-card small { top: 50px; font-weight: 700; font-size: 12px; }
+.fan-card:nth-child(n+3) b, .fan-card:nth-child(n+3) small { text-align: right; }
+.fan-card span { position: absolute; inset: 76px 0 auto; height: 62%; }
+.fan-card img, .fan-card svg { width: 100%; height: 100%; object-fit: cover; object-position: center 20%; }
+.fan-card svg { object-fit: contain; }
+
+.tour { width: 100%; }
+.tour section { min-height: 80vh; display: grid; align-items: center; padding: 24px 0; }
+.tour-panel { --p: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: center; padding: clamp(18px, 3vw, 32px); border-radius: 34px; background: #fff; box-shadow: 0 24px 60px #0a2a6b29;
+  -webkit-mask-image: linear-gradient(100deg, #000 calc(var(--p) * 150% - 50%), transparent calc(var(--p) * 150%)); mask-image: linear-gradient(100deg, #000 calc(var(--p) * 150% - 50%), transparent calc(var(--p) * 150%)); }
+.tour section > .tour-panel { width: 100%; }
+.tour h2 { font-size: clamp(44px, 6vw, 84px); margin-bottom: 12px; }
+.tour p { color: var(--muted); margin-bottom: 20px; max-width: 44ch; }
+.tour figure { position: relative; margin: 0; height: min(52vh, 420px); border-radius: 24px; overflow: hidden; background: var(--c); }
+.tour figure img, .tour figure svg { width: 100%; height: 100%; object-fit: cover; object-position: center 20%; }
+.tour figure svg { object-fit: contain; padding: 24px; }
+.tour figcaption { position: absolute; inset: auto 0 0; padding: 2px 8px; background: #000000a6; color: #fff; font-size: 10px; text-align: center; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+
+@media (max-width: 760px) {
+  .tour-panel { grid-template-columns: minmax(0, 1fr); }
+  .tour figure { order: -1; height: 240px; }
+}
+
+/* Phones */
+@media (max-width: 600px) {
+  .brand { font-size: 20px; }
+  .logo { width: 26px; height: 26px; }
+  .account { flex-wrap: wrap; justify-content: flex-end; gap: 4px 8px; min-width: 0; font-size: 13px; }
+  .account .owner-badge { padding: 0; background: none; }
+  .account .owner-badge b { display: none; }
+  .seats li .paddle-large .paddle-tag { font-size: 14px; }
+  .room-bar .control.discord { display: grid; place-items: center; padding: 4px 12px; }
+  .pitch h1 { font-size: 54px; }
+  .room > .lobby { padding: 14px 8px; }
+  .seats { background: #f2f4f9; }
+  .seats .host-badge b, .seats .owner-badge b { display: none; }
+  .seats .owner-badge { padding: 0; background: none; }
+  .tabs { background: #fff; box-shadow: 0 10px 28px #0a2a6b24; }
+  .catalogue li { background: #f2f4f9; }
+  .room-bar .control, .room-bar .quiet { padding: 4px 12px; font-size: 13px; }
+  .ticket { color: var(--ink); }
+  .showcase .tcard { width: auto; padding: 6px; margin: 0 8px; justify-self: stretch; }
+  .showcase .tcard .portrait { height: clamp(210px, 34dvh, 320px); border-radius: 16px; }
+  .tcard-price { bottom: 5px; font-size: 14px; }
+  .tcard-tier { top: 5px; }
+  .clock { background: var(--action); }
+  .clock.urgent { background: var(--leather); }
+}
+@media (max-width: 600px) and (max-height: 700px) { .showcase .tcard .portrait { height: 160px; } }

@@ -2,6 +2,9 @@ export type Room = {
   id: string; invite_code: string; name: string; host_user_id: string;
   status: 'lobby' | 'live' | 'completed';
   purse_cr: number; squad_limit: number; overseas_limit: number;
+  /** Set by car, bike and Marvel hosts. Rooms without it take 15. */
+  max_managers?: number;
+  updated_at?: string;
   pool_size?: number | null;
   kind?: 'cricket' | 'car' | 'bike' | 'marvel';
   current_player_id: string | null; bid_deadline: string | null; next_lot_at: string | null; paused_at: string | null;

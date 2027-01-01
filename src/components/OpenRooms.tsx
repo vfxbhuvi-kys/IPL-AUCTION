@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { supabase } from '../supabase';
 
-export type OpenRoom = { code: string; name: string; host: string; managers: number; status: 'lobby' | 'live'; mine: boolean; kind?: 'cricket' | 'car' | 'bike' | 'marvel' };
+export type OpenRoom = { code: string; name: string; host: string; managers: number; status: 'lobby' | 'live'; mine: boolean; max?: number; kind?: 'cricket' | 'car' | 'bike' | 'marvel' };
 
 /** Auctions their hosts chose to show, newest first. Choosing one fills in the join form. */
 export function OpenRooms({ onPick }: { onPick: (code: string) => void }) {
@@ -28,9 +28,9 @@ export function OpenRooms({ onPick }: { onPick: (code: string) => void }) {
           <li key={r.code}>
             <span>
               <b>{r.kind === 'car' ? '🚗 ' : r.kind === 'bike' ? '🏍️ ' : r.kind === 'marvel' ? '🦸 ' : '🏏 '}{r.name}</b>
-              <small>{r.mine ? 'Created by you' : `Created by ${r.host}`}. {r.managers} of 15 managers, {r.status === 'live' ? 'auction running' : 'not started'}.</small>
+              <small>{r.mine ? 'Created by you' : `Created by ${r.host}`}. {r.managers} of {r.max ?? 15} managers, {r.status === 'live' ? 'auction running' : 'not started'}.</small>
             </span>
-            <button type="button" className="primary" disabled={!r.mine && r.managers >= 15} onClick={() => onPick(r.code)}>
+            <button type="button" className="primary" disabled={!r.mine && r.managers >= (r.max ?? 15)} onClick={() => onPick(r.code)}>
               {r.mine ? 'Return' : 'Join'}
             </button>
           </li>

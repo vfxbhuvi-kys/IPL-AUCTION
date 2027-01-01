@@ -2,13 +2,15 @@ import { useEffect, useState, type FormEvent } from 'react';
 import { allPlayers } from '../auction';
 import { supabase } from '../supabase';
 import { heroes } from '../heroes';
-import { isCards, noun, side, teamsFor, vehicles, type Kind } from '../vehicles';
+import { isCards, noun, teamsFor, vehicles, type Kind } from '../vehicles';
 import type { Credentials } from '../useAuth';
-import { DemoAuction } from './Effects';
+import { DEFAULT_PURSE, MAX_MANAGERS, MIN_PURSE, roomSettings, TOP_PURSE } from '../settings';
 import { OpenRooms } from './OpenRooms';
 import { Paddle, teamStyle } from './Paddle';
+import { Welcome } from './Intro';
+import { Fan, Tour } from './Showcase';
 
-export type Entry = { mode: 'create' | 'join'; kind: Kind; name: string; team: string; roomName: string; code: string; poolSize: number; retain: boolean; listed: boolean };
+export type Entry = { mode: 'create' | 'join'; kind: Kind; name: string; team: string; roomName: string; code: string; poolSize: number; retain: boolean; listed: boolean; purse: number; maxManagers: number };
 
 type Props = {
   signedIn: boolean; offline: boolean; onResume?: () => void; accountName: string; busy: boolean; lastCode: string;
@@ -26,6 +28,8 @@ export function Home({ signedIn, offline, onResume, accountName, busy, lastCode,
   const [joinKind, setJoinKind] = useState<Kind>('cricket');
   const [retain, setRetain] = useState(true);
   const [listed, setListed] = useState(true);
+  const [amount, setAmount] = useState(String(DEFAULT_PURSE));
+  const [managers, setManagers] = useState(MAX_MANAGERS);
   useEffect(() => { setName((current) => current || accountName); }, [accountName]);
   // A joiner sees the teams or garages of the room whose code they typed.
   useEffect(() => {
@@ -35,6 +39,14 @@ export function Home({ signedIn, offline, onResume, accountName, busy, lastCode,
     supabase.rpc('room_kind', { p_code: code }).then(({ data }) => { if (!gone && data) setJoinKind(data as Kind); });
     return () => { gone = true; };
   }, [mode, code, signedIn]);
+  // Someone new sees the welcome screen first. An invite link goes straight to logging in.
+  const [account, setAccount] = useState<Credentials['mode'] | null>(lastCode ? 'login' : null);
+  const choose = (next: Kind) => {
+    setMode('create');
+    setKind(next);
+    setPoolSize(50);
+    document.querySelector('.entry')?.scrollIntoView({ behavior: 'smooth' });
+  };
   const kind = mode === 'join' ? joinKind : picked;
   const cards = isCards(kind);
   const count = kind === 'marvel' ? heroes.length : cards ? vehicles.filter((v) => v.kind === kind).length : allPlayers.length;
@@ -42,19 +54,21 @@ export function Home({ signedIn, offline, onResume, accountName, busy, lastCode,
   const poolSize = sizeChoice === 0 ? count : sizeChoice;
   const teams = teamsFor(kind);
   const chosen = teams.find((f) => f.short === team) ?? teams[0];
+  const { purse, maxManagers } = roomSettings(kind, amount, managers);
   const ready = (offline ? mode === 'create' : signedIn) && !busy && name.trim() && (mode === 'create' || code.length >= 4);
 
   const submit = (event: FormEvent) => {
     event.preventDefault();
-    if (ready) onSubmit({ mode, kind, name: name.trim(), team: chosen.short, roomName, code, poolSize, retain: retain && !cards, listed });
+    if (ready) onSubmit({ mode, kind, name: name.trim(), team: chosen.short, roomName, code, poolSize, retain: retain && !cards, listed, purse, maxManagers });
   };
 
   return (
+    !signedIn && !offline && !account ? <Welcome onStart={() => setAccount('register')} onLogin={() => setAccount('login')} /> : (
     <div className="home">
       <section className="pitch">
-        <h1>Raise your paddle. Build your {side(kind)}.</h1>
-        <p>A private cricket, car, bike or Marvel auction for up to 15 friends, each on their own phone or laptop. {count} {kind === 'marvel' ? 'Marvel characters' : cards ? `${noun(kind)}s with photos` : 'real IPL players'}, ₹130 Cr a purse, 7 seconds to answer every bid.</p>
-        {!cards && <DemoAuction />}
+        <h1>Raise your paddle</h1>
+        <p>A private cricket, car, bike or Marvel auction for up to {MAX_MANAGERS} friends, each on their own phone or laptop. {count} {kind === 'marvel' ? 'Marvel characters' : cards ? `${noun(kind)}s with photos` : 'real IPL players'}, ₹{mode === 'create' ? purse : DEFAULT_PURSE} Cr a purse, 7 seconds to answer every bid.</p>
+        <Fan onPick={choose} />
       </section>
 
       <div className="entry">
@@ -64,7 +78,7 @@ export function Home({ signedIn, offline, onResume, accountName, busy, lastCode,
           setCode(picked);
           document.querySelector('form.sheet')?.scrollIntoView({ behavior: 'smooth' });
         }} />}
-        {!signedIn && !offline ? <Account onSignIn={onSignIn} /> : (
+        {!signedIn && !offline ? <Account onSignIn={onSignIn} start={account ?? 'login'} /> : (
         <form className="sheet" onSubmit={submit}>
           <div className="switch" role="group" aria-label="Start or join">
             <button type="button" aria-pressed={mode === 'create'} onClick={() => setMode('create')}>Start a room</button>
@@ -97,6 +111,17 @@ export function Home({ signedIn, offline, onResume, accountName, busy, lastCode,
                 </select>
               </label>
               <p className="hint">{many} and their order are shuffled for every game.</p>
+              {cards && <>
+                <label>Amount for each manager (₹ Cr)
+                  <input type="number" inputMode="decimal" min={MIN_PURSE} max={TOP_PURSE} step="any" value={amount}
+                    onChange={(e) => setAmount(e.target.value)} onBlur={() => setAmount(String(purse))} />
+                </label>
+                <label>Number of managers
+                  <select value={managers} onChange={(e) => setManagers(Number(e.target.value))}>
+                    {Array.from({ length: MAX_MANAGERS - 1 }, (_, i) => i + 2).map((n) => <option key={n} value={n}>{n} managers</option>)}
+                  </select>
+                </label>
+              </>}
               <label className="check">
                 <input type="checkbox" checked={listed} onChange={(e) => setListed(e.target.checked)} />
                 <span>Show this auction on the home page<small>Anyone with an account can see it, with your name, and join. Untick to keep it to your invite code.</small></span>
@@ -131,12 +156,14 @@ export function Home({ signedIn, offline, onResume, accountName, busy, lastCode,
         </form>
         )}
       </div>
+      <Tour onPick={choose} />
     </div>
+    )
   );
 }
 
-function Account({ onSignIn }: { onSignIn: Props['onSignIn'] }) {
-  const [mode, setMode] = useState<Credentials['mode']>('login');
+function Account({ onSignIn, start }: { onSignIn: Props['onSignIn']; start: Credentials['mode'] }) {
+  const [mode, setMode] = useState<Credentials['mode']>(start);
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');

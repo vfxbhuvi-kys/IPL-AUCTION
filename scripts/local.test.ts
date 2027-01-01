@@ -8,7 +8,11 @@ import { cr } from '../src/format';
 import { budgetWarning } from '../src/budget';
 import { coalesce } from '../src/coalesce';
 import { asEntry, drawVehicles, garages, teamsFor, vehicles } from '../src/vehicles';
-import { heroes } from '../src/heroes';
+import { heroById, heroes } from '../src/heroes';
+import { roomSettings } from '../src/settings';
+import { needsPlayers } from '../src/sync';
+import { lotCount } from '../src/auction';
+import { tier } from '../src/tier';
 import { teamOf, who } from '../src/format';
 
 const player = (id: number, extra: Partial<Player> = {}): Player => ({
@@ -280,8 +284,8 @@ test('a car auction is won by the best five cars on power plus top speed', () =>
   assert.equal(result.best!.points, Math.max(...pool.map((v) => v.hp + v.speed)));
 });
 
-test('there are about a hundred characters, each scored and priced', () => {
-  assert.ok(heroes.length >= 100);
+test('every drawable character is scored and priced', () => {
+  assert.ok(heroes.length >= 80);
   assert.equal(new Set(heroes.map((h) => h.id)).size, heroes.length);
   assert.equal(new Set(heroes.map((h) => h.name)).size, heroes.length);
   for (const h of heroes) {
@@ -315,4 +319,56 @@ test('a marvel auction is won by the best five characters on their four scores',
   const result = awards(g);
   const points = (pool as typeof heroes).slice(0, 6).map(sum).sort((a, b) => b - a);
   assert.equal(result.teams.find((t) => t.member.user_id === 'local-1')!.points, points.slice(0, 5).reduce((a, b) => a + b, 0));
+});
+
+test('a car, bike or marvel host sets the amount and the number of managers', () => {
+  for (const kind of ['car', 'bike', 'marvel'] as const) {
+    assert.deepEqual(roomSettings(kind, '500', 4), { purse: 500, maxManagers: 4 });
+  }
+  assert.deepEqual(roomSettings('cricket', '500', 4), { purse: 130, maxManagers: 15 });
+});
+
+test('a blank or impossible setting is brought back into range', () => {
+  assert.deepEqual(roomSettings('car', '', 1), { purse: 130, maxManagers: 2 });
+  assert.deepEqual(roomSettings('car', 'abc', 99), { purse: 130, maxManagers: 15 });
+  assert.deepEqual(roomSettings('car', '0', 5.7), { purse: 1, maxManagers: 5 });
+  assert.equal(roomSettings('car', '99999999', 2).purse, 10000);
+  assert.equal(roomSettings('car', '12.345', 2).purse, 12.35);
+});
+
+test('the chosen amount and manager limit hold in a game on one phone', () => {
+  let g = newLocalGame('Test', 'Asha', 'CSK', drawVehicles('car', 2).map(asEntry), null, 'car', { purse: 1, maxManagers: 2 });
+  g = addManager(g, 'Ravi', 'MI');
+  assert.throws(() => addManager(g, 'Meena', 'RCB'), /full/);
+  g = start(g, 0);
+  assert.equal(g.room.purse_cr, 1);
+  const lot = g.players.find((p) => p.id === g.room.current_player_id)!;
+  assert.throws(() => bid(g, g.members[0].user_id, lot.id, lot.base_price_cr + 5, 100), /purse/);
+});
+
+test('the lot count stays at or above the lot number after a manager is removed', () => {
+  const players = [{ player_order: 0 }, { player_order: 3 }, { player_order: 4 }];
+  assert.equal(lotCount(players), 4);
+  assert.equal(lotCount([]), 0);
+});
+
+test('the player list is downloaded again when the room changes without a new bid', () => {
+  const seen = { key: 'r|live|lot1', updatedAt: 't1', bidId: 'b1' };
+  assert.equal(needsPlayers(null, seen), true);
+  assert.equal(needsPlayers(seen, { ...seen }), false);
+  assert.equal(needsPlayers(seen, { ...seen, updatedAt: 't2', bidId: 'b2' }), false); // a bid
+  assert.equal(needsPlayers(seen, { ...seen, updatedAt: 't2' }), true); // the host picked the next player
+  assert.equal(needsPlayers(seen, { ...seen, key: 'r|live|lot2' }), true);
+});
+
+test('only MCU characters are drawn, while older rooms still know the rest', () => {
+  const names = new Set(heroes.map((h) => h.name));
+  assert.ok(names.has('Iron Man') && names.has('Jean Grey') && names.has('Deadpool'));
+  for (const name of ['Storm', 'Rogue', 'Venom', 'Morbius', 'Carnage', 'Apocalypse']) assert.ok(!names.has(name), name);
+  assert.equal(heroes.length, 85);
+  assert.equal(heroById.get('hero-storm')?.name, 'Storm');
+});
+
+test('a card is ranked by its opening price', () => {
+  assert.deepEqual([7, 5, 2, 1.5, 1, 0.75, 0.3].map(tier), ['Legendary', 'Legendary', 'Rare', 'Uncommon', 'Uncommon', 'Common', 'Common']);
 });

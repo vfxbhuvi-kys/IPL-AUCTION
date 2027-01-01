@@ -120,3 +120,6 @@ export function nextBid(current: number) {
   const step = current < 1 ? 0.05 : current < 2 ? 0.1 : current < 5 ? 0.2 : 0.25;
   return Math.round((current + step) * 100) / 100;
 }
+
+/** The highest lot number in play. Removing a manager leaves gaps, so a count of players would fall short of it. */
+export const lotCount = (players: { player_order: number }[]) => players.reduce((most, p) => Math.max(most, p.player_order), 0);

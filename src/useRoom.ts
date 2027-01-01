@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { REACTIONS } from './auction';
 import { coalesce } from './coalesce';
+import { needsPlayers, type Seen } from './sync';
 import { supabase } from './supabase';
 import type { Bid, LotPlayer, Member, Room, RoomData } from './types';
 
@@ -19,7 +20,7 @@ export function useRoom(roomId: string, userId: string, onError: (message: strin
   const wanted = useRef(roomId);
   wanted.current = roomId;
   // The player list is large and only changes when a lot opens or closes, so it is kept between downloads.
-  const squad = useRef<{ key: string; players: LotPlayer[] }>({ key: '', players: [] });
+  const squad = useRef<{ seen: Seen | null; players: LotPlayer[] }>({ seen: null, players: [] });
   const lastClose = useRef(0);
   const lastNext = useRef(0);
   const [reactions, setReactions] = useState<Reaction[]>([]);
@@ -36,14 +37,16 @@ export function useRoom(roomId: string, userId: string, onError: (message: strin
     if (failed) throw new Error(failed.message);
     if (wanted.current !== roomId) return;
     if (!room.data) { onGone(); return; }
-    const { status, current_player_id, next_lot_at } = room.data as Room;
+    const { status, current_player_id, next_lot_at, updated_at = '' } = room.data as Room;
     const key = [roomId, status, current_player_id, next_lot_at, members.data!.map((m) => m.user_id).join()].join('|');
-    if (squad.current.key !== key) {
+    const seen = { key, updatedAt: updated_at, bidId: bids.data![0]?.id ?? '' };
+    if (needsPlayers(squad.current.seen, seen)) {
       const players = await supabase.from('auction_players').select('*').eq('room_id', roomId).order('player_order');
       if (players.error) throw new Error(players.error.message);
       if (wanted.current !== roomId) return;
-      squad.current = { key, players: players.data as LotPlayer[] };
+      squad.current.players = players.data as LotPlayer[];
     }
+    squad.current.seen = seen;
     setData({
       room: room.data as Room,
       members: members.data as Member[],
@@ -54,7 +57,7 @@ export function useRoom(roomId: string, userId: string, onError: (message: strin
 
   useEffect(() => {
     setData(null);
-    squad.current = { key: '', players: [] };
+    squad.current = { seen: null, players: [] };
     if (!supabase || !roomId || !userId) return;
     const client = supabase;
     const sync = () => { refresh().catch(() => {}); };
