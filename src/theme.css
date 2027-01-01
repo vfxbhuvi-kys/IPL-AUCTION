@@ -12,7 +12,7 @@ h1, h2 { line-height: .98; }
 .masthead, .room-title, .pitch { color: #fff; }
 .brand, .wordmark { display: inline-flex; align-items: center; gap: 10px; }
 .logo { width: 34px; height: 34px; }
-.brand { font-size: 26px; }
+.brand { font-size: 26px; white-space: nowrap; }
 footer { color: var(--muted); opacity: 1; }
 .blank { color: #fff; }
 
@@ -51,6 +51,21 @@ input, select { background: #f7f8fc; }
 .room > .lobby .hint { color: var(--muted); }
 .room > .lobby .whatsapp { color: #fff; }
 
+/* Seats: name styles must not reach the letters on a garage paddle, or the paddle inside a banner. */
+.seats li .paddle-tag, .seats li.mine-seat .paddle-tag { background: none; color: #15183a; margin: 0; padding: 0; max-width: none; overflow: visible; border-radius: 0; }
+.my-banner .paddle, .retain-open .paddle { display: inline-flex; flex-direction: column; align-items: center; line-height: 1; }
+.my-banner .paddle-face, .retain-open .paddle-face { display: grid; }
+.add-manager .control { background: var(--action); color: #fff; }
+
+/* Voice chat */
+.discord { background: #5865f2; color: #fff; padding: 12px 22px; border-radius: 10px; font-weight: 700; text-decoration: none; }
+.room-bar .control.discord { background: #5865f2; padding: 9px 14px; }
+
+/* The retention room: dark text on a pale sheet, with a dark footer bar. */
+.sheet-over { color: var(--ink); background: #f2f4f9; }
+.sheet-over footer { color: #fff; }
+.sheet-over footer .primary, .sheet-over footer .primary:hover:enabled { background: #fff; color: var(--ink); }
+
 /* The host's crown */
 .host-badge { display: inline-flex; align-items: center; flex: none; gap: 0; vertical-align: middle; }
 .host-badge svg { width: 30px; height: 23px; position: relative; z-index: 1; }
@@ -76,6 +91,7 @@ input, select { background: #f7f8fc; }
 .tcard-tier, .tcard-price { position: absolute; left: 50%; translate: -50% 0; z-index: 2; white-space: nowrap; font-weight: 800; background: #fff; }
 .tcard-tier { top: 7px; padding: 0 16px 6px; border-radius: 0 0 16px 16px; font-size: 13px; color: var(--floor); }
 .tcard-price { bottom: 7px; padding: 7px 18px 0; border-radius: 16px 16px 0 0; font-size: 16px; }
+.tcard .portrait > svg { padding: 24px 0 34px; } /* clear of the tier and price tabs */
 .tcard-badge { position: absolute; right: 2px; top: 32%; z-index: 2; padding: 6px 4px 6px 8px; border-radius: 14px 0 0 14px; background: #fff; font-size: 19px; }
 
 /* Results */
@@ -139,6 +155,11 @@ input, select { background: #f7f8fc; }
 @media (max-width: 600px) {
   .brand { font-size: 20px; }
   .logo { width: 26px; height: 26px; }
+  .account { flex-wrap: wrap; justify-content: flex-end; gap: 4px 8px; min-width: 0; font-size: 13px; }
+  .account .owner-badge { padding: 0; background: none; }
+  .account .owner-badge b { display: none; }
+  .seats li .paddle-large .paddle-tag { font-size: 14px; }
+  .room-bar .control.discord { display: grid; place-items: center; padding: 4px 12px; }
   .pitch h1 { font-size: 54px; }
   .room > .lobby { padding: 14px 8px; }
   .seats { background: #f2f4f9; }
@@ -156,29 +177,3 @@ input, select { background: #f7f8fc; }
   .clock.urgent { background: var(--leather); }
 }
 @media (max-width: 600px) and (max-height: 700px) { .showcase .tcard .portrait { height: 160px; } }
-
-/* The letters on a garage paddle are not a manager's name, so the name styles must not reach them. */
-.seats li .paddle-tag { background: none; margin: 0; padding: 0; max-width: none; overflow: visible; color: #15183a; }
-.brand { white-space: nowrap; }
-@media (max-width: 600px) {
-  .seats li .paddle-large .paddle-tag { font-size: 14px; }
-  .account { gap: 8px; font-size: 13px; white-space: nowrap; }
-  .account .owner-badge { padding: 0; background: none; }
-  .account .owner-badge b { display: none; }
-}
-.seats li.mine-seat .paddle-tag { background: none; color: #15183a; border-radius: 0; }
-/* Likewise the banner's text layout must not reach the paddle inside it. */
-.my-banner .paddle, .retain-open .paddle { display: inline-flex; flex-direction: column; align-items: center; line-height: 1; }
-.my-banner .paddle-face, .retain-open .paddle-face { display: grid; }
-/* Keep the drawn card clear of the tier and price tabs. */
-.tcard .portrait > svg { padding: 24px 0 34px; }
-
-/* Voice chat */
-.discord { background: #5865f2; color: #fff; padding: 12px 22px; border-radius: 10px; font-weight: 700; text-decoration: none; }
-.room-bar .control.discord { background: #5865f2; padding: 9px 14px; }
-@media (max-width: 600px) { .room-bar .control.discord { display: grid; place-items: center; padding: 4px 12px; } }
-
-/* The retention room sits on a pale sheet, so its text is dark; the footer bar stays dark. */
-.sheet-over { color: var(--ink); background: #f2f4f9; }
-.sheet-over footer { color: #fff; }
-.sheet-over footer .primary, .sheet-over footer .primary:hover:enabled { background: #fff; color: var(--ink); }
