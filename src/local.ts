@@ -1,13 +1,12 @@
 // The auction run on one phone, for when there is no internet. Mirrors the rules in supabase/migrations.
 import { BID_SECONDS, franchises, jumpBid, JUMPS, keptBy, nextBid, RETAIN_LIMIT, RESULT_SECONDS, type Player } from './auction';
+import { DEFAULT_PURSE, MAX_MANAGERS } from './settings';
 import type { Kind, PoolEntry } from './vehicles';
 import type { LotPlayer, Member, RoomData } from './types';
 
 export const LOCAL_ID = 'local';
-const PURSE = 130;
 const SQUAD_LIMIT = 25;
 const OVERSEAS_LIMIT = 8;
-const MAX_MANAGERS = 15;
 
 const iso = (ms: number) => new Date(ms).toISOString();
 const at = (value: string | null) => (value ? Date.parse(value) : 0);
@@ -18,7 +17,7 @@ function member(data: RoomData, name: string, team: string): Member {
   if (!display) throw new Error('Enter a name for the manager.');
   if (!franchises.some((f) => f.short === team)) throw new Error('Choose a team.');
   if (data.members.some((m) => m.franchise_code === team)) throw new Error('That team is taken.');
-  if (data.members.length >= MAX_MANAGERS) throw new Error('The room is full.');
+  if (data.members.length >= (data.room.max_managers ?? MAX_MANAGERS)) throw new Error('The room is full.');
   return { room_id: LOCAL_ID, user_id: `local-${Math.max(0, ...data.members.map((m) => Number(m.user_id.slice(6)))) + 1}`, display_name: display, franchise_code: team };
 }
 
@@ -63,11 +62,12 @@ export function setRetained(data: RoomData, userId: string, ids: string[]): Room
 }
 
 /** `pool` is already in lot order. */
-export function newLocalGame(roomName: string, hostName: string, team: string, pool: PoolEntry[], retainSize: number | null = null, kind: Kind = 'cricket'): RoomData {
+export function newLocalGame(roomName: string, hostName: string, team: string, pool: PoolEntry[], retainSize: number | null = null, kind: Kind = 'cricket',
+  { purse, maxManagers } = { purse: DEFAULT_PURSE, maxManagers: MAX_MANAGERS }): RoomData {
   const empty: RoomData = {
     room: {
       id: LOCAL_ID, kind, invite_code: 'LOCAL', name: roomName.trim() || 'Auction Arena', host_user_id: 'local-1', status: 'lobby',
-      purse_cr: PURSE, squad_limit: SQUAD_LIMIT, overseas_limit: OVERSEAS_LIMIT,
+      purse_cr: purse, max_managers: maxManagers, squad_limit: SQUAD_LIMIT, overseas_limit: OVERSEAS_LIMIT,
       pool_size: retainSize, current_player_id: null, bid_deadline: null, next_lot_at: null, paused_at: null,
     },
     members: [], bids: [],

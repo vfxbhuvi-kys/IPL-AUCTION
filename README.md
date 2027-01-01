@@ -6,7 +6,9 @@ A friends-only IPL-style fantasy auction built with React, TypeScript, Vite and 
 
 The host picks what a room auctions. Cars and bikes (`src/vehicles.json`, built by `node scripts/build-vehicles.cjs`) come with Wikimedia Commons photos and credits. Power and top speed are approximate and opening prices are game values. Managers run a garage instead of a franchise, there is no overseas limit or retention, and the winner is the best five vehicles on power plus top speed. It is a chosen collection, not every model made.
 
-**Marvel** rooms (`src/heroes.ts`) auction heroes and villains. Each card shows a main power and scores for strength, speed, intelligence and fighting; the scores and prices are made up for this game. A team is called by its manager’s name, and the best five characters by total score win. Cards show a plain emblem. To use your own picture, put it in `public/heroes/` named after the character (`iron-man.jpg`) and run `node scripts/my-photos.cjs`. Online Marvel rooms need migration `0019_marvel_rooms.sql`.
+**Marvel** rooms (`src/heroes.ts`) auction MCU heroes and villains. Each card shows a main power and scores for strength, speed, intelligence and fighting; the scores and prices are made up for this game. A team is called by its manager’s name, and the best five characters by total score win. Cards show a plain emblem. To use your own picture, put it in `public/heroes/` named after the character (`iron-man.jpg`) and run `node scripts/my-photos.cjs`. Online Marvel rooms need migration `0019_marvel_rooms.sql`.
+
+In car, bike and Marvel rooms the host chooses the amount each manager gets (₹130 Cr unless changed) and how many managers can join (2 to 15). Limiting managers online needs migration `0020_manager_limit.sql`.
 
 ## Multiplayer features
 

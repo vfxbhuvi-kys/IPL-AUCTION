@@ -1,6 +1,6 @@
 import { useRef, useState, type FormEvent } from 'react';
 import { awards, GARAGE_SIZE, TEAM_SIZE, type Scored } from '../awards';
-import { BID_SECONDS, jumpBid, JUMPS, nextBid, playerById, RESULT_SECONDS } from '../auction';
+import { BID_SECONDS, jumpBid, JUMPS, lotCount, nextBid, playerById, RESULT_SECONDS } from '../auction';
 import type { LotPlayer, Member, RoomData } from '../types';
 import { Confetti, Gavel } from './Effects';
 import { Paddle, teamStyle } from './Paddle';
@@ -14,6 +14,7 @@ import { MyTeam, Rivals } from './Teams';
 
 import { cr, tagOf, teamOf, total, who } from '../format';
 import { heroById } from '../heroes';
+import { MAX_MANAGERS } from '../settings';
 import { isCards, noun, side, teamsFor, vehicleById } from '../vehicles';
 
 type Props = {
@@ -39,7 +40,7 @@ export function Room(props: Props) {
       <div className="room-bar">
         <div className="room-title">
           <h1>{room.name}</h1>
-          <p>{members.length} of 15 managers. {room.host_user_id === userId ? 'You are the host.' : ''}</p>
+          <p>{members.length} of {room.max_managers ?? MAX_MANAGERS} managers. {room.host_user_id === userId ? 'You are the host.' : ''}</p>
         </div>
         {!props.local && (
           <button className="ticket" onClick={onCopy}>
@@ -143,7 +144,7 @@ function AddManager({ data, onAdd }: { data: RoomData; onAdd: (name: string, tea
   const [picked, setPicked] = useState('');
   const open = teamsFor(data.room.kind).filter((f) => !data.members.some((m) => m.franchise_code === f.short));
   const team = open.find((f) => f.short === picked) ?? open[0];
-  if (!team) return null;
+  if (!team || data.members.length >= (data.room.max_managers ?? MAX_MANAGERS)) return null;
   const submit = (event: FormEvent) => {
     event.preventDefault();
     if (!name.trim()) return;
@@ -232,7 +233,7 @@ function Lot({ player, data, userId, msLeft, busy, onBid, onUnsold, local }: Pro
   return (
     <article className="lot">
       <header>
-        <span>Lot {player.player_order} of {players.filter((p) => p.player_order > 0).length}</span>
+        <span>Lot {player.player_order} of {lotCount(players)}</span>
         <span>{player.role}{!hero && `, ${player.country}`}{player.is_overseas && ' (overseas)'}</span>
       </header>
 
@@ -431,7 +432,7 @@ function Finished({ data }: Props) {
   return (
     <article className="lot result">
       <h2>That’s the auction</h2>
-      <p>{sold.length} {noun(kind)}s sold for {cr(total(sold))}.</p>
+      <p>{sold.length} {noun(kind)}{sold.length === 1 ? '' : 's'} sold for {cr(total(sold))}.</p>
       <Awards data={data} />
       <button className="primary" onClick={exportCsv}>Download results (CSV)</button>
     </article>

@@ -77,6 +77,12 @@ const build = (side: Side, rows: Row[]) => rows.map(([name, power, strength, spe
   base: price(strength + speed + intelligence + fighting),
 }));
 
-export const heroes: Hero[] = [...build('Hero', HEROES), ...build('Anti-hero', ANTI_HEROES), ...build('Villain', VILLAINS)];
-export const heroById = new Map(heroes.map((h) => [h.id, h]));
+// Characters from the comics, Sony or older films who have not been in the MCU. They are not drawn,
+// but rooms created earlier can still show and score them.
+const NOT_MCU = new Set(['Storm', 'Rogue', 'Iceman', 'Colossus', 'Kitty Pryde', 'Psylocke', 'Cable', 'Jubilee', 'Nova',
+  'Venom', 'Ghost Rider', 'Black Cat', 'Morbius', 'Emma Frost', 'Kraven', 'Carnage', 'Apocalypse']);
+
+const everyone: Hero[] = [...build('Hero', HEROES), ...build('Anti-hero', ANTI_HEROES), ...build('Villain', VILLAINS)];
+export const heroes = everyone.filter((h) => !NOT_MCU.has(h.name));
+export const heroById = new Map(everyone.map((h) => [h.id, h]));
 export const heroScore = (h: Hero) => h.strength + h.speed + h.intelligence + h.fighting;

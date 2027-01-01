@@ -9,6 +9,7 @@ import { useAuth } from './useAuth';
 import { useConnection } from './useConnection';
 import { useLocalRoom } from './useLocalRoom';
 import { useRoom } from './useRoom';
+import { MAX_MANAGERS } from './settings';
 
 /** The room code from an invite link such as /?room=K7P2. */
 const invited = () => (new URLSearchParams(window.location.search).get('room') ?? '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 12);
@@ -83,7 +84,8 @@ export default function App() {
     localStorage.setItem('auction-team', entry.team);
     if (!connected) {
       if (entry.mode === 'join') throw new Error('Joining with a code needs internet.');
-      phone.create(newLocalGame(entry.roomName, entry.name, entry.team, pool(entry), entry.retain ? entry.poolSize : null, entry.kind));
+      phone.create(newLocalGame(entry.roomName, entry.name, entry.team, pool(entry), entry.retain ? entry.poolSize : null, entry.kind,
+        { purse: entry.purse, maxManagers: entry.maxManagers }));
       openLocal();
       return;
     }
@@ -94,9 +96,16 @@ export default function App() {
         return { ...p, id: String(p.id), retainedBy: entry.retain ? keptBy(player as Extract<PoolEntry, { how: string }>) : null };
       });
       const created = await call<{ invite_code: string; room_id: string }>('create_auction_room', {
-        p_name: entry.roomName, p_display_name: entry.name, p_players: players, p_purse: 130, p_squad_limit: 25, p_overseas_limit: 8,
+        p_name: entry.roomName, p_display_name: entry.name, p_players: players, p_purse: entry.purse, p_squad_limit: 25, p_overseas_limit: 8,
       });
       if (entry.kind !== 'cricket') await call('set_room_kind', { p_room_id: created.room_id, p_kind: entry.kind });
+      if (entry.maxManagers < MAX_MANAGERS) {
+        try { await call('set_room_limit', { p_room_id: created.room_id, p_max: entry.maxManagers }); }
+        catch {
+          await call('close_auction_room', { p_room_id: created.room_id });
+          throw new Error('The database cannot limit managers yet. Run migration 0020, or choose 15 managers.');
+        }
+      }
       if (entry.listed) await call('set_room_listed', { p_room_id: created.room_id, p_listed: true });
       if (entry.retain) await call('set_room_retention', { p_room_id: created.room_id, p_pool_size: entry.poolSize });
       code = created.invite_code;

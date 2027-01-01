@@ -4,11 +4,12 @@ import { supabase } from '../supabase';
 import { heroes } from '../heroes';
 import { isCards, noun, side, teamsFor, vehicles, type Kind } from '../vehicles';
 import type { Credentials } from '../useAuth';
+import { DEFAULT_PURSE, MAX_MANAGERS, MIN_PURSE, roomSettings, TOP_PURSE } from '../settings';
 import { DemoAuction } from './Effects';
 import { OpenRooms } from './OpenRooms';
 import { Paddle, teamStyle } from './Paddle';
 
-export type Entry = { mode: 'create' | 'join'; kind: Kind; name: string; team: string; roomName: string; code: string; poolSize: number; retain: boolean; listed: boolean };
+export type Entry = { mode: 'create' | 'join'; kind: Kind; name: string; team: string; roomName: string; code: string; poolSize: number; retain: boolean; listed: boolean; purse: number; maxManagers: number };
 
 type Props = {
   signedIn: boolean; offline: boolean; onResume?: () => void; accountName: string; busy: boolean; lastCode: string;
@@ -26,6 +27,8 @@ export function Home({ signedIn, offline, onResume, accountName, busy, lastCode,
   const [joinKind, setJoinKind] = useState<Kind>('cricket');
   const [retain, setRetain] = useState(true);
   const [listed, setListed] = useState(true);
+  const [amount, setAmount] = useState(String(DEFAULT_PURSE));
+  const [managers, setManagers] = useState(MAX_MANAGERS);
   useEffect(() => { setName((current) => current || accountName); }, [accountName]);
   // A joiner sees the teams or garages of the room whose code they typed.
   useEffect(() => {
@@ -42,18 +45,19 @@ export function Home({ signedIn, offline, onResume, accountName, busy, lastCode,
   const poolSize = sizeChoice === 0 ? count : sizeChoice;
   const teams = teamsFor(kind);
   const chosen = teams.find((f) => f.short === team) ?? teams[0];
+  const { purse, maxManagers } = roomSettings(kind, amount, managers);
   const ready = (offline ? mode === 'create' : signedIn) && !busy && name.trim() && (mode === 'create' || code.length >= 4);
 
   const submit = (event: FormEvent) => {
     event.preventDefault();
-    if (ready) onSubmit({ mode, kind, name: name.trim(), team: chosen.short, roomName, code, poolSize, retain: retain && !cards, listed });
+    if (ready) onSubmit({ mode, kind, name: name.trim(), team: chosen.short, roomName, code, poolSize, retain: retain && !cards, listed, purse, maxManagers });
   };
 
   return (
     <div className="home">
       <section className="pitch">
         <h1>Raise your paddle. Build your {side(kind)}.</h1>
-        <p>A private cricket, car, bike or Marvel auction for up to 15 friends, each on their own phone or laptop. {count} {kind === 'marvel' ? 'Marvel characters' : cards ? `${noun(kind)}s with photos` : 'real IPL players'}, ₹130 Cr a purse, 7 seconds to answer every bid.</p>
+        <p>A private cricket, car, bike or Marvel auction for up to {MAX_MANAGERS} friends, each on their own phone or laptop. {count} {kind === 'marvel' ? 'Marvel characters' : cards ? `${noun(kind)}s with photos` : 'real IPL players'}, ₹{mode === 'create' ? purse : DEFAULT_PURSE} Cr a purse, 7 seconds to answer every bid.</p>
         {!cards && <DemoAuction />}
       </section>
 
@@ -97,6 +101,17 @@ export function Home({ signedIn, offline, onResume, accountName, busy, lastCode,
                 </select>
               </label>
               <p className="hint">{many} and their order are shuffled for every game.</p>
+              {cards && <>
+                <label>Amount for each manager (₹ Cr)
+                  <input type="number" inputMode="decimal" min={MIN_PURSE} max={TOP_PURSE} step="any" value={amount}
+                    onChange={(e) => setAmount(e.target.value)} onBlur={() => setAmount(String(purse))} />
+                </label>
+                <label>Number of managers
+                  <select value={managers} onChange={(e) => setManagers(Number(e.target.value))}>
+                    {Array.from({ length: MAX_MANAGERS - 1 }, (_, i) => i + 2).map((n) => <option key={n} value={n}>{n} managers</option>)}
+                  </select>
+                </label>
+              </>}
               <label className="check">
                 <input type="checkbox" checked={listed} onChange={(e) => setListed(e.target.checked)} />
                 <span>Show this auction on the home page<small>Anyone with an account can see it, with your name, and join. Untick to keep it to your invite code.</small></span>
