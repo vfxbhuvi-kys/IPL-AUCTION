@@ -29,6 +29,9 @@ type Props = {
   local?: { onAddManager: (name: string, team: string) => void };
 };
 
+/** The Discord server where managers talk during an auction. */
+const VOICE_CHAT = 'https://discord.gg/WzGqG8w8T';
+
 export function Room(props: Props) {
   const { data, userId, onCopy, onExit } = props;
   const { room, members } = data;
@@ -56,6 +59,9 @@ export function Room(props: Props) {
           <button className="control" disabled={props.busy} onClick={() => {
             if (window.confirm(`End the auction now and show the final results? A ${noun(room.kind)} with a bid goes to the top bidder. This cannot be undone.`)) props.onEnd();
           }}>End auction</button>
+        )}
+        {room.status !== 'lobby' && !props.local && (
+          <a className="control discord" target="_blank" rel="noreferrer" href={VOICE_CHAT} aria-label="Join voice chat on Discord">🎙️<span className="wide"> Voice chat</span></a>
         )}
         <button className="control" onClick={sound.toggle} aria-pressed={!sound.muted} aria-label={sound.muted ? 'Sound off' : 'Sound on'}>{sound.muted ? '🔇' : '🔊'}<span className="wide"> {sound.muted ? 'Sound off' : 'Sound on'}</span></button>
         <button className="quiet" onClick={onExit} title={props.local ? 'The auction is saved on this phone.' : 'Your seat is kept. Rejoin with the same code.'}>Exit<span className="wide"> to home</span></button>
@@ -95,6 +101,7 @@ function Lobby({ data, userId, busy, onStart, onRetain, onTeam, local }: Props) 
         href={`https://wa.me/?text=${encodeURIComponent(`Join my ${room.kind ?? 'cricket'} auction "${room.name}". Room code: ${room.invite_code}\n${window.location.origin}/?room=${room.invite_code}`)}`}>
         Invite on WhatsApp
       </a>}
+      {!local && <a className="discord" target="_blank" rel="noreferrer" href={VOICE_CHAT}>Join voice chat on Discord</a>}
       {me && myTeam && (
         <div className="my-banner" style={teamStyle(myTeam)}>
           <Paddle team={myTeam} />

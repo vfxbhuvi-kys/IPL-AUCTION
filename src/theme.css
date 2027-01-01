@@ -172,3 +172,13 @@ input, select { background: #f7f8fc; }
 .my-banner .paddle-face, .retain-open .paddle-face { display: grid; }
 /* Keep the drawn card clear of the tier and price tabs. */
 .tcard .portrait > svg { padding: 24px 0 34px; }
+
+/* Voice chat */
+.discord { background: #5865f2; color: #fff; padding: 12px 22px; border-radius: 10px; font-weight: 700; text-decoration: none; }
+.room-bar .control.discord { background: #5865f2; padding: 9px 14px; }
+@media (max-width: 600px) { .room-bar .control.discord { display: grid; place-items: center; padding: 4px 12px; } }
+
+/* The retention room sits on a pale sheet, so its text is dark; the footer bar stays dark. */
+.sheet-over { color: var(--ink); background: #f2f4f9; }
+.sheet-over footer { color: #fff; }
+.sheet-over footer .primary, .sheet-over footer .primary:hover:enabled { background: #fff; color: var(--ink); }
