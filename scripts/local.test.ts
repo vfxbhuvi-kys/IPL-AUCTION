@@ -12,6 +12,7 @@ import { heroById, heroes } from '../src/heroes';
 import { roomSettings } from '../src/settings';
 import { needsPlayers } from '../src/sync';
 import { lotCount } from '../src/auction';
+import { tier } from '../src/tier';
 import { teamOf, who } from '../src/format';
 
 const player = (id: number, extra: Partial<Player> = {}): Player => ({
@@ -366,4 +367,8 @@ test('only MCU characters are drawn, while older rooms still know the rest', () 
   for (const name of ['Storm', 'Rogue', 'Venom', 'Morbius', 'Carnage', 'Apocalypse']) assert.ok(!names.has(name), name);
   assert.equal(heroes.length, 85);
   assert.equal(heroById.get('hero-storm')?.name, 'Storm');
+});
+
+test('a card is ranked by its opening price', () => {
+  assert.deepEqual([7, 5, 2, 1.5, 1, 0.75, 0.3].map(tier), ['Legendary', 'Legendary', 'Rare', 'Uncommon', 'Uncommon', 'Common', 'Common']);
 });

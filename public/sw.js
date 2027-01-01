@@ -1,5 +1,5 @@
 // Keeps a copy of the site on the phone so it opens with no internet.
-const CACHE = 'auction-arena-v2';
+const CACHE = 'auction-arena-v3';
 
 self.addEventListener('install', (event) => {
   event.waitUntil((async () => {

@@ -1,6 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
-  <rect width="512" height="512" fill="#2633b4"/>
-  <circle cx="256" cy="200" r="120" fill="#ffd23f"/>
-  <rect x="232" y="300" width="48" height="140" rx="20" fill="#c99a5b"/>
-  <text x="256" y="232" text-anchor="middle" font-family="sans-serif" font-size="96" font-weight="800" fill="#15183a">AA</text>
+  <rect width="512" height="512" fill="#fff"/>
+  <g transform="translate(64 64) scale(6)" color="#000">
+    <g transform="rotate(45 38 22)" fill="none" stroke="#000" stroke-width="4" stroke-linejoin="round">
+      <rect x="29" y="11" width="18" height="22" fill="#000" stroke="none"/><rect x="20" y="8" width="10" height="28" rx="4"/><rect x="46" y="8" width="10" height="28" rx="4"/>
+    </g>
+    <path d="M26 28l5 5-14 17c-2 2.5-5.5 2.5-7.5.5s-2-5.5.5-7.5z"/>
+    <path d="M36 53a4 4 0 0 1 4-4h14a4 4 0 0 1 4 4v2h2a2 2 0 0 1 0 4H34a2 2 0 0 1 0-4h2z"/>
+  </g>
 </svg>

@@ -10,6 +10,8 @@ The host picks what a room auctions. Cars and bikes (`src/vehicles.json`, built 
 
 In car, bike and Marvel rooms the host chooses the amount each manager gets (₹130 Cr unless changed) and how many managers can join (2 to 15). Limiting managers online needs migration `0020_manager_limit.sql`.
 
+The account named `bhuvanesh` is shown with an owner badge (migration `0021_owner.sql`).
+
 ## Multiplayer features
 
 - Private rooms with 4-character invite codes (letters and numbers).

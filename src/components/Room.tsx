@@ -2,6 +2,7 @@ import { useRef, useState, type FormEvent } from 'react';
 import { awards, GARAGE_SIZE, TEAM_SIZE, type Scored } from '../awards';
 import { BID_SECONDS, jumpBid, JUMPS, lotCount, nextBid, playerById, RESULT_SECONDS } from '../auction';
 import type { LotPlayer, Member, RoomData } from '../types';
+import { HostBadge, OwnerBadge } from './Brand';
 import { Confetti, Gavel } from './Effects';
 import { Paddle, teamStyle } from './Paddle';
 import { PlayerPhoto } from './PlayerPhoto';
@@ -12,6 +13,7 @@ import { useSounds } from '../useSounds';
 import { budgetWarning, SQUAD_TARGET } from '../budget';
 import { MyTeam, Rivals } from './Teams';
 
+import { tier } from '../tier';
 import { cr, tagOf, teamOf, total, who } from '../format';
 import { heroById } from '../heroes';
 import { MAX_MANAGERS } from '../settings';
@@ -40,7 +42,7 @@ export function Room(props: Props) {
       <div className="room-bar">
         <div className="room-title">
           <h1>{room.name}</h1>
-          <p>{members.length} of {room.max_managers ?? MAX_MANAGERS} managers. {room.host_user_id === userId ? 'You are the host.' : ''}</p>
+          <p>{members.length} of {room.max_managers ?? MAX_MANAGERS} managers. {isHost && <HostBadge />}</p>
         </div>
         {!props.local && (
           <button className="ticket" onClick={onCopy}>
@@ -105,6 +107,8 @@ function Lobby({ data, userId, busy, onStart, onRetain, onTeam, local }: Props) 
           const seat = <>
             <Paddle team={teamOf(member, room.kind) ?? f} size="large" />
             <b>{member ? member.display_name : me ? 'Free' : 'Open'}</b>
+            {member?.user_id === room.host_user_id && <HostBadge />}
+            <OwnerBadge userId={member?.user_id} />
             <small>{member && room.kind === 'marvel' ? '' : f.name}</small>
           </>;
           return (
@@ -197,6 +201,8 @@ function Floor(props: Props) {
   );
 }
 
+const BADGE = { cricket: '🏏', car: '🚗', bike: '🏍️', marvel: '⚡' };
+
 function Lot({ player, data, userId, msLeft, busy, onBid, onUnsold, local }: Props & { player: LotPlayer }) {
   const { room, members, players, bids } = data;
   const lotBids = bids
@@ -238,7 +244,12 @@ function Lot({ player, data, userId, msLeft, busy, onBid, onUnsold, local }: Pro
       </header>
 
       <div className="showcase">
-        <PlayerPhoto player={player} />
+        <div className="tcard">
+          <PlayerPhoto player={player} />
+          <span className="tcard-tier">{tier(Number(player.base_price_cr))}</span>
+          <span className="tcard-badge" aria-hidden="true">{BADGE[room.kind ?? 'cricket']}</span>
+          <span className="tcard-price">{cr(player.base_price_cr)}</span>
+        </div>
         <div className="profile">
           <h2>{player.player_name}</h2>
           <p className="style-line">
@@ -378,6 +389,18 @@ function Awards({ data }: { data: RoomData }) {
   return (
     <section className="awards">
       <h3>Winner: {who(teams[0].member, kind)}</h3>
+      <div className="podium">
+        {[teams[1], teams[0], teams[2]].map((t) => {
+          const team = t && teamOf(t.member, kind);
+          return t && team && (
+            <div key={t.member.user_id} className={`place-${teams.indexOf(t) + 1}`} style={teamStyle(team)}>
+              <Paddle team={team} />
+              <strong>{t.points}</strong>
+              <span>{t.member.display_name}</span>
+            </div>
+          );
+        })}
+      </div>
       <p>Best {noun(kind)} of the auction: <b>{best.player.player_name}</b>, {best.points} points ({marvel ? owner?.display_name : tagOf(owner, kind)}).</p>
       <ol>
         {teams.map((t) => {

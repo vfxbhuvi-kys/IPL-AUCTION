@@ -1,7 +1,10 @@
 import { useCallback, useEffect, useState } from 'react';
 import { drawPool, keptBy, withReserves } from './auction';
 import { asEntry, drawVehicles, isCards, noun, type PoolEntry } from './vehicles';
+import { Logo, OwnerBadge, OwnerContext } from './components/Brand';
+import { useOwnerId } from './useOwnerId';
 import { Home, type Entry } from './components/Home';
+import { Splash } from './components/Intro';
 import { Room } from './components/Room';
 import { addManager, bid, changeTeam, closeLot, endAuction, LOCAL_ID, newLocalGame, pickNext, removeManager, setPaused, setRetained, start } from './local';
 import { supabase } from './supabase';
@@ -24,6 +27,17 @@ export default function App() {
     localStorage.removeItem('auction-room-id');
     window.history.replaceState(null, '', window.location.pathname);
   }, []);
+  // The logo screen, once each time the site is opened.
+  const [splash, setSplash] = useState(() => !sessionStorage.getItem('auction-splash'));
+  useEffect(() => {
+    if (!splash) return;
+    const timer = window.setTimeout(() => {
+      sessionStorage.setItem('auction-splash', '1');
+      setSplash(false);
+    }, 1400);
+    return () => window.clearTimeout(timer);
+  }, [splash]);
+  const owner = useOwnerId(userId);
   const [busy, setBusy] = useState(false);
   const [notice, setNotice] = useState('');
 
@@ -140,10 +154,13 @@ export default function App() {
   };
 
   return (
+    <OwnerContext.Provider value={owner}>
     <div className="shell">
+      {splash && <Splash />}
       <header className="masthead">
-        <span className="brand">Auction Arena</span>
+        <span className="brand"><Logo />Auction Arena</span>
         <span className="account">
+          <OwnerBadge userId={userId} />
           {local || (!connected && !data)
             ? <span className="sync" role="status">{connected ? 'On this phone' : 'No internet: this phone only'}</span>
             : data && <span className={`sync ${online ? 'on' : ''}`} role="status">{online ? 'Live' : 'Reconnecting'}</span>}
@@ -192,5 +209,6 @@ export default function App() {
       {notice && <div className="notice" role="alert">{notice}<button onClick={() => setNotice('')} aria-label="Dismiss">×</button></div>}
       <footer>A fan-made game, not affiliated with the IPL, BCCI, any franchise or Marvel. Player data from <a href="https://iplt20players.com/data">iplt20players.com</a> (CC BY 4.0) and <a href="https://cricsheet.org">Cricsheet</a>.</footer>
     </div>
+    </OwnerContext.Provider>
   );
 }

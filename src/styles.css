@@ -1,5 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&display=swap');
-
 /* Cobalt auction backdrop, white catalogue sheets, ball-leather red, rope yellow. */
 :root {
   --floor: #2633b4; --floor-deep: #1b2484; --sheet: #fff; --ink: #15183a; --muted: #5a5e7e;
@@ -186,14 +184,6 @@ select { width: 100%; padding: 12px 14px; border: 2px solid var(--line); border-
 @keyframes stamp { from { transform: rotate(-7deg) scale(2.2); opacity: 0; } }
 
 /* Motion: everything here is something that happens in an auction room. */
-.demo { margin-top: 40px; display: grid; gap: 18px; justify-items: center; }
-.demo-board { position: relative; display: grid; justify-items: center; align-content: center; gap: 4px; min-height: 132px; font-weight: 700; }
-.demo-price { font-size: 54px; font-weight: 800; font-stretch: 80%; line-height: 1; font-variant-numeric: tabular-nums; animation: raise .3s ease-out; }
-.demo .stamp { font-size: 28px; color: var(--rope); border-width: 4px; }
-.demo .gavel { position: absolute; left: calc(100% + 8px); top: 20px; }
-.demo-paddles { display: flex; gap: 14px; align-items: flex-end; padding-top: 30px; }
-.demo-paddles > span { transition: transform .4s cubic-bezier(.3, 1.6, .5, 1); }
-.demo-paddles > span.up { transform: translateY(-28px) rotate(-10deg); }
 
 .pitch h1 { animation: drop .6s cubic-bezier(.2, 1.3, .4, 1) both; }
 .rack-slot .paddle { animation: pop .45s cubic-bezier(.3, 1.6, .5, 1) backwards; }
@@ -256,8 +246,6 @@ select { width: 100%; padding: 12px 14px; border: 2px solid var(--line); border-
   .bidding { grid-template-columns: minmax(0, 1fr) 80px; gap: 10px; }
   .clock { width: 80px; height: 80px; }
   .clock b { font-size: 32px; }
-  .demo .gavel { display: none; }
-  .demo-paddles { gap: 6px; zoom: .75; }
   .raised { display: none; }
   .room-bar h1 { font-size: 32px; }
   .floor { grid-template-columns: minmax(0, 1fr); }
@@ -352,7 +340,6 @@ select { width: 100%; padding: 12px 14px; border: 2px solid var(--line); border-
   /* Home */
   .pitch h1 { font-size: 38px; }
   .pitch p { margin-top: 8px; font-size: 15px; }
-  .demo { display: none; }
   .home { gap: 16px; }
   .sheet { padding: 18px 14px; gap: 14px; }
 

@@ -11,6 +11,8 @@
     "test": "esbuild scripts/local.test.ts --bundle --platform=node --format=esm --log-level=warning --outfile=node_modules/.tmp/local.test.mjs && node node_modules/.tmp/local.test.mjs"
   },
   "dependencies": {
+    "@fontsource/big-shoulders-display": "^6.0.2",
+    "@fontsource/figtree": "^6.0.1",
     "@supabase/supabase-js": "^2.89.0",
     "react": "^18.3.1",
     "react-dom": "^18.3.1"
