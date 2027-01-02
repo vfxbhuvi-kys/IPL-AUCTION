@@ -9,7 +9,7 @@ import { cr } from '../src/format';
 import { budgetWarning } from '../src/budget';
 import { coalesce } from '../src/coalesce';
 import { asEntry, drawVehicles, garages, teamsFor, vehicles } from '../src/vehicles';
-import { heroById, heroes } from '../src/heroes';
+import { heroById, heroes, heroScore } from '../src/heroes';
 import { roomSettings } from '../src/settings';
 import { needsPlayers } from '../src/sync';
 import { keptBy, lotCount } from '../src/auction';
@@ -387,8 +387,9 @@ test('on one phone the purse can be spent to the last paisa and no further', () 
 });
 
 test('the database price list matches every player', () => {
-  const sql = readFileSync(`supabase/migrations/${readdirSync('supabase/migrations').filter((f) => f.endsWith('retention_prices.sql')).sort().pop()}`, 'utf8');
-  const listed = [...sql.matchAll(/\('(\d+)','(\w+)',([\d.]+)\)/g)].map(([, id, team, price]) => `${id} ${team} ${Number(price)}`);
+  // Every migration in order, so a later price update wins.
+  const sql = readdirSync('supabase/migrations').sort().map((f) => readFileSync(`supabase/migrations/${f}`, 'utf8')).join('\n');
+  const listed = [...new Map([...sql.matchAll(/\('(\d+)','(\w+)',([\d.]+)\)/g)].map(([, id, team, price]) => [id, `${id} ${team} ${Number(price)}`])).values()];
   const expected = allPlayers.map((p) => `${p.id} ${p.actualTeam} ${p.actualSoldPrice}`);
   assert.deepEqual(listed.sort(), expected.sort());
 });
@@ -471,4 +472,10 @@ test('removing a manager also removes the offers about their players', () => {
   const { g, a, b } = midway();
   const offered = offerTrade(g, a, 'lot-1', 'lot-2', 0);
   assert.deepEqual(removeManager(offered, b, 24100).trades, []);
+});
+
+test('top Marvel characters open at 1 crore and the rest in lakhs', () => {
+  assert.deepEqual([...new Set(heroes.map((h) => h.base))].sort(), [0.2, 0.5, 1]);
+  for (const h of heroes) assert.equal(h.base, heroScore(h) >= 320 ? 1 : heroScore(h) >= 280 ? 0.5 : 0.2, h.name);
+  assert.deepEqual([1, 0.5, 0.2].map((price) => tier(price, 'marvel')), ['Legendary', 'Rare', 'Common']);
 });

@@ -70,7 +70,8 @@ const VILLAINS: Row[] = [
 ];
 
 const slug = (name: string) => name.toLowerCase().replace(/[^a-z0-9]+/g, '-');
-const price = (total: number) => (total >= 330 ? 2 : total >= 305 ? 1.5 : total >= 280 ? 1 : total >= 255 ? 0.75 : 0.5);
+/** The best open at 1 crore; middle and lower ranked characters open in lakhs. */
+const price = (total: number) => (total >= 320 ? 1 : total >= 280 ? 0.5 : 0.2);
 
 const build = (side: Side, rows: Row[]) => rows.map(([name, power, strength, speed, intelligence, fighting]): Hero => ({
   id: `hero-${slug(name)}`, kind: 'marvel', name, side, power, strength, speed, intelligence, fighting,

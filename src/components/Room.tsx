@@ -258,7 +258,7 @@ function Lot({ player, data, userId, msLeft, busy, onBid, onUnsold, local }: Pro
       <div className="showcase">
         <div className="tcard">
           <PlayerPhoto player={player} />
-          <span className="tcard-tier">{tier(Number(player.base_price_cr))}</span>
+          <span className="tcard-tier">{tier(Number(player.base_price_cr), room.kind)}</span>
           <span className="tcard-badge" aria-hidden="true">{BADGE[room.kind ?? 'cricket']}</span>
           <span className="tcard-price">{cr(player.base_price_cr)}</span>
         </div>
