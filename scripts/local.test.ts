@@ -366,7 +366,7 @@ test('only MCU characters are drawn, while older rooms still know the rest', () 
   const names = new Set(heroes.map((h) => h.name));
   assert.ok(names.has('Iron Man') && names.has('Jean Grey') && names.has('Deadpool'));
   for (const name of ['Storm', 'Rogue', 'Venom', 'Morbius', 'Carnage', 'Apocalypse']) assert.ok(!names.has(name), name);
-  assert.equal(heroes.length, 85);
+  assert.equal(heroes.length, 125);
   assert.equal(heroById.get('hero-storm')?.name, 'Storm');
 });
 
