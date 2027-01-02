@@ -180,6 +180,7 @@ export default function App() {
             onClose={() => { phone.close(); forgetRoom(); }} onCopy={() => {}} onExit={exit} reactions={[]} onReact={() => {}}
             onPause={(paused) => phone.change((game, now) => setPaused(game, paused, now))}
             onStart={() => phone.change(start)}
+            onLock={() => {}}
             onEnd={() => phone.change(endAuction)}
             onPickNext={(playerId) => phone.change((game) => pickNext(game, playerId))}
             onKick={(memberId) => phone.change((game, now) => removeManager(game, memberId, now))}
@@ -193,6 +194,7 @@ export default function App() {
           <Room data={data} userId={userId} msLeft={msLeft} msToNext={msToNext} busy={busy} onClose={closeRoom} onCopy={copy} onExit={exit}
             reactions={reactions} onReact={react} onPause={(paused) => act('set_auction_paused', { p_paused: paused })}
             onStart={() => act('start_auction')}
+            onLock={(locked) => act('set_room_locked', { p_locked: locked })}
             onEnd={() => act('end_auction')}
             onPickNext={(playerId) => act('pick_next_player', { p_player_id: playerId })}
             onKick={(memberId) => act('kick_manager', { p_user_id: memberId })}

@@ -160,3 +160,16 @@ do $$ begin
 end $$;
 select refused($q$select create_auction_room('flood','H','[{"id":"a","name":"A","base":1}]')$q$, 'Too many rooms');
 \echo ALL LOCKDOWN CHECKS PASSED
+
+-- The host can stop new managers coming in. People already in the room can still rejoin.
+\echo locking
+insert into auth.users(id,email) values ('00000000-0000-0000-0000-000000000006','u6@x'),('00000000-0000-0000-0000-000000000007','u7@x'),('00000000-0000-0000-0000-000000000008','u8@x');
+select be(6); select create_auction_room('door','Host','[{"id":"a","name":"A","base":1},{"id":"b","name":"B","base":1}]')->>'room_id' as d \gset
+select invite_code as dc from auction_rooms where id=:'d' \gset
+select join_auction_room(:'dc','Host','CSK'); select be(7); select join_auction_room(:'dc','Seven','MI');
+select refused(format('select set_room_locked(%L,true)', :'d'), 'Only the host');
+select be(6); select start_auction(:'d'); select set_room_locked(:'d',true);
+select be(8); select refused(format('select join_auction_room(%L,''Eight'',''RCB'')', :'dc'), 'not letting new managers');
+select be(7); select join_auction_room(:'dc','Seven','MI');
+select be(6); select set_room_locked(:'d',false); select be(8); select join_auction_room(:'dc','Eight','RCB');
+\echo ALL LOCKING CHECKS PASSED
