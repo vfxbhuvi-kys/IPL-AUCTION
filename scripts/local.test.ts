@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { readdirSync, readFileSync } from 'node:fs';
 import { allPlayers, drawPool, franchises, type Player } from '../src/auction';
-import { addManager, answerTrade, bid, changeTeam, offerTrade, endAuction, newLocalGame, pickNext, removeManager, reopen, setPaused, setRetained, start, tick } from '../src/local';
+import { setTeamName, addManager, answerTrade, bid, changeTeam, offerTrade, endAuction, newLocalGame, pickNext, removeManager, reopen, setPaused, setRetained, start, tick } from '../src/local';
 import { awards } from '../src/awards';
 import { cr } from '../src/format';
 import { budgetWarning } from '../src/budget';
