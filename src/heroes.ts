@@ -59,6 +59,13 @@ const HEROES: Row[] = [
   ['Druig', 'Mind control', 45, 50, 90, 60], ['Sprite', 'Illusions', 30, 55, 82, 45],
   ['Ayo', 'Dora Milaje', 45, 65, 75, 94], ['Khonshu', 'Moon god', 90, 80, 92, 70],
   ['Wonder Man', 'Ionic power', 88, 72, 55, 62],
+  ['Isaiah Bradley', 'Super soldier', 72, 62, 70, 90], ['Mobius', 'Time agent', 35, 45, 94, 82],
+  ['Hunter B-15', 'Time baton', 55, 65, 75, 88], ['Eitri', 'Weapon forge', 85, 40, 95, 55],
+  ['Fandral', 'Asgardian sword', 72, 70, 65, 90], ['Volstagg', 'Asgardian axe', 88, 45, 55, 82],
+  ['Hogun', 'Asgardian mace', 74, 65, 70, 92], ['Ramonda', 'Queen of Wakanda', 35, 45, 95, 65],
+  ['T’Chaka', 'Panther habit', 70, 65, 85, 88], ['Layla El-Faouly', 'Scarlet Scarab', 70, 72, 82, 78],
+  ['Dane Whitman', 'Ebony Blade', 72, 62, 85, 78], ['Mar-Vell', 'Light-speed tech', 72, 75, 98, 65],
+  ['Jimmy Woo', 'Card tricks', 28, 45, 75, 70],
 ];
 
 const ANTI_HEROES: Row[] = [
@@ -71,6 +78,8 @@ const ANTI_HEROES: Row[] = [
   ['US Agent', 'Super soldier', 74, 65, 55, 90], ['Ghost', 'Phasing', 55, 70, 75, 85],
   ['Agatha Harkness', 'Witchcraft', 72, 55, 95, 65], ['Sylvie', 'Enchantment', 68, 70, 88, 84],
   ['Attuma', 'Talokan warrior', 85, 65, 60, 92], ['Skaar', 'Gamma blood', 90, 60, 45, 60], ['Titania', 'Super strength', 86, 55, 40, 58],
+  ['Red Hulk', 'Gamma rage', 100, 62, 82, 78], ['Yon-Rogg', 'Kree training', 70, 70, 80, 94],
+  ['Ravonna Renslayer', 'Time judge', 45, 55, 92, 78], ['W’Kabi', 'War rhino', 60, 55, 68, 86],
 ];
 
 const VILLAINS: Row[] = [
@@ -100,6 +109,10 @@ const VILLAINS: Row[] = [
   ['Cull Obsidian', 'Giant brute', 94, 45, 35, 80], ['Arthur Harrow', 'Judging staff', 50, 45, 88, 65],
   ['Ayesha', 'Golden rule', 45, 50, 85, 40], ['Korath', 'Cyber hunter', 62, 55, 68, 78],
   ['Dar-Benn', 'Quantum band', 82, 70, 70, 80],
+  ['Bullseye', 'Never misses', 45, 68, 78, 98], ['Leader', 'Gamma mind', 55, 40, 100, 62],
+  ['Shocker', 'Vibration gauntlet', 78, 55, 60, 72], ['Scorpion', 'Armed tail', 80, 62, 45, 82],
+  ['Batroc', 'Savate kicks', 50, 70, 65, 90], ['Skurge', 'Executioner', 82, 55, 45, 84],
+  ['Kurse', 'Cursed strength', 99, 55, 35, 85], ['He Who Remains', 'Master of time', 30, 90, 100, 60],
 ];
 
 const slug = (name: string) => name.toLowerCase().replace(/[^a-z0-9]+/g, '-');

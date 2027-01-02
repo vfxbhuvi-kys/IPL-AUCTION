@@ -201,7 +201,7 @@ details.trades form, details.trades ul { margin-top: 12px; }
 .partners { background: #fff; border-radius: 30px; padding: 30px 0; text-align: center; box-shadow: 0 18px 44px #0a2a6b1f; overflow: hidden; }
 .partners h2 { font-size: clamp(32px, 4vw, 48px); margin-bottom: 20px; }
 .strip { display: flex; width: max-content; animation: slide-strip 22s linear infinite; }
-.strip:hover { animation-play-state: paused; }
+@media (hover: hover) { .strip:hover { animation-play-state: paused; } }
 .strip ul { display: flex; gap: 16px; padding-right: 16px; }
 .strip li { display: grid; place-items: center; width: 220px; height: 130px; padding: 10px; border-radius: 16px; background: var(--c); color: #fff; font: 900 30px/1 'Big Shoulders Display', sans-serif; }
 @keyframes slide-strip { to { transform: translateX(-50%); } }
