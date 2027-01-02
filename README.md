@@ -20,6 +20,8 @@ Browsers can only read the tables their own rooms are in; every change goes thro
 
 Marvel rooms start with ₹50 Cr and 7 characters per team (the host can change both). Up to 25 managers can join a Marvel room. Managers can name their team in the lobby. Anyone with the code can choose **Just watch**.
 
+Character photos (`src/hero-photos.json`) are cosplay pictures from Wikimedia Commons, each checked by hand and credited on the card.
+
 ## Multiplayer features
 
 - Private rooms with 4-character invite codes (letters and numbers).

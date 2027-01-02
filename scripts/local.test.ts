@@ -1,6 +1,7 @@
 // Run with: npm test
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
+import heroPhotos from '../src/hero-photos.json';
 import { readdirSync, readFileSync } from 'node:fs';
 import { allPlayers, drawPool, franchises, type Player } from '../src/auction';
 import { setTeamName, addManager, answerTrade, bid, changeTeam, offerTrade, endAuction, newLocalGame, pickNext, removeManager, reopen, setPaused, setRetained, start, tick } from '../src/local';
@@ -511,4 +512,15 @@ test('a Marvel room seats up to 25 managers, other rooms 15', () => {
   let g = newLocalGame('Test', 'M1', 'CSK', drawVehicles('marvel', 2).map(asEntry), null, 'marvel', { purse: 50, maxManagers: 25, squadLimit: 7 });
   for (const seat of teamsFor('marvel').slice(1)) g = addManager(g, seat.name, seat.short);
   assert.equal(g.members.length, 25);
+});
+
+test('every character photo belongs to a character and carries its free licence and credit', () => {
+  const photos = Object.entries(heroPhotos);
+  assert.ok(photos.length >= 20);
+  for (const [id, photo] of photos) {
+    assert.ok(heroById.has(id), id);
+    assert.match(photo.src, /^https:\/\/(thumb|upload)\.wikimedia\.org\//, id);
+    assert.match(photo.page, /^https:\/\/commons\.wikimedia\.org\//, id);
+    assert.ok(photo.author && /^(CC|Public)/.test(photo.licence), id);
+  }
 });
