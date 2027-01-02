@@ -56,7 +56,21 @@ select refused(format('select place_auction_bid(%L,%L,0.5)', :'room', lot(:'room
 
 -- Money cannot be made from nothing: a retention price below zero is refused.
 select be(1);
-select refused($q$select create_auction_room('cheat','Host','[{"id":"k","name":"K","base":1,"actualSoldPrice":-500,"actualTeam":"CSK","retainedBy":"CSK"}]')$q$, 'prices_not_negative');
+select refused($q$select create_auction_room('cheat','Host','[{"id":"k","name":"K","base":1,"actualSoldPrice":-500}]')$q$, 'prices_not_negative');
+-- A retention price or team sent by the browser is replaced with the one on record (Virat Kohli, id 20).
+select create_auction_room('cheap','Host','[{"id":"20","name":"Virat Kohli","base":2,"actualSoldPrice":0,"actualTeam":"CSK","retainedBy":"CSK"}]')->>'room_id' as cheap \gset
+do $$ begin
+ assert (select retained_by='RCB' and actual_sold_price_cr=21 from public.auction_players where source_player_id='20'), 'browser price was trusted';
+end $$;
+select refused($q$select create_auction_room('fake','Host','[{"id":"nobody","name":"N","base":1,"actualSoldPrice":1,"retainedBy":"CSK"}]')$q$, 'cannot be retained');
+
+-- One network can make 20 accounts an hour.
+do $$ begin
+ for i in 1..20 loop assert public.allow_signup('1.2.3.4'), 'refused too early'; end loop;
+ assert not public.allow_signup('1.2.3.4'), 'no limit';
+ assert public.allow_signup('5.6.7.8'), 'another network was refused';
+ assert not has_function_privilege('anon','public.allow_signup(text)','execute') and not has_function_privilege('authenticated','public.allow_signup(text)','execute'), 'browsers can call it';
+end $$;
 
 -- An account that bought players can be deleted, and its players go with it.
 delete from auth.users where id='00000000-0000-0000-0000-000000000002';

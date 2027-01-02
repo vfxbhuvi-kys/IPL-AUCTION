@@ -1,6 +1,7 @@
 // Run with: npm test
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
+import { readFileSync } from 'node:fs';
 import { allPlayers, drawPool, franchises, type Player } from '../src/auction';
 import { addManager, bid, changeTeam, endAuction, newLocalGame, pickNext, removeManager, reopen, setPaused, setRetained, start, tick } from '../src/local';
 import { awards } from '../src/awards';
@@ -383,4 +384,11 @@ test('on one phone the purse can be spent to the last paisa and no further', () 
   assert.equal(g.players.filter((p) => p.sold_to === a).reduce((sum, p) => sum + p.sold_price_cr!, 0), 5);
   g = tick(g, 24000);
   assert.throws(() => bid(g, a, g.room.current_player_id!, 2.05, 24100), /purse/);
+});
+
+test('the database price list matches the players that can be retained', () => {
+  const sql = readFileSync('supabase/migrations/0023_retention_prices.sql', 'utf8');
+  const listed = [...sql.matchAll(/\('(\d+)','(\w+)',([\d.]+)\)/g)].map(([, id, team, price]) => `${id} ${team} ${Number(price)}`);
+  const expected = allPlayers.filter((p) => p.how !== 'auction').map((p) => `${p.id} ${p.actualTeam} ${p.actualSoldPrice}`);
+  assert.deepEqual(listed.sort(), expected.sort());
 });

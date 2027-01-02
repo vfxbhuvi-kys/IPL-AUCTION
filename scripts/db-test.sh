@@ -7,7 +7,7 @@ dir=$(mktemp -d)
 cp -r "$root/supabase/migrations" "$root/supabase/tests" "$dir"
 cat > "$dir/stub.sql" <<'SQL'
 -- The parts of Supabase the migrations expect.
-create role anon; create role authenticated;
+create role anon; create role authenticated; create role service_role;
 create schema auth; create schema extensions; create extension pgcrypto schema extensions;
 create table auth.users(id uuid primary key, email text);
 create function auth.uid() returns uuid language sql stable as $$ select nullif(current_setting('test.uid',true),'')::uuid $$;

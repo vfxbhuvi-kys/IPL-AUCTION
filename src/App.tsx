@@ -129,6 +129,11 @@ export default function App() {
     });
     localStorage.setItem('auction-room-id', joined.room_id);
     setRoomId(joined.room_id);
+    if (entry.mode === 'join') {
+      // Rejoining keeps the team chosen the first time, so say so if another was picked.
+      const mine = await supabase!.from('room_members').select('franchise_code').eq('room_id', joined.room_id).eq('user_id', userId).maybeSingle();
+      if (mine.data?.franchise_code && mine.data.franchise_code !== entry.team) setNotice('You are already in this room, so you keep the team you joined with.');
+    }
   });
 
   const exit = () => {
