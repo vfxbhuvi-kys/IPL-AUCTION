@@ -12,6 +12,8 @@ In car, bike and Marvel rooms the host chooses the amount each manager gets (₹
 
 The account named `bhuvanesh` is shown with an owner badge (migration `0021_owner.sql`).
 
+From the start of a cricket or Marvel auction, managers can trade: one player for another, plus money if the offer includes it. Rooms untouched for 30 days are deleted when someone creates a new room. After refreshing `src/players.json`, run `node scripts/price-migration.cjs <next number>`.
+
 ## Multiplayer features
 
 - Private rooms with 4-character invite codes (letters and numbers).

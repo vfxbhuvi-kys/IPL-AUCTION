@@ -6,7 +6,7 @@ import { useOwnerId } from './useOwnerId';
 import { Home, type Entry } from './components/Home';
 import { Splash } from './components/Intro';
 import { Room } from './components/Room';
-import { addManager, bid, changeTeam, closeLot, endAuction, LOCAL_ID, newLocalGame, pickNext, removeManager, setPaused, setRetained, start } from './local';
+import { addManager, answerTrade, bid, offerTrade, changeTeam, closeLot, endAuction, LOCAL_ID, newLocalGame, pickNext, removeManager, setPaused, setRetained, start } from './local';
 import { supabase } from './supabase';
 import { useAuth } from './useAuth';
 import { useConnection } from './useConnection';
@@ -112,16 +112,16 @@ export default function App() {
       const created = await call<{ invite_code: string; room_id: string }>('create_auction_room', {
         p_name: entry.roomName, p_display_name: entry.name, p_players: players, p_purse: entry.purse, p_squad_limit: 25, p_overseas_limit: 8,
       });
-      if (entry.kind !== 'cricket') await call('set_room_kind', { p_room_id: created.room_id, p_kind: entry.kind });
-      if (entry.maxManagers < MAX_MANAGERS) {
-        try { await call('set_room_limit', { p_room_id: created.room_id, p_max: entry.maxManagers }); }
-        catch {
-          await call('close_auction_room', { p_room_id: created.room_id });
-          throw new Error('The database cannot limit managers yet. Run migration 0020, or choose 15 managers.');
-        }
+      // The room is set up in several calls. If one fails, remove it rather than leave it half made.
+      try {
+        if (entry.kind !== 'cricket') await call('set_room_kind', { p_room_id: created.room_id, p_kind: entry.kind });
+        if (entry.maxManagers < MAX_MANAGERS) await call('set_room_limit', { p_room_id: created.room_id, p_max: entry.maxManagers });
+        if (entry.listed) await call('set_room_listed', { p_room_id: created.room_id, p_listed: true });
+        if (entry.retain) await call('set_room_retention', { p_room_id: created.room_id, p_pool_size: entry.poolSize });
+      } catch (e) {
+        await call('close_auction_room', { p_room_id: created.room_id }).catch(() => {});
+        throw e;
       }
-      if (entry.listed) await call('set_room_listed', { p_room_id: created.room_id, p_listed: true });
-      if (entry.retain) await call('set_room_retention', { p_room_id: created.room_id, p_pool_size: entry.poolSize });
       code = created.invite_code;
     }
     const joined = await call<{ room_id: string }>('join_auction_room', {
@@ -129,6 +129,11 @@ export default function App() {
     });
     localStorage.setItem('auction-room-id', joined.room_id);
     setRoomId(joined.room_id);
+    if (entry.mode === 'join') {
+      // Rejoining keeps the team chosen the first time, so say so if another was picked.
+      const mine = await supabase!.from('room_members').select('franchise_code').eq('room_id', joined.room_id).eq('user_id', userId).maybeSingle();
+      if (mine.data?.franchise_code && mine.data.franchise_code !== entry.team) setNotice('You are already in this room, so you keep the team you joined with.');
+    }
   });
 
   const exit = () => {
@@ -181,7 +186,9 @@ export default function App() {
             onRetain={(memberId, ids) => phone.change((game) => setRetained(game, memberId, ids))}
             onTeam={(memberId, team) => phone.change((game) => changeTeam(game, memberId, team))}
             onBid={(playerId, amount, bidder) => phone.change((game, now) => bid(game, bidder!, playerId, amount, now))}
-            onUnsold={() => phone.change((game, now) => closeLot(game, now, true))} />
+            onUnsold={() => phone.change((game, now) => closeLot(game, now, true))}
+            onOffer={(from, give, get, cash) => phone.change((game) => offerTrade(game, from, give, get, cash))}
+            onAnswer={(id, accept) => phone.change((game) => answerTrade(game, id, accept))} />
         ) : !local && roomId && userId && data ? (
           <Room data={data} userId={userId} msLeft={msLeft} msToNext={msToNext} busy={busy} onClose={closeRoom} onCopy={copy} onExit={exit}
             reactions={reactions} onReact={react} onPause={(paused) => act('set_auction_paused', { p_paused: paused })}
@@ -192,7 +199,9 @@ export default function App() {
             onRetain={(_, ids) => act('set_my_retentions', { p_ids: ids })}
             onTeam={(_, team) => { localStorage.setItem('auction-team', team); void act('change_my_team', { p_franchise_code: team }); }}
             onBid={(playerId, amount) => act('place_auction_bid', { p_player_id: playerId, p_expected_cr: amount })}
-            onUnsold={() => act('close_auction_lot', { p_force_unsold: true })} />
+            onUnsold={() => act('close_auction_lot', { p_force_unsold: true })}
+            onOffer={(_, give, get, cash) => act('offer_trade', { p_give: give, p_get: get, p_cash: cash })}
+            onAnswer={(id, accept) => act('answer_trade', { p_trade_id: id, p_accept: accept })} />
         ) : connected && !supabase ? (
           <p className="blank">The auction is not connected. Add VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY to .env.local (or your host’s settings), then restart.</p>
         ) : connected && !ready ? (

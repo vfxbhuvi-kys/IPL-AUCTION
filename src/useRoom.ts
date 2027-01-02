@@ -3,7 +3,7 @@ import { REACTIONS } from './auction';
 import { coalesce } from './coalesce';
 import { needsPlayers, type Seen } from './sync';
 import { supabase } from './supabase';
-import type { Bid, LotPlayer, Member, Room, RoomData } from './types';
+import type { Bid, LotPlayer, Member, Room, RoomData, Trade } from './types';
 
 export type Reaction = { key: string; userId: string; emoji: string; x: number };
 
@@ -28,17 +28,19 @@ export function useRoom(roomId: string, userId: string, onError: (message: strin
 
   const refresh = useMemo(() => coalesce(async () => {
     if (!supabase || !roomId) return;
-    const [room, members, bids] = await Promise.all([
+    const [room, members, bids, trades] = await Promise.all([
       supabase.from('auction_rooms').select('*').eq('id', roomId).maybeSingle(),
       supabase.from('room_members').select('*').eq('room_id', roomId).order('joined_at'),
       supabase.from('auction_bids').select('id,player_id,bidder_user_id,amount_cr,round_no').eq('room_id', roomId).order('created_at', { ascending: false }).limit(60),
+      supabase.from('auction_trades').select('*').eq('room_id', roomId).order('created_at'),
     ]);
+    const offers = (trades.data ?? []) as Trade[];
     const failed = room.error || members.error || bids.error;
     if (failed) throw new Error(failed.message);
     if (wanted.current !== roomId) return;
     if (!room.data) { onGone(); return; }
     const { status, current_player_id, next_lot_at, updated_at = '' } = room.data as Room;
-    const key = [roomId, status, current_player_id, next_lot_at, members.data!.map((m) => m.user_id).join()].join('|');
+    const key = [roomId, status, current_player_id, next_lot_at, members.data!.map((m) => m.user_id).join(), offers.map((t) => t.status).join()].join('|');
     const seen = { key, updatedAt: updated_at, bidId: bids.data![0]?.id ?? '' };
     if (needsPlayers(squad.current.seen, seen)) {
       const players = await supabase.from('auction_players').select('*').eq('room_id', roomId).order('player_order');
@@ -51,6 +53,7 @@ export function useRoom(roomId: string, userId: string, onError: (message: strin
       room: room.data as Room,
       members: members.data as Member[],
       players: squad.current.players,
+      trades: offers,
       bids: bids.data as Bid[],
     });
   }), [roomId, onGone]);

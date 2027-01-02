@@ -1,8 +1,9 @@
 // Run with: npm test
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
+import { readdirSync, readFileSync } from 'node:fs';
 import { allPlayers, drawPool, franchises, type Player } from '../src/auction';
-import { addManager, bid, changeTeam, endAuction, newLocalGame, pickNext, removeManager, reopen, setPaused, setRetained, start, tick } from '../src/local';
+import { addManager, answerTrade, bid, changeTeam, offerTrade, endAuction, newLocalGame, pickNext, removeManager, reopen, setPaused, setRetained, start, tick } from '../src/local';
 import { awards } from '../src/awards';
 import { cr } from '../src/format';
 import { budgetWarning } from '../src/budget';
@@ -11,7 +12,7 @@ import { asEntry, drawVehicles, garages, teamsFor, vehicles } from '../src/vehic
 import { heroById, heroes } from '../src/heroes';
 import { roomSettings } from '../src/settings';
 import { needsPlayers } from '../src/sync';
-import { lotCount } from '../src/auction';
+import { keptBy, lotCount } from '../src/auction';
 import { tier } from '../src/tier';
 import { teamOf, who } from '../src/format';
 
@@ -371,4 +372,103 @@ test('only MCU characters are drawn, while older rooms still know the rest', () 
 
 test('a card is ranked by its opening price', () => {
   assert.deepEqual([7, 5, 2, 1.5, 1, 0.75, 0.3].map(tier), ['Legendary', 'Legendary', 'Rare', 'Uncommon', 'Uncommon', 'Common', 'Common']);
+});
+
+test('on one phone the purse can be spent to the last paisa and no further', () => {
+  let g = newLocalGame('Test', 'Asha', 'CSK', [player(1, { base: 3 }), player(2, { base: 2 }), player(3, { base: 2.05 })], null, 'cricket', { purse: 5, maxManagers: 15 });
+  g = start(addManager(g, 'Ravi', 'MI'), 0);
+  const [a] = ids(g);
+  g = tick(bid(g, a, g.room.current_player_id!, 3, 100), 8000);
+  g = tick(g, 12000);
+  g = tick(bid(g, a, g.room.current_player_id!, 2, 12100), 20000);
+  assert.equal(g.players.filter((p) => p.sold_to === a).reduce((sum, p) => sum + p.sold_price_cr!, 0), 5);
+  g = tick(g, 24000);
+  assert.throws(() => bid(g, a, g.room.current_player_id!, 2.05, 24100), /purse/);
+});
+
+test('the database price list matches every player', () => {
+  const sql = readFileSync(`supabase/migrations/${readdirSync('supabase/migrations').filter((f) => f.endsWith('retention_prices.sql')).sort().pop()}`, 'utf8');
+  const listed = [...sql.matchAll(/\('(\d+)','(\w+)',([\d.]+)\)/g)].map(([, id, team, price]) => `${id} ${team} ${Number(price)}`);
+  const expected = allPlayers.map((p) => `${p.id} ${p.actualTeam} ${p.actualSoldPrice}`);
+  assert.deepEqual(listed.sort(), expected.sort());
+});
+
+/** Two finished squads: Asha holds the first lot (bought for 2), Ravi the second (bought for 5, overseas). */
+const traded = (kind: 'cricket' | 'marvel' | 'car' = 'cricket') => {
+  let g = newLocalGame('Test', 'Asha', 'CSK', [player(1), player(2, { base: 5, overseas: true })], null, kind, { purse: 10, maxManagers: 15 });
+  g = start(addManager(g, 'Ravi', 'MI'), 0);
+  const [a, b] = ids(g);
+  g = tick(tick(bid(g, a, g.room.current_player_id!, 2, 100), 8000), 12000);
+  g = tick(tick(bid(g, b, g.room.current_player_id!, 5, 12100), 20000), 24000);
+  return { g, a, b, mine: 'lot-1', theirs: 'lot-2' };
+};
+const spent = (g: ReturnType<typeof two>, user: string) => g.players.filter((p) => p.sold_to === user).reduce((sum, p) => sum + p.sold_price_cr!, 0);
+
+test('an accepted trade swaps the players and moves the money from one purse to the other', () => {
+  const { g, a, b, mine, theirs } = traded();
+  const offered = offerTrade(g, a, mine, theirs, 1.5);
+  assert.equal(offered.players.find((p) => p.id === mine)!.sold_to, a); // nothing moves until accepted
+  const done = answerTrade(offered, offered.trades![0].id, true);
+  assert.equal(done.players.find((p) => p.id === mine)!.sold_to, b);
+  assert.equal(done.players.find((p) => p.id === theirs)!.sold_to, a);
+  assert.equal(spent(done, a), 3.5);
+  assert.equal(spent(done, b), 3.5);
+  assert.equal(done.trades![0].status, 'accepted');
+});
+
+test('a rejected trade changes nothing', () => {
+  const { g, a, mine, theirs } = traded('marvel');
+  const offered = offerTrade(g, a, mine, theirs, 0);
+  const done = answerTrade(offered, offered.trades![0].id, false);
+  assert.deepEqual(done.players, g.players);
+  assert.throws(() => answerTrade(done, done.trades![0].id, true), /no longer open/);
+});
+
+test('trades are for started cricket and marvel auctions, within the purse', () => {
+  const { g, a, mine, theirs } = traded();
+  assert.throws(() => offerTrade({ ...g, room: { ...g.room, status: 'lobby' } }, a, mine, theirs, 0), /once the auction starts/);
+  assert.throws(() => offerTrade(traded('car').g, a, mine, theirs, 0), /cricket and Marvel/);
+  assert.throws(() => offerTrade(g, a, theirs, mine, 0), /own player/);
+  assert.throws(() => offerTrade(g, a, mine, theirs, 5.01), /more than was paid/);
+  assert.throws(() => offerTrade(g, a, mine, theirs, -1), /money/);
+  assert.throws(() => offerTrade({ ...g, room: { ...g.room, purse_cr: 4 } }, a, mine, theirs, 2.5), /purse/);
+  assert.throws(() => offerTrade({ ...g, room: { ...g.room, overseas_limit: 0 } }, a, mine, theirs, 0), /overseas/);
+});
+
+test('players bought at the real auction can be retained too', () => {
+  assert.equal(keptBy(player(1, { how: 'auction', actualTeam: 'MI' })), 'MI');
+});
+
+/** Mid-auction: Asha and Ravi own one player each and the third lot is open. */
+const midway = () => {
+  let g = newLocalGame('Test', 'Asha', 'CSK', [player(1), player(2, { base: 5 }), player(3, { base: 6, overseas: true })], null, 'cricket', { purse: 10, maxManagers: 15 });
+  g = start(addManager(g, 'Ravi', 'MI'), 0);
+  const [a, b] = ids(g);
+  g = tick(tick(bid(g, a, g.room.current_player_id!, 2, 100), 8000), 12000);
+  g = tick(tick(bid(g, b, g.room.current_player_id!, 5, 12100), 20000), 24000);
+  return { g, a, b };
+};
+
+test('managers can trade while the auction is running, and pause does not stop it', () => {
+  const { g, a, b } = midway();
+  const offered = offerTrade(setPaused(g, true, 24100), a, 'lot-1', 'lot-2', 1);
+  const done = answerTrade(offered, offered.trades![0].id, true);
+  assert.equal(done.players.find((p) => p.id === 'lot-2')!.sold_to, a);
+  assert.equal(spent(done, b), 4);
+});
+
+test('money and places held by a leading bid cannot be traded away', () => {
+  const { g, a } = midway();
+  const leading = bid(g, a, 'lot-3', 6, 24100); // 2 spent and 6 bid leaves 2 of 10
+  assert.throws(() => offerTrade(leading, a, 'lot-1', 'lot-2', 2.5), /purse/);
+  assert.equal(offerTrade(leading, a, 'lot-1', 'lot-2', 2).trades!.length, 1);
+  // Accepted later, after more of the purse has gone on the open lot, the old offer is refused.
+  const offered = offerTrade(g, a, 'lot-1', 'lot-2', 3);
+  assert.throws(() => answerTrade(bid(offered, a, 'lot-3', 6, 24100), 'trade-1', true), /purse/);
+});
+
+test('removing a manager also removes the offers about their players', () => {
+  const { g, a, b } = midway();
+  const offered = offerTrade(g, a, 'lot-1', 'lot-2', 0);
+  assert.deepEqual(removeManager(offered, b, 24100).trades, []);
 });

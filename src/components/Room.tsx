@@ -12,6 +12,7 @@ import type { Reaction } from '../useRoom';
 import { useSounds } from '../useSounds';
 import { budgetWarning, SQUAD_TARGET } from '../budget';
 import { MyTeam, Rivals } from './Teams';
+import { Trades } from './Trades';
 
 import { tier } from '../tier';
 import { cr, tagOf, teamOf, total, who } from '../format';
@@ -24,6 +25,7 @@ type Props = {
   onStart: () => void; onRetain: (memberId: string, ids: string[]) => void;
   onTeam: (memberId: string, team: string) => void; onKick: (memberId: string) => void; onEnd: () => void; onBid: (playerId: string, amount: number, bidderId?: string) => void;
   onUnsold: () => void; onPause: (paused: boolean) => void; onPickNext: (playerId: string) => void;
+  onOffer: (from: string, give: string, get: string, cash: number) => void; onAnswer: (tradeId: string, accept: boolean) => void;
   reactions: Reaction[]; onReact: (emoji: string) => void; onCopy: () => void; onExit: () => void; onClose: () => void;
   /** Set when the auction runs on this one phone, with no internet. */
   local?: { onAddManager: (name: string, team: string) => void };
@@ -192,6 +194,9 @@ function Floor(props: Props) {
           <UpNext data={data} lastPlayer={players.find((p) => p.id === lastLive.current)} />
           {live ? <Lot key={`${live.id}-${live.reauction_count}`} player={live} {...props} />
             : room.status === 'completed' ? <Finished {...props} /> : <Between {...props} lastId={lastLive.current} />}
+          {room.status === 'live' && (room.kind ?? 'cricket') !== 'car' && room.kind !== 'bike' && (
+            <Trades data={data} userId={userId} shared={!!props.local} busy={props.busy} onOffer={props.onOffer} onAnswer={props.onAnswer} />
+          )}
           {room.status !== 'completed' && !props.local && <Reactions data={data} reactions={props.reactions} onReact={props.onReact} />}
         </div>
         <Rivals data={data} userId={userId} leaderId={leaderId}
@@ -434,7 +439,7 @@ function Awards({ data }: { data: RoomData }) {
   );
 }
 
-function Finished({ data }: Props) {
+function Finished({ data, userId, local, busy, onOffer, onAnswer }: Props) {
   const sold = data.players.filter((p) => p.status === 'sold');
   const { kind } = data.room;
   const exportCsv = () => {
@@ -464,6 +469,9 @@ function Finished({ data }: Props) {
       <h2>That’s the auction</h2>
       <p>{sold.length} {noun(kind)}{sold.length === 1 ? '' : 's'} sold for {cr(total(sold))}.</p>
       <Awards data={data} />
+      {(data.room.kind ?? 'cricket') !== 'car' && data.room.kind !== 'bike' && (
+        <Trades data={data} userId={userId} shared={!!local} busy={busy} onOffer={onOffer} onAnswer={onAnswer} />
+      )}
       <button className="primary" onClick={exportCsv}>Download results (CSV)</button>
     </article>
   );
