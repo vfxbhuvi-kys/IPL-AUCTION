@@ -2,7 +2,7 @@ import { useRef, useState, type FormEvent } from 'react';
 import { awards, GARAGE_SIZE, TEAM_SIZE, type Scored } from '../awards';
 import { BID_SECONDS, jumpBid, JUMPS, lotCount, nextBid, playerById, RESULT_SECONDS } from '../auction';
 import type { LotPlayer, Member, RoomData } from '../types';
-import { HostBadge, OwnerBadge } from './Brand';
+import { HostBadge, OwnerBadge, useRunsRoom } from './Brand';
 import { Confetti, Gavel } from './Effects';
 import { Paddle, teamStyle } from './Paddle';
 import { PlayerPhoto } from './PlayerPhoto';
@@ -39,7 +39,7 @@ export function Room(props: Props) {
   const { data, userId, onCopy, onExit } = props;
   const { room, members } = data;
   const sound = useSounds(data, props.msLeft);
-  const isHost = room.host_user_id === userId;
+  const isHost = useRunsRoom(room, userId);
   const close = () => {
     if (window.confirm(props.local ? 'End this auction and delete it from this phone?' : 'Close the room? Everyone is removed and the auction is deleted.')) props.onClose();
   };
@@ -48,14 +48,14 @@ export function Room(props: Props) {
       <div className="room-bar">
         <div className="room-title">
           <h1>{room.name}</h1>
-          <p>{members.length} of {room.max_managers ?? MAX_MANAGERS} managers. {isHost && <HostBadge />}</p>
+          <p>{members.length} of {room.max_managers ?? MAX_MANAGERS} managers. {room.host_user_id === userId && <HostBadge />}</p>
         </div>
         {!props.local && (
           <button className="ticket" onClick={onCopy}>
             <span className="wide">Invite code</span><b>{room.invite_code}</b><span>Copy</span>
           </button>
         )}
-        {room.status === 'live' && room.host_user_id === userId && (
+        {room.status === 'live' && isHost && (
           <button className="control" disabled={props.busy} onClick={() => props.onPause(!room.paused_at)}>{room.paused_at ? '▶' : '⏸'}<span className="wide"> {room.paused_at ? 'Resume' : 'Pause'}</span></button>
         )}
         {room.status === 'live' && isHost && (
@@ -78,7 +78,7 @@ export function Room(props: Props) {
         <details className="manage">
           <summary>Remove a manager</summary>
           <ul>
-            {members.filter((m) => m.user_id !== room.host_user_id).map((m) => (
+            {members.filter((m) => m.user_id !== room.host_user_id && m.user_id !== userId).map((m) => (
               <li key={m.user_id}>
                 <span>{who(m, room.kind)}</span>
                 <button className="control danger" disabled={props.busy} onClick={() => {
@@ -96,7 +96,7 @@ export function Room(props: Props) {
 
 function Lobby({ data, userId, busy, onStart, onRetain, onTeam, local }: Props) {
   const { room, members } = data;
-  const isHost = room.host_user_id === userId;
+  const isHost = useRunsRoom(room, userId);
   const seated = members.filter((m) => m.franchise_code).length;
   const me = local ? undefined : members.find((m) => m.user_id === userId);
   const myTeam = teamOf(me, room.kind);
@@ -183,6 +183,7 @@ function AddManager({ data, onAdd }: { data: RoomData; onAdd: (name: string, tea
 function Floor(props: Props) {
   const { data, userId } = props;
   const { room, players } = data;
+  const runs = useRunsRoom(room, userId);
   const live = players.find((p) => p.id === room.current_player_id);
   const lastLive = useRef('');
   // Phones show one of these three at a time under the bidding.
@@ -195,7 +196,7 @@ function Floor(props: Props) {
       <div className="floor">
         <MyTeam data={data} userId={userId} />
         <div className="stage">
-          {room.paused_at && <p className="paused" role="status">Auction paused{room.host_user_id === userId ? '' : ' by the host'}</p>}
+          {room.paused_at && <p className="paused" role="status">Auction paused{runs ? '' : ' by the host'}</p>}
           <UpNext data={data} lastPlayer={players.find((p) => p.id === lastLive.current)} />
           {live ? <Lot key={`${live.id}-${live.reauction_count}`} player={live} {...props} />
             : room.status === 'completed' ? <Finished {...props} /> : <Between {...props} lastId={lastLive.current} />}
@@ -205,7 +206,7 @@ function Floor(props: Props) {
           {room.status !== 'completed' && !props.local && <Reactions data={data} reactions={props.reactions} onReact={props.onReact} />}
         </div>
         <Rivals data={data} userId={userId} leaderId={leaderId}
-          onKick={room.host_user_id === userId && room.status === 'live' ? props.onKick : undefined} busy={props.busy} />
+          onKick={runs && room.status === 'live' ? props.onKick : undefined} busy={props.busy} />
       </div>
       <nav className="tabs" aria-label="Show">
         {[['mine', `My ${side(room.kind)}`], ['rivals', `Other ${side(room.kind)}s`], ['catalogue', 'Still to come']].map(([id, label]) => (
@@ -213,7 +214,7 @@ function Floor(props: Props) {
         ))}
       </nav>
       <Catalogue data={data} busy={props.busy}
-        onPickNext={room.host_user_id === userId && room.status === 'live' ? props.onPickNext : undefined} />
+        onPickNext={runs && room.status === 'live' ? props.onPickNext : undefined} />
     </div>
   );
 }
@@ -222,6 +223,7 @@ const BADGE = { cricket: '🏏', car: '🚗', bike: '🏍️', marvel: '⚡' };
 
 function Lot({ player, data, userId, msLeft, busy, onBid, onUnsold, local }: Props & { player: LotPlayer }) {
   const { room, members, players, bids } = data;
+  const runs = useRunsRoom(room, userId);
   const lotBids = bids
     .filter((b) => b.player_id === player.id && b.round_no === player.reauction_count)
     .sort((a, b) => Number(b.amount_cr) - Number(a.amount_cr));
@@ -354,7 +356,7 @@ function Lot({ player, data, userId, msLeft, busy, onBid, onUnsold, local }: Pro
             </div>
           );
         })}
-        {room.host_user_id === userId && !leader && <button className="quiet" disabled={busy || !!room.paused_at} onClick={onUnsold}>Skip: mark unsold</button>}
+        {runs && !leader && <button className="quiet" disabled={busy || !!room.paused_at} onClick={onUnsold}>Skip: mark unsold</button>}
       </div>
 
       {player.actual_sold_price_cr !== null && (

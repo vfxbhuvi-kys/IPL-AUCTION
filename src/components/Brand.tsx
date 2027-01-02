@@ -55,6 +55,12 @@ export function Face({ seat, color }: { seat: number; color: string }) {
 /** The account id of the site owner, or an empty string. */
 export const OwnerContext = createContext('');
 
+/** The host has the room's controls, and so does the site owner. */
+export function useRunsRoom(room: { host_user_id: string }, userId: string) {
+  const owner = useContext(OwnerContext);
+  return room.host_user_id === userId || (!!owner && owner === userId);
+}
+
 /** A crown and stars beside the site owner's name. Shows nothing for anyone else. */
 export function OwnerBadge({ userId }: { userId?: string }) {
   const owner = useContext(OwnerContext);
