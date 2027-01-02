@@ -372,3 +372,15 @@ test('only MCU characters are drawn, while older rooms still know the rest', () 
 test('a card is ranked by its opening price', () => {
   assert.deepEqual([7, 5, 2, 1.5, 1, 0.75, 0.3].map(tier), ['Legendary', 'Legendary', 'Rare', 'Uncommon', 'Uncommon', 'Common', 'Common']);
 });
+
+test('on one phone the purse can be spent to the last paisa and no further', () => {
+  let g = newLocalGame('Test', 'Asha', 'CSK', [player(1, { base: 3 }), player(2, { base: 2 }), player(3, { base: 2.05 })], null, 'cricket', { purse: 5, maxManagers: 15 });
+  g = start(addManager(g, 'Ravi', 'MI'), 0);
+  const [a] = ids(g);
+  g = tick(bid(g, a, g.room.current_player_id!, 3, 100), 8000);
+  g = tick(g, 12000);
+  g = tick(bid(g, a, g.room.current_player_id!, 2, 12100), 20000);
+  assert.equal(g.players.filter((p) => p.sold_to === a).reduce((sum, p) => sum + p.sold_price_cr!, 0), 5);
+  g = tick(g, 24000);
+  assert.throws(() => bid(g, a, g.room.current_player_id!, 2.05, 24100), /purse/);
+});

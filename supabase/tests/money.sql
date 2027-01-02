@@ -1,0 +1,66 @@
+-- Bidding and purse checks against the real migrations. Run with: bash scripts/db-test.sh
+\set ON_ERROR_STOP 1
+create or replace function be(i int) returns void language sql as $$ select set_config('test.uid','00000000-0000-0000-0000-00000000000'||i,false) $$;
+-- Passes only if the statement is refused with a message containing `why`.
+create or replace function refused(sql text, why text) returns void language plpgsql as $$
+declare msg text;
+begin
+ begin execute sql; exception when others then msg := sqlerrm; end;
+ if msg is null or position(why in msg)=0 then raise exception 'expected "%" from: % (got %)', why, sql, coalesce(msg,'success'); end if;
+end $$;
+-- Ends the open lot and brings out the next one.
+create or replace function finish_lot(room uuid) returns void language plpgsql as $$
+begin
+ update public.auction_rooms set bid_deadline=clock_timestamp()-interval '1 second' where id=room;
+ perform public.close_auction_lot(room,false);
+ update public.auction_rooms set next_lot_at=clock_timestamp()-interval '1 second' where id=room;
+ perform public.next_auction_lot(room);
+end $$;
+create or replace function lot(room uuid) returns uuid language sql as $$ select current_player_id from public.auction_rooms where id=room $$;
+
+insert into auth.users(id,email) select ('00000000-0000-0000-0000-00000000000'||i)::uuid, 'u'||i||'@x' from generate_series(1,3) i;
+
+select be(1);
+select create_auction_room('money','Host',
+ '[{"id":"a","name":"A","base":2,"overseas":true},{"id":"b","name":"B","base":2,"overseas":true},{"id":"c","name":"C","base":2},{"id":"d","name":"D","base":2},{"id":"e","name":"E","base":0.5}]',
+ 10, 2, 1)->>'room_id' as room \gset
+select invite_code as code from auction_rooms where id=:'room' \gset
+select join_auction_room(:'code','Host','CSK');
+select be(2); select join_auction_room(:'code','Two','MI');
+select be(1); select start_auction(:'room');
+
+-- Increments and jumps
+select refused(format('select place_auction_bid(%L,%L,1.9)', :'room', lot(:'room')), 'Someone bid first');
+select place_auction_bid(:'room', lot(:'room'), 2);
+select refused(format('select place_auction_bid(%L,%L,2.2)', :'room', lot(:'room')), 'highest bid');
+select be(2); select place_auction_bid(:'room', lot(:'room'), 2.2);
+-- The purse boundary: 10 Cr is allowed to the paisa, not beyond.
+select be(1); select place_auction_bid(:'room', lot(:'room'), 7.2);  -- jump of 5
+select be(2); select refused(format('select place_auction_bid(%L,%L,17.2)', :'room', lot(:'room')), 'Not enough purse');
+select place_auction_bid(:'room', lot(:'room'), 7.45);
+select be(1); select finish_lot(:'room');
+-- Manager 2 spent 7.45 on an overseas player, so 2.55 is left.
+select be(2); select refused(format('select place_auction_bid(%L,%L,7)', :'room', lot(:'room')), 'Not enough purse');
+select refused(format('select place_auction_bid(%L,%L,2)', :'room', lot(:'room')), 'Overseas');
+select be(1); select place_auction_bid(:'room', lot(:'room'), 2); select finish_lot(:'room');
+select be(2); select place_auction_bid(:'room', lot(:'room'), 2); select finish_lot(:'room');
+do $$ begin
+ assert (select sum(sold_price_cr) from public.auction_players where sold_to='00000000-0000-0000-0000-000000000002') = 9.45, 'manager 2 total';
+ assert (select sum(sold_price_cr) from public.auction_players where sold_to='00000000-0000-0000-0000-000000000001') = 2, 'manager 1 total';
+end $$;
+-- Manager 2 cannot afford the next one; manager 1 can, and buys it.
+select be(2); select refused(format('select place_auction_bid(%L,%L,2)', :'room', lot(:'room')), 'Not enough purse');
+select be(1); select place_auction_bid(:'room', lot(:'room'), 2); select finish_lot(:'room');
+-- Manager 1 still has money but holds 2 players, the squad limit.
+select refused(format('select place_auction_bid(%L,%L,0.5)', :'room', lot(:'room')), 'squad is full');
+
+-- Money cannot be made from nothing: a retention price below zero is refused.
+select be(1);
+select refused($q$select create_auction_room('cheat','Host','[{"id":"k","name":"K","base":1,"actualSoldPrice":-500,"actualTeam":"CSK","retainedBy":"CSK"}]')$q$, 'prices_not_negative');
+
+-- An account that bought players can be deleted, and its players go with it.
+delete from auth.users where id='00000000-0000-0000-0000-000000000002';
+do $$ begin
+ assert not exists(select 1 from public.auction_players where sold_to='00000000-0000-0000-0000-000000000002'), 'bought players left behind';
+end $$;
+\echo ALL MONEY CHECKS PASSED

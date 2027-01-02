@@ -112,16 +112,16 @@ export default function App() {
       const created = await call<{ invite_code: string; room_id: string }>('create_auction_room', {
         p_name: entry.roomName, p_display_name: entry.name, p_players: players, p_purse: entry.purse, p_squad_limit: 25, p_overseas_limit: 8,
       });
-      if (entry.kind !== 'cricket') await call('set_room_kind', { p_room_id: created.room_id, p_kind: entry.kind });
-      if (entry.maxManagers < MAX_MANAGERS) {
-        try { await call('set_room_limit', { p_room_id: created.room_id, p_max: entry.maxManagers }); }
-        catch {
-          await call('close_auction_room', { p_room_id: created.room_id });
-          throw new Error('The database cannot limit managers yet. Run migration 0020, or choose 15 managers.');
-        }
+      // The room is set up in several calls. If one fails, remove it rather than leave it half made.
+      try {
+        if (entry.kind !== 'cricket') await call('set_room_kind', { p_room_id: created.room_id, p_kind: entry.kind });
+        if (entry.maxManagers < MAX_MANAGERS) await call('set_room_limit', { p_room_id: created.room_id, p_max: entry.maxManagers });
+        if (entry.listed) await call('set_room_listed', { p_room_id: created.room_id, p_listed: true });
+        if (entry.retain) await call('set_room_retention', { p_room_id: created.room_id, p_pool_size: entry.poolSize });
+      } catch (e) {
+        await call('close_auction_room', { p_room_id: created.room_id }).catch(() => {});
+        throw e;
       }
-      if (entry.listed) await call('set_room_listed', { p_room_id: created.room_id, p_listed: true });
-      if (entry.retain) await call('set_room_retention', { p_room_id: created.room_id, p_pool_size: entry.poolSize });
       code = created.invite_code;
     }
     const joined = await call<{ room_id: string }>('join_auction_room', {
