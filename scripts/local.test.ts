@@ -324,15 +324,15 @@ test('a marvel auction is won by the best five characters on their four scores',
 
 test('a car, bike or marvel host sets the amount and the number of managers', () => {
   for (const kind of ['car', 'bike', 'marvel'] as const) {
-    assert.deepEqual(roomSettings(kind, '500', 4), { purse: 500, maxManagers: 4 });
+    assert.deepEqual(roomSettings(kind, '500', 4, 10), { purse: 500, maxManagers: 4, squadLimit: kind === 'marvel' ? 10 : 25 });
   }
-  assert.deepEqual(roomSettings('cricket', '500', 4), { purse: 130, maxManagers: 15 });
+  assert.deepEqual(roomSettings('cricket', '500', 4, 7), { purse: 130, maxManagers: 15, squadLimit: 25 });
 });
 
 test('a blank or impossible setting is brought back into range', () => {
-  assert.deepEqual(roomSettings('car', '', 1), { purse: 130, maxManagers: 2 });
-  assert.deepEqual(roomSettings('car', 'abc', 99), { purse: 130, maxManagers: 15 });
-  assert.deepEqual(roomSettings('car', '0', 5.7), { purse: 1, maxManagers: 5 });
+  assert.deepEqual(roomSettings('car', '', 1), { purse: 130, maxManagers: 2, squadLimit: 25 });
+  assert.deepEqual(roomSettings('car', 'abc', 99), { purse: 130, maxManagers: 15, squadLimit: 25 });
+  assert.deepEqual(roomSettings('car', '0', 5.7), { purse: 1, maxManagers: 5, squadLimit: 25 });
   assert.equal(roomSettings('car', '99999999', 2).purse, 10000);
   assert.equal(roomSettings('car', '12.345', 2).purse, 12.35);
 });
@@ -366,12 +366,12 @@ test('only MCU characters are drawn, while older rooms still know the rest', () 
   const names = new Set(heroes.map((h) => h.name));
   assert.ok(names.has('Iron Man') && names.has('Jean Grey') && names.has('Deadpool'));
   for (const name of ['Storm', 'Rogue', 'Venom', 'Morbius', 'Carnage', 'Apocalypse']) assert.ok(!names.has(name), name);
-  assert.equal(heroes.length, 125);
+  assert.equal(heroes.length, 150);
   assert.equal(heroById.get('hero-storm')?.name, 'Storm');
 });
 
 test('a card is ranked by its opening price', () => {
-  assert.deepEqual([7, 5, 2, 1.5, 1, 0.75, 0.3].map(tier), ['Legendary', 'Legendary', 'Rare', 'Uncommon', 'Uncommon', 'Common', 'Common']);
+  assert.deepEqual([7, 5, 2, 1.5, 1, 0.75, 0.3].map((price) => tier(price)), ['Legendary', 'Legendary', 'Rare', 'Uncommon', 'Uncommon', 'Common', 'Common']);
 });
 
 test('on one phone the purse can be spent to the last paisa and no further', () => {
@@ -474,8 +474,19 @@ test('removing a manager also removes the offers about their players', () => {
   assert.deepEqual(removeManager(offered, b, 24100).trades, []);
 });
 
-test('top Marvel characters open at 1 crore and the rest in lakhs', () => {
-  assert.deepEqual([...new Set(heroes.map((h) => h.base))].sort(), [0.2, 0.5, 1]);
-  for (const h of heroes) assert.equal(h.base, heroScore(h) >= 320 ? 1 : heroScore(h) >= 280 ? 0.5 : 0.2, h.name);
-  assert.deepEqual([1, 0.5, 0.2].map((price) => tier(price, 'marvel')), ['Legendary', 'Rare', 'Common']);
+test('most Marvel characters open at 1 crore and only the weaker ones in lakhs', () => {
+  for (const h of heroes) assert.equal(h.base, heroScore(h) >= 255 ? 1 : heroScore(h) >= 225 ? 0.5 : 0.2, h.name);
+  assert.ok(heroes.filter((h) => h.base < 1).length <= heroes.length / 4, 'too many in lakhs');
+  assert.deepEqual([320, 280, 200].map((score) => tier(1, score)), ['Legendary', 'Rare', 'Common']);
 });
+
+test('a Marvel room gives 50 crore and 7 characters unless the host changes it', () => {
+  assert.deepEqual(roomSettings('marvel', '', 15), { purse: 50, maxManagers: 15, squadLimit: 7 });
+  assert.equal(roomSettings('marvel', '', 15, 99).squadLimit, 25);
+  let g = newLocalGame('Test', 'Asha', 'CSK', drawVehicles('marvel', 3).map(asEntry), null, 'marvel', { purse: 50, maxManagers: 15, squadLimit: 1 });
+  g = start(addManager(g, 'Ravi', 'MI'), 0);
+  const [a] = ids(g);
+  g = tick(tick(bid(g, a, g.room.current_player_id!, g.players[0].base_price_cr, 100), 8000), 12000);
+  assert.throws(() => bid(g, a, g.room.current_player_id!, g.players[1].base_price_cr, 12100), /full/);
+});
+

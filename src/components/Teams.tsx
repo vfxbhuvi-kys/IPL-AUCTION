@@ -22,7 +22,7 @@ export function MyTeam({ data, userId }: { data: RoomData; userId: string }) {
   const cards = isCards(kind);
   const team = teamOf(me, kind);
   const yours = `Your ${side(kind)}`;
-  if (!me || !team) return <aside className="panel mine"><h3>{yours}</h3><p className="empty">You have no {cards ? side(kind) : 'franchise'}.</p></aside>;
+  if (!me || !team) return <aside className="panel mine"><h3>{yours}</h3><p className="empty">{data.watchers?.some((m) => m.user_id === userId) ? 'You are watching.' : `You have no ${cards ? side(kind) : 'franchise'}.`}</p></aside>;
   const { squad, left, percent } = standing(data, me);
   const warning = cards ? null : budgetWarning(squad.length, left);
   const groups = cards ? [...new Set(squad.map((p) => p.role))].map((role) => [role, role]) : ROLES;

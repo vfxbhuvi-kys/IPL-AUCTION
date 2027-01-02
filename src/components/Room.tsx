@@ -16,7 +16,7 @@ import { Trades } from './Trades';
 
 import { tier } from '../tier';
 import { cr, tagOf, teamOf, total, who } from '../format';
-import { heroById } from '../heroes';
+import { heroById, heroScore } from '../heroes';
 import { MAX_MANAGERS } from '../settings';
 import { isCards, noun, side, teamsFor, vehicleById } from '../vehicles';
 
@@ -49,7 +49,7 @@ export function Room(props: Props) {
       <div className="room-bar">
         <div className="room-title">
           <h1>{room.name}</h1>
-          <p>{members.length} of {room.max_managers ?? MAX_MANAGERS} managers. {room.host_user_id === userId && <HostBadge />}</p>
+          <p>{members.length} of {room.max_managers ?? MAX_MANAGERS} managers{data.watchers?.length ? `, ${data.watchers.length} watching` : ''}. {room.host_user_id === userId && <HostBadge />}</p>
         </div>
         {!props.local && (
           <button className="ticket" onClick={onCopy}>
@@ -153,7 +153,7 @@ function Lobby({ data, userId, busy, onStart, onRetain, onTeam, local }: Props) 
       ))}
       {isHost
         ? <button className="primary" disabled={busy || seated < 2} onClick={onStart}>{seated < 2 ? 'Waiting for one more manager' : 'Start the auction'}</button>
-        : <p className="hint">The host starts the auction once everyone is in.</p>}
+        : <p className="hint">{data.watchers?.some((m) => m.user_id === userId) ? 'You are watching. ' : ''}The host starts the auction once everyone is in.</p>}
     </section>
   );
 }
@@ -266,7 +266,7 @@ function Lot({ player, data, userId, msLeft, busy, onBid, onUnsold, local }: Pro
       <div className="showcase">
         <div className="tcard">
           <PlayerPhoto player={player} />
-          <span className="tcard-tier">{tier(Number(player.base_price_cr), room.kind)}</span>
+          <span className="tcard-tier">{tier(Number(player.base_price_cr), hero && heroScore(hero))}</span>
           <span className="tcard-badge" aria-hidden="true">{BADGE[room.kind ?? 'cricket']}</span>
           <span className="tcard-price">{cr(player.base_price_cr)}</span>
         </div>
@@ -357,6 +357,7 @@ function Lot({ player, data, userId, msLeft, busy, onBid, onUnsold, local }: Pro
             </div>
           );
         })}
+        {data.watchers?.some((m) => m.user_id === userId) && <p className="hint">You are watching.</p>}
         {runs && !leader && <button className="quiet" disabled={busy || !!room.paused_at} onClick={onUnsold}>Skip: mark unsold</button>}
       </div>
 

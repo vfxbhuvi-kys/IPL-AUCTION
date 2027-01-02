@@ -97,9 +97,9 @@ export default function App() {
     localStorage.setItem('auction-display-name', entry.name);
     localStorage.setItem('auction-team', entry.team);
     if (!connected) {
-      if (entry.mode === 'join') throw new Error('Joining with a code needs internet.');
+      if (entry.mode !== 'create') throw new Error('Joining with a code needs internet.');
       phone.create(newLocalGame(entry.roomName, entry.name, entry.team, pool(entry), entry.retain ? entry.poolSize : null, entry.kind,
-        { purse: entry.purse, maxManagers: entry.maxManagers }));
+        { purse: entry.purse, maxManagers: entry.maxManagers, squadLimit: entry.squadLimit }));
       openLocal();
       return;
     }
@@ -110,7 +110,7 @@ export default function App() {
         return { ...p, id: String(p.id), retainedBy: entry.retain ? keptBy(player as Extract<PoolEntry, { how: string }>) : null };
       });
       const created = await call<{ invite_code: string; room_id: string }>('create_auction_room', {
-        p_name: entry.roomName, p_display_name: entry.name, p_players: players, p_purse: entry.purse, p_squad_limit: 25, p_overseas_limit: 8,
+        p_name: entry.roomName, p_display_name: entry.name, p_players: players, p_purse: entry.purse, p_squad_limit: entry.squadLimit, p_overseas_limit: 8,
       });
       // The room is set up in several calls. If one fails, remove it rather than leave it half made.
       try {
@@ -123,6 +123,12 @@ export default function App() {
         throw e;
       }
       code = created.invite_code;
+    }
+    if (entry.mode === 'watch') {
+      const watched = await call<{ room_id: string }>('watch_auction_room', { p_code: code, p_display_name: entry.name });
+      localStorage.setItem('auction-room-id', watched.room_id);
+      setRoomId(watched.room_id);
+      return;
     }
     const joined = await call<{ room_id: string }>('join_auction_room', {
       p_code: code, p_display_name: entry.name, p_franchise_code: entry.team,
