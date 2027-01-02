@@ -10,9 +10,9 @@ The host picks what a room auctions. Cars and bikes (`src/vehicles.json`, built 
 
 In car, bike and Marvel rooms the host chooses the amount each manager gets (₹130 Cr unless changed) and how many managers can join (2 to 15).
 
-The account named `bhuvanesh` is shown with an owner badge.
+The account named `bhuvanesh` has the host's controls in any room it joins, and is shown with an owner badge.
 
-From the start of a cricket or Marvel auction, managers can trade: one player for another, plus money if the offer includes it. Rooms untouched for 30 days are deleted when someone creates a new room. After refreshing `src/players.json`, run `node scripts/price-migration.cjs <next number, from 0030>`.
+From the start of a cricket or Marvel auction, managers can trade: one player for another, plus money if the offer includes it. Rooms untouched for 30 days are deleted when someone creates a new room. After refreshing `src/players.json`, run `node scripts/price-migration.cjs <next number, from 0031>`.
 
 ## Security
 

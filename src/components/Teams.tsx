@@ -81,7 +81,7 @@ export function Rivals({ data, userId, leaderId, onKick, busy }: {
               <strong>{cr(left)}</strong>
             </div>
             <span className="meter"><i style={{ width: `${percent}%` }} /></span>
-            {onKick && <button type="button" className="kick" disabled={busy} onClick={() => {
+            {onKick && member.user_id !== data.room.host_user_id && <button type="button" className="kick" disabled={busy} onClick={() => {
               if (window.confirm(`Remove ${member.display_name}? Their ${noun(kind)}s leave the auction with them and they cannot rejoin this room.`)) onKick(member.user_id);
             }}>Remove {member.display_name}</button>}
             {squad.length === 0 ? <p className="empty">No {noun(kind)}s yet.</p> : (

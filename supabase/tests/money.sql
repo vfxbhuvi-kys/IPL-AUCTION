@@ -173,3 +173,28 @@ select be(8); select refused(format('select join_auction_room(%L,''Eight'',''RCB
 select be(7); select join_auction_room(:'dc','Seven','MI');
 select be(6); select set_room_locked(:'d',false); select be(8); select join_auction_room(:'dc','Eight','RCB');
 \echo ALL LOCKING CHECKS PASSED
+
+-- The owner has the host's controls in any room they have joined. Other managers do not.
+\echo owner powers
+insert into auth.users(id,email) values ('00000000-0000-0000-0000-00000000000a','bhuvanesh@players.auction-arena.invalid'),
+ ('00000000-0000-0000-0000-00000000000b','ub@x'),('00000000-0000-0000-0000-00000000000c','uc@x');
+create or replace function who(c text) returns void language sql as $$ select set_config('test.uid','00000000-0000-0000-0000-00000000000'||c,false) $$;
+select who('b'); select create_auction_room('own','Host','[{"id":"a","name":"A","base":1},{"id":"b","name":"B","base":1},{"id":"c","name":"C","base":1}]')->>'room_id' as o \gset
+select invite_code as oc from auction_rooms where id=:'o' \gset
+select join_auction_room(:'oc','Host','CSK'); select who('c'); select join_auction_room(:'oc','Third','MI');
+select who('a'); select refused(format('select start_auction(%L)', :'o'), 'Only the host');  -- not in the room yet
+select who('b'); select set_room_locked(:'o',true);
+select who('a'); select join_auction_room(:'oc','Bhuvanesh','RCB');  -- the owner can still come in
+select who('c'); select refused(format('select start_auction(%L)', :'o'), 'Only the host');
+select who('a'); select start_auction(:'o');
+select set_auction_paused(:'o',true); select set_auction_paused(:'o',false);
+select id as nextup from auction_players where room_id=:'o' and source_player_id='c' \gset
+select pick_next_player(:'o',:'nextup');
+select close_auction_lot(:'o',true);
+select set_room_locked(:'o',false);
+select refused(format('select kick_manager(%L,%L)', :'o', '00000000-0000-0000-0000-00000000000b'), 'host cannot be removed');
+select kick_manager(:'o','00000000-0000-0000-0000-00000000000c');
+select end_auction(:'o');
+select close_auction_room(:'o');
+do $$ begin assert not exists(select 1 from public.auction_rooms where name='own'), 'owner could not close the room'; end $$;
+\echo ALL OWNER CHECKS PASSED
