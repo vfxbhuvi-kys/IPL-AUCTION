@@ -6,7 +6,7 @@ import { useOwnerId } from './useOwnerId';
 import { Home, type Entry } from './components/Home';
 import { Splash } from './components/Intro';
 import { Room } from './components/Room';
-import { addManager, answerTrade, bid, offerTrade, changeTeam, closeLot, endAuction, LOCAL_ID, newLocalGame, pickNext, removeManager, setPaused, setRetained, start } from './local';
+import { addManager, answerTrade, bid, offerTrade, changeTeam, closeLot, endAuction, LOCAL_ID, newLocalGame, pickNext, removeManager, setPaused, setRetained, setTeamName, start } from './local';
 import { supabase } from './supabase';
 import { useAuth } from './useAuth';
 import { useConnection } from './useConnection';
@@ -187,6 +187,7 @@ export default function App() {
             onPause={(paused) => phone.change((game, now) => setPaused(game, paused, now))}
             onStart={() => phone.change(start)}
             onLock={() => {}}
+            onName={(memberId, name) => phone.change((game) => setTeamName(game, memberId, name))}
             onEnd={() => phone.change(endAuction)}
             onPickNext={(playerId) => phone.change((game) => pickNext(game, playerId))}
             onKick={(memberId) => phone.change((game, now) => removeManager(game, memberId, now))}
@@ -201,6 +202,7 @@ export default function App() {
             reactions={reactions} onReact={react} onPause={(paused) => act('set_auction_paused', { p_paused: paused })}
             onStart={() => act('start_auction')}
             onLock={(locked) => act('set_room_locked', { p_locked: locked })}
+            onName={(_, name) => act('set_team_name', { p_name: name })}
             onEnd={() => act('end_auction')}
             onPickNext={(playerId) => act('pick_next_player', { p_player_id: playerId })}
             onKick={(memberId) => act('kick_manager', { p_user_id: memberId })}

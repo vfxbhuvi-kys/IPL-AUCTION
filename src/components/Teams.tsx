@@ -1,5 +1,5 @@
 import { budgetWarning, SQUAD_TARGET } from '../budget';
-import { cr, teamOf, total } from '../format';
+import { cr, teamOf, total, who } from '../format';
 import type { Member, RoomData } from '../types';
 import { isCards, noun, side } from '../vehicles';
 import { Face, HostBadge, OwnerBadge, useIsOwner } from './Brand';
@@ -78,7 +78,7 @@ export function Rivals({ data, userId, leaderId, onKick, busy }: {
               <Paddle team={team} />
               {member.user_id === data.room.host_user_id && <HostBadge />}
               <OwnerBadge userId={member.user_id} />
-              <span className="who"><b>{member.display_name}</b><small>{squad.length} {noun(kind)}s{!isCards(kind) && `, ${squad.filter((p) => p.is_overseas).length} overseas`}</small></span>
+              <span className="who"><b>{kind === 'marvel' ? who(member, kind) : member.display_name}</b><small>{squad.length} {noun(kind)}s{!isCards(kind) && `, ${squad.filter((p) => p.is_overseas).length} overseas`}</small></span>
               <strong>{cr(left)}</strong>
             </div>
             <span className="meter"><i style={{ width: `${percent}%` }} /></span>

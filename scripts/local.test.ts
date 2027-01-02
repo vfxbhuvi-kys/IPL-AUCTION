@@ -490,3 +490,14 @@ test('a Marvel room gives 50 crore and 7 characters unless the host changes it',
   assert.throws(() => bid(g, a, g.room.current_player_id!, g.players[1].base_price_cr, 12100), /full/);
 });
 
+
+test('a Marvel manager can name their team, and an empty name goes back to their own', () => {
+  let g = addManager(newLocalGame('Test', 'Asha', 'CSK', drawVehicles('marvel', 2).map(asEntry), null, 'marvel'), 'Ravi', 'MI');
+  const [a] = ids(g);
+  g = setTeamName(g, a, '  Avengers of Chennai  ');
+  assert.equal(teamOf(g.members[0], 'marvel')!.name, 'Avengers of Chennai');
+  assert.equal(teamOf(g.members[0], 'marvel')!.tag, 'AO');
+  assert.equal(who(g.members[0], 'marvel'), 'Avengers of Chennai (Asha)');
+  assert.equal(who(setTeamName(g, a, '   ').members[0], 'marvel'), 'Asha');
+  assert.equal(setTeamName(g, a, 'x'.repeat(50)).members[0].team_name!.length, 30);
+});

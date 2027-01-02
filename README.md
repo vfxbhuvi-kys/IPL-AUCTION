@@ -12,13 +12,13 @@ In car, bike and Marvel rooms the host chooses the amount each manager gets (₹
 
 The account named `bhuvanesh` has the host's controls in any room it joins, cannot be removed from one, and is shown with an owner badge.
 
-From the start of a cricket or Marvel auction, managers can trade: one player for another, plus money if the offer includes it. Rooms untouched for 30 days are deleted when someone creates a new room. After refreshing `src/players.json`, run `node scripts/price-migration.cjs <next number, from 0033>`.
+From the start of a cricket or Marvel auction, managers can trade: one player for another, plus money if the offer includes it. Rooms untouched for 30 days are deleted when someone creates a new room. After refreshing `src/players.json`, run `node scripts/price-migration.cjs <next number, from 0034>`.
 
 ## Security
 
 Browsers can only read the tables their own rooms are in; every change goes through a checked database function. `vercel.json` forces HTTPS and limits what the page may load. A daily encrypted database backup runs from `.github/workflows/backup.yml` once the repository secrets `SUPABASE_DB_URL` (the session pooler connection string) and `BACKUP_PASSPHRASE` are set. Restore with `gpg -d backup.sql.gz.gpg | gunzip | psql`.
 
-Marvel rooms start with ₹50 Cr and 7 characters per team (the host can change both). Anyone with the code can choose **Just watch**.
+Marvel rooms start with ₹50 Cr and 7 characters per team (the host can change both). Managers can name their team in the lobby. Anyone with the code can choose **Just watch**.
 
 ## Multiplayer features
 

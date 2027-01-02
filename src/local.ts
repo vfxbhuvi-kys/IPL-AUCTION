@@ -33,6 +33,12 @@ export function changeTeam(data: RoomData, userId: string, team: string): RoomDa
   return { ...data, members: data.members.map((m) => (m.user_id === userId ? { ...m, franchise_code: team, retained: [] } : m)) };
 }
 
+/** Mirrors set_team_name, trimmed to the same length. */
+export function setTeamName(data: RoomData, userId: string, name: string): RoomData {
+  const team_name = name.trim().slice(0, 30) || null;
+  return { ...data, members: data.members.map((m) => (m.user_id === userId ? { ...m, team_name } : m)) };
+}
+
 /** The host removes a manager. Their bids are dropped and their players leave the auction with them. */
 export function removeManager(data: RoomData, userId: string, now: number): RoomData {
   const { room } = data;

@@ -220,3 +220,11 @@ reset role;
 select who('d'); select set_room_locked(:'w',false);
 select who('e'); select refused(format('select join_auction_room(%L,''Viewer'',''RCB'')', :'wc'), 'already has 2 managers');
 \echo ALL WATCHING CHECKS PASSED
+
+-- Team names: each manager names only their own, up to 30 characters.
+\echo team names
+select who('d'); select set_team_name(:'w','  Earth Defenders  ');
+do $$ begin assert (select team_name from public.room_members m join public.auction_rooms r on r.id=m.room_id where r.name='watch' and m.user_id='00000000-0000-0000-0000-00000000000d')='Earth Defenders', 'not saved'; end $$;
+select refused(format('select set_team_name(%L,%L)', :'w', repeat('x',31)), 'team_name_length');
+select who('9'); select refused(format('select set_team_name(%L,''Spy'')', :'w'), 'You are not in this room');
+\echo ALL TEAM NAME CHECKS PASSED

@@ -13,12 +13,17 @@ const initials = (name: string) => {
 /** The franchise in a cricket room, the garage in a car or bike room, or the manager's own name in a Marvel room. */
 export const teamOf = (member?: Member, kind?: Kind) => {
   const team = teamsFor(kind).find((f) => f.short === member?.franchise_code);
-  return team && member && kind === 'marvel' ? { ...team, name: member.display_name, tag: initials(member.display_name) } : team;
+  if (!team || !member || kind !== 'marvel') return team;
+  const name = member.team_name || member.display_name;
+  return { ...team, name, tag: initials(name) };
 };
 export const tagOf = (member?: Member, kind?: Kind) => {
   const team = teamOf(member, kind);
   return team?.tag ?? team?.short ?? '';
 };
-/** A manager with their team's short name. A Marvel team is the manager, so the name stands alone. */
-export const who = (member?: Member, kind?: Kind) => (kind === 'marvel' ? `${member?.display_name}` : `${member?.display_name} (${tagOf(member, kind)})`);
+/** A manager with their team. A Marvel team shows its chosen name, or just the manager's. */
+export const who = (member?: Member, kind?: Kind) => {
+  if (kind !== 'marvel') return `${member?.display_name} (${tagOf(member, kind)})`;
+  return member?.team_name ? `${member.team_name} (${member.display_name})` : `${member?.display_name}`;
+};
 export const total = (players: LotPlayer[]) => players.reduce((sum, p) => sum + Number(p.sold_price_cr ?? 0), 0);
