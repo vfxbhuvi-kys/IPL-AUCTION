@@ -10,6 +10,17 @@ const cors = {
 const reply = (status: number, body: Record<string, unknown>) =>
   new Response(JSON.stringify(body), { status, headers: { ...cors, 'Content-Type': 'application/json' } });
 
+// Asks Have I Been Pwned. Only the first five characters of the password's hash leave this server.
+// If the service cannot be reached, sign-up still works.
+async function leaked(password: string) {
+  const digest = await crypto.subtle.digest('SHA-1', new TextEncoder().encode(password));
+  const hash = [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, '0')).join('').toUpperCase();
+  try {
+    const found = await fetch(`https://api.pwnedpasswords.com/range/${hash.slice(0, 5)}`, { signal: AbortSignal.timeout(3000) });
+    return found.ok && (await found.text()).includes(`${hash.slice(5)}:`);
+  } catch { return false; }
+}
+
 Deno.serve(async (request) => {
   if (request.method === 'OPTIONS') return new Response('ok', { headers: cors });
   if (request.method !== 'POST') return reply(405, { error: 'Use POST.' });
@@ -25,6 +36,8 @@ Deno.serve(async (request) => {
   const ip = request.headers.get('x-forwarded-for')?.split(',')[0].trim() || 'unknown';
   const { data: allowed } = await admin.rpc('allow_signup', { p_ip: ip });
   if (allowed === false) return reply(429, { error: 'Too many new accounts from this network. Try again in an hour.' });
+
+  if (await leaked(password)) return reply(400, { error: 'That password has appeared in a data leak. Choose another.' });
 
   const { error } = await admin.auth.admin.createUser({
     email: `${username.toLowerCase()}@players.auction-arena.invalid`,

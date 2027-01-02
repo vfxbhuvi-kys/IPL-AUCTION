@@ -3,7 +3,7 @@ import { REACTIONS } from './auction';
 import { coalesce } from './coalesce';
 import { needsPlayers, type Seen } from './sync';
 import { supabase } from './supabase';
-import type { Bid, LotPlayer, Member, Room, RoomData } from './types';
+import type { Bid, LotPlayer, Member, Room, RoomData, Trade } from './types';
 
 export type Reaction = { key: string; userId: string; emoji: string; x: number };
 
@@ -20,7 +20,7 @@ export function useRoom(roomId: string, userId: string, onError: (message: strin
   const wanted = useRef(roomId);
   wanted.current = roomId;
   // The player list is large and only changes when a lot opens or closes, so it is kept between downloads.
-  const squad = useRef<{ seen: Seen | null; players: LotPlayer[] }>({ seen: null, players: [] });
+  const squad = useRef<{ seen: Seen | null; players: LotPlayer[]; trades: Trade[] }>({ seen: null, players: [], trades: [] });
   const lastClose = useRef(0);
   const lastNext = useRef(0);
   const [reactions, setReactions] = useState<Reaction[]>([]);
@@ -45,19 +45,24 @@ export function useRoom(roomId: string, userId: string, onError: (message: strin
       if (players.error) throw new Error(players.error.message);
       if (wanted.current !== roomId) return;
       squad.current.players = players.data as LotPlayer[];
+      // Offers only exist once the auction is over. Every offer and answer touches the room row.
+      squad.current.trades = status === 'completed'
+        ? ((await supabase.from('auction_trades').select('*').eq('room_id', roomId).order('created_at')).data ?? []) as Trade[]
+        : [];
     }
     squad.current.seen = seen;
     setData({
       room: room.data as Room,
       members: members.data as Member[],
       players: squad.current.players,
+      trades: squad.current.trades,
       bids: bids.data as Bid[],
     });
   }), [roomId, onGone]);
 
   useEffect(() => {
     setData(null);
-    squad.current = { seen: null, players: [] };
+    squad.current = { seen: null, players: [], trades: [] };
     if (!supabase || !roomId || !userId) return;
     const client = supabase;
     const sync = () => { refresh().catch(() => {}); };

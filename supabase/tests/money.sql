@@ -77,4 +77,40 @@ delete from auth.users where id='00000000-0000-0000-0000-000000000002';
 do $$ begin
  assert not exists(select 1 from public.auction_players where sold_to='00000000-0000-0000-0000-000000000002'), 'bought players left behind';
 end $$;
+
+
+-- Trading: after the auction only, and money moves from one purse to the other.
+\echo trading
+select be(1);
+insert into auth.users(id,email) values ('00000000-0000-0000-0000-000000000004','u4@x');
+select create_auction_room('swap','Host','[{"id":"p","name":"P","base":2},{"id":"q","name":"Q","base":5,"overseas":true}]',10,2,1)->>'room_id' as t \gset
+select invite_code as tc from auction_rooms where id=:'t' \gset
+select join_auction_room(:'tc','Host','CSK'); select be(4); select join_auction_room(:'tc','Four','MI');
+select be(1); select start_auction(:'t');
+select place_auction_bid(:'t', lot(:'t'), 2); select finish_lot(:'t');
+select be(4); select place_auction_bid(:'t', lot(:'t'), 5);
+select be(1);
+select id as p from auction_players where room_id=:'t' and source_player_id='p' \gset
+select id as q from auction_players where room_id=:'t' and source_player_id='q' \gset
+select refused(format('select offer_trade(%L,%L,%L,0)', :'t', :'p', :'q'), 'after the auction');
+select finish_lot(:'t');
+select refused(format('select offer_trade(%L,%L,%L,0)', :'t', :'q', :'p'), 'own player');
+select refused(format('select offer_trade(%L,%L,%L,5.01)', :'t', :'p', :'q'), 'more than was paid');
+select offer_trade(:'t', :'p', :'q', 1.5);
+select id as offer from auction_trades where room_id=:'t' \gset
+select refused(format('select answer_trade(%L,%L,true)', :'t', :'offer'), 'Only the other manager');
+select be(4); select answer_trade(:'t', :'offer', true);
+select refused(format('select answer_trade(%L,%L,true)', :'t', :'offer'), 'no longer open');
+do $$ begin
+ assert (select sum(sold_price_cr) from public.auction_players where sold_to='00000000-0000-0000-0000-000000000001' and source_player_id='q') = 3.5, 'buyer side';
+ assert (select sum(sold_price_cr) from public.auction_players where sold_to='00000000-0000-0000-0000-000000000004' and source_player_id='p') = 3.5, 'seller side';
+ assert not has_table_privilege('authenticated','public.auction_trades','insert') or (select relrowsecurity from pg_class where relname='auction_trades'), 'trades are writable';
+end $$;
+
+-- Rooms untouched for 30 days are removed when a new one is made; newer ones stay.
+update auction_rooms set updated_at=now()-interval '31 days' where id=:'t';
+update auction_rooms set updated_at=now()-interval '29 days' where id=:'room';
+select be(1); select create_auction_room('new','Host','[{"id":"z","name":"Z","base":1}]');
+select refused(format('select 1/count(*) from auction_rooms where id=%L', :'t'), 'division by zero');
+do $$ begin assert exists(select 1 from public.auction_rooms where name='money'), 'a 29 day old room was removed'; end $$;
 \echo ALL MONEY CHECKS PASSED

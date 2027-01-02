@@ -2,7 +2,7 @@
 import { BID_SECONDS, franchises, jumpBid, JUMPS, keptBy, nextBid, RETAIN_LIMIT, RESULT_SECONDS, type Player } from './auction';
 import { DEFAULT_PURSE, MAX_MANAGERS } from './settings';
 import type { Kind, PoolEntry } from './vehicles';
-import type { LotPlayer, Member, RoomData } from './types';
+import type { LotPlayer, Member, RoomData, Trade } from './types';
 
 export const LOCAL_ID = 'local';
 const SQUAD_LIMIT = 25;
@@ -225,5 +225,51 @@ export function reopen(data: RoomData, now: number): RoomData {
       ...data.room, paused_at: iso(now),
       bid_deadline: data.room.current_player_id ? iso(now + BID_SECONDS * 1000) : null,
     },
+  };
+}
+
+/** Mirrors private.check_trade: raises if the trade is not allowed. */
+function checkTrade(data: RoomData, from: string, give: string, get: string, cash: number) {
+  const { room, players } = data;
+  if (room.status !== 'completed') throw new Error('Trades open after the auction.');
+  if (room.kind === 'car' || room.kind === 'bike') throw new Error('Only cricket and Marvel auctions have trades.');
+  const mine = players.find((p) => p.id === give && p.sold_to === from);
+  if (!mine) throw new Error('You can only give your own player.');
+  const theirs = players.find((p) => p.id === get && p.sold_to && p.sold_to !== from);
+  if (!theirs) throw new Error('Choose a player from another manager.');
+  if (!(cash >= 0)) throw new Error('Enter the money as zero or more.');
+  if (paise(cash) > paise(theirs.sold_price_cr!)) throw new Error('You cannot add more than was paid for their player.');
+  const spent = players.filter((p) => p.sold_to === from).reduce((sum, p) => sum + p.sold_price_cr!, 0);
+  if (paise(spent + cash) > paise(room.purse_cr)) throw new Error('Not enough purse remaining.');
+  for (const [who, leaving, arrives] of [[from, mine, theirs], [theirs.sold_to!, theirs, mine]] as const) {
+    if (arrives.is_overseas && players.filter((p) => p.sold_to === who && p.is_overseas && p !== leaving).length >= room.overseas_limit) {
+      throw new Error('That would break the overseas limit.');
+    }
+  }
+  return { mine, theirs };
+}
+
+export function offerTrade(data: RoomData, from: string, give: string, get: string, cash: number): RoomData {
+  const { theirs } = checkTrade(data, from, give, get, cash);
+  const trades = data.trades ?? [];
+  const trade: Trade = { id: `trade-${trades.length + 1}`, from_user: from, to_user: theirs.sold_to!, give_player: give, get_player: get, cash_cr: cash, status: 'pending' };
+  return { ...data, trades: [...trades, trade] };
+}
+
+/** The money travels with the prices, so every purse sum keeps working unchanged. */
+export function answerTrade(data: RoomData, tradeId: string, accept: boolean): RoomData {
+  const trade = data.trades?.find((t) => t.id === tradeId && t.status === 'pending');
+  if (!trade) throw new Error('That offer is no longer open.');
+  let { players } = data;
+  if (accept) {
+    const { mine, theirs } = checkTrade(data, trade.from_user, trade.give_player, trade.get_player, trade.cash_cr);
+    players = players.map((p) => p === theirs ? { ...p, sold_to: trade.from_user, sold_price_cr: (paise(mine.sold_price_cr!) + paise(trade.cash_cr)) / 100 }
+      : p === mine ? { ...p, sold_to: trade.to_user, sold_price_cr: (paise(theirs.sold_price_cr!) - paise(trade.cash_cr)) / 100 } : p);
+  }
+  const moved = [trade.give_player, trade.get_player];
+  return {
+    ...data, players,
+    trades: data.trades!.map((t) => t === trade ? { ...t, status: accept ? 'accepted' as const : 'rejected' as const }
+      : accept && t.status === 'pending' && (moved.includes(t.give_player) || moved.includes(t.get_player)) ? { ...t, status: 'rejected' as const } : t),
   };
 }

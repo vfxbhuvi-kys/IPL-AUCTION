@@ -177,3 +177,12 @@ input, select { background: #f7f8fc; }
   .clock.urgent { background: var(--leather); }
 }
 @media (max-width: 600px) and (max-height: 700px) { .showcase .tcard .portrait { height: 160px; } }
+
+/* Trades, on the results card */
+.trades { display: grid; gap: 12px; justify-self: stretch; text-align: left; }
+.trades form { display: grid; gap: 10px; }
+.trades select { min-width: 0; }
+.trades ul { display: grid; gap: 8px; }
+.trades li { display: grid; gap: 8px; padding: 10px 12px; border-radius: 14px; background: #f2f4f9; font-size: 14px; }
+.trades li .primary, .trades li .secondary { padding: 8px 18px; font-size: 14px; }
+.trades em { font-style: normal; font-weight: 800; }

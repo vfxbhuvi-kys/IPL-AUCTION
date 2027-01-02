@@ -1,9 +1,9 @@
 // Run with: npm test
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { allPlayers, drawPool, franchises, type Player } from '../src/auction';
-import { addManager, bid, changeTeam, endAuction, newLocalGame, pickNext, removeManager, reopen, setPaused, setRetained, start, tick } from '../src/local';
+import { addManager, answerTrade, bid, changeTeam, offerTrade, endAuction, newLocalGame, pickNext, removeManager, reopen, setPaused, setRetained, start, tick } from '../src/local';
 import { awards } from '../src/awards';
 import { cr } from '../src/format';
 import { budgetWarning } from '../src/budget';
@@ -12,7 +12,7 @@ import { asEntry, drawVehicles, garages, teamsFor, vehicles } from '../src/vehic
 import { heroById, heroes } from '../src/heroes';
 import { roomSettings } from '../src/settings';
 import { needsPlayers } from '../src/sync';
-import { lotCount } from '../src/auction';
+import { keptBy, lotCount } from '../src/auction';
 import { tier } from '../src/tier';
 import { teamOf, who } from '../src/format';
 
@@ -386,9 +386,55 @@ test('on one phone the purse can be spent to the last paisa and no further', () 
   assert.throws(() => bid(g, a, g.room.current_player_id!, 2.05, 24100), /purse/);
 });
 
-test('the database price list matches the players that can be retained', () => {
-  const sql = readFileSync('supabase/migrations/0023_retention_prices.sql', 'utf8');
+test('the database price list matches every player', () => {
+  const sql = readFileSync(`supabase/migrations/${readdirSync('supabase/migrations').filter((f) => f.endsWith('retention_prices.sql')).sort().pop()}`, 'utf8');
   const listed = [...sql.matchAll(/\('(\d+)','(\w+)',([\d.]+)\)/g)].map(([, id, team, price]) => `${id} ${team} ${Number(price)}`);
-  const expected = allPlayers.filter((p) => p.how !== 'auction').map((p) => `${p.id} ${p.actualTeam} ${p.actualSoldPrice}`);
+  const expected = allPlayers.map((p) => `${p.id} ${p.actualTeam} ${p.actualSoldPrice}`);
   assert.deepEqual(listed.sort(), expected.sort());
+});
+
+/** Two finished squads: Asha holds the first lot (bought for 2), Ravi the second (bought for 5, overseas). */
+const traded = (kind: 'cricket' | 'marvel' | 'car' = 'cricket') => {
+  let g = newLocalGame('Test', 'Asha', 'CSK', [player(1), player(2, { base: 5, overseas: true })], null, kind, { purse: 10, maxManagers: 15 });
+  g = start(addManager(g, 'Ravi', 'MI'), 0);
+  const [a, b] = ids(g);
+  g = tick(tick(bid(g, a, g.room.current_player_id!, 2, 100), 8000), 12000);
+  g = tick(tick(bid(g, b, g.room.current_player_id!, 5, 12100), 20000), 24000);
+  return { g, a, b, mine: 'lot-1', theirs: 'lot-2' };
+};
+const spent = (g: ReturnType<typeof two>, user: string) => g.players.filter((p) => p.sold_to === user).reduce((sum, p) => sum + p.sold_price_cr!, 0);
+
+test('an accepted trade swaps the players and moves the money from one purse to the other', () => {
+  const { g, a, b, mine, theirs } = traded();
+  const offered = offerTrade(g, a, mine, theirs, 1.5);
+  assert.equal(offered.players.find((p) => p.id === mine)!.sold_to, a); // nothing moves until accepted
+  const done = answerTrade(offered, offered.trades![0].id, true);
+  assert.equal(done.players.find((p) => p.id === mine)!.sold_to, b);
+  assert.equal(done.players.find((p) => p.id === theirs)!.sold_to, a);
+  assert.equal(spent(done, a), 3.5);
+  assert.equal(spent(done, b), 3.5);
+  assert.equal(done.trades![0].status, 'accepted');
+});
+
+test('a rejected trade changes nothing', () => {
+  const { g, a, mine, theirs } = traded('marvel');
+  const offered = offerTrade(g, a, mine, theirs, 0);
+  const done = answerTrade(offered, offered.trades![0].id, false);
+  assert.deepEqual(done.players, g.players);
+  assert.throws(() => answerTrade(done, done.trades![0].id, true), /no longer open/);
+});
+
+test('trades are for finished cricket and marvel auctions, within the purse', () => {
+  const { g, a, mine, theirs } = traded();
+  assert.throws(() => offerTrade({ ...g, room: { ...g.room, status: 'live' } }, a, mine, theirs, 0), /after the auction/);
+  assert.throws(() => offerTrade(traded('car').g, a, mine, theirs, 0), /cricket and Marvel/);
+  assert.throws(() => offerTrade(g, a, theirs, mine, 0), /own player/);
+  assert.throws(() => offerTrade(g, a, mine, theirs, 5.01), /more than was paid/);
+  assert.throws(() => offerTrade(g, a, mine, theirs, -1), /money/);
+  assert.throws(() => offerTrade({ ...g, room: { ...g.room, purse_cr: 4 } }, a, mine, theirs, 2.5), /purse/);
+  assert.throws(() => offerTrade({ ...g, room: { ...g.room, overseas_limit: 0 } }, a, mine, theirs, 0), /overseas/);
+});
+
+test('players bought at the real auction can be retained too', () => {
+  assert.equal(keptBy(player(1, { how: 'auction', actualTeam: 'MI' })), 'MI');
 });

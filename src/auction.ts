@@ -62,8 +62,8 @@ export function drawPool(size: number, lastGame: Set<number> = new Set(), random
   return auctionOrder(shuffled([...pick(lakh, lakhCount), ...pick(crore, size - lakhCount)], random), random);
 }
 
-/** The team that kept or traded for this player before the real auction. */
-export const keptBy = (p: Player) => (p.how === 'auction' ? null : p.actualTeam);
+/** The team a manager can retain this player from: whoever has them for IPL 2027. */
+export const keptBy = (p: Player): string | null => p.actualTeam || null;
 
 /**
  * With retentions on, every player goes into the room: the draw first, then the rest as reserves.

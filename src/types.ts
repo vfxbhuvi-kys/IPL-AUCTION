@@ -19,4 +19,5 @@ export type LotPlayer = {
   retained_by?: string | null;
 };
 export type Bid = { id: string; player_id: string; bidder_user_id: string; amount_cr: number; round_no: number };
-export type RoomData = { room: Room; members: Member[]; players: LotPlayer[]; bids: Bid[] };
+export type Trade = { id: string; from_user: string; to_user: string; give_player: string; get_player: string; cash_cr: number; status: 'pending' | 'accepted' | 'rejected' };
+export type RoomData = { room: Room; members: Member[]; players: LotPlayer[]; bids: Bid[]; trades?: Trade[] };

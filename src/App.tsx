@@ -6,7 +6,7 @@ import { useOwnerId } from './useOwnerId';
 import { Home, type Entry } from './components/Home';
 import { Splash } from './components/Intro';
 import { Room } from './components/Room';
-import { addManager, bid, changeTeam, closeLot, endAuction, LOCAL_ID, newLocalGame, pickNext, removeManager, setPaused, setRetained, start } from './local';
+import { addManager, answerTrade, bid, offerTrade, changeTeam, closeLot, endAuction, LOCAL_ID, newLocalGame, pickNext, removeManager, setPaused, setRetained, start } from './local';
 import { supabase } from './supabase';
 import { useAuth } from './useAuth';
 import { useConnection } from './useConnection';
@@ -186,7 +186,9 @@ export default function App() {
             onRetain={(memberId, ids) => phone.change((game) => setRetained(game, memberId, ids))}
             onTeam={(memberId, team) => phone.change((game) => changeTeam(game, memberId, team))}
             onBid={(playerId, amount, bidder) => phone.change((game, now) => bid(game, bidder!, playerId, amount, now))}
-            onUnsold={() => phone.change((game, now) => closeLot(game, now, true))} />
+            onUnsold={() => phone.change((game, now) => closeLot(game, now, true))}
+            onOffer={(from, give, get, cash) => phone.change((game) => offerTrade(game, from, give, get, cash))}
+            onAnswer={(id, accept) => phone.change((game) => answerTrade(game, id, accept))} />
         ) : !local && roomId && userId && data ? (
           <Room data={data} userId={userId} msLeft={msLeft} msToNext={msToNext} busy={busy} onClose={closeRoom} onCopy={copy} onExit={exit}
             reactions={reactions} onReact={react} onPause={(paused) => act('set_auction_paused', { p_paused: paused })}
@@ -197,7 +199,9 @@ export default function App() {
             onRetain={(_, ids) => act('set_my_retentions', { p_ids: ids })}
             onTeam={(_, team) => { localStorage.setItem('auction-team', team); void act('change_my_team', { p_franchise_code: team }); }}
             onBid={(playerId, amount) => act('place_auction_bid', { p_player_id: playerId, p_expected_cr: amount })}
-            onUnsold={() => act('close_auction_lot', { p_force_unsold: true })} />
+            onUnsold={() => act('close_auction_lot', { p_force_unsold: true })}
+            onOffer={(_, give, get, cash) => act('offer_trade', { p_give: give, p_get: get, p_cash: cash })}
+            onAnswer={(id, accept) => act('answer_trade', { p_trade_id: id, p_accept: accept })} />
         ) : connected && !supabase ? (
           <p className="blank">The auction is not connected. Add VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY to .env.local (or your host’s settings), then restart.</p>
         ) : connected && !ready ? (
