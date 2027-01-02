@@ -1,7 +1,7 @@
 // The auction run on one phone, for when there is no internet. Mirrors the rules in supabase/migrations.
-import { BID_SECONDS, franchises, jumpBid, JUMPS, keptBy, nextBid, RETAIN_LIMIT, RESULT_SECONDS, type Player } from './auction';
+import { BID_SECONDS, jumpBid, JUMPS, keptBy, nextBid, RETAIN_LIMIT, RESULT_SECONDS, type Player } from './auction';
 import { DEFAULT_PURSE, MAX_MANAGERS, SQUAD_LIMIT } from './settings';
-import type { Kind, PoolEntry } from './vehicles';
+import { teamsFor, type Kind, type PoolEntry } from './vehicles';
 import type { LotPlayer, Member, RoomData, Trade } from './types';
 
 export const LOCAL_ID = 'local';
@@ -14,7 +14,7 @@ const paise = (value: number) => Math.round(value * 100);
 function member(data: RoomData, name: string, team: string): Member {
   const display = name.trim().slice(0, 32);
   if (!display) throw new Error('Enter a name for the manager.');
-  if (!franchises.some((f) => f.short === team)) throw new Error('Choose a team.');
+  if (!teamsFor(data.room.kind).some((f) => f.short === team)) throw new Error('Choose a team.');
   if (data.members.some((m) => m.franchise_code === team)) throw new Error('That team is taken.');
   if (data.members.length >= (data.room.max_managers ?? MAX_MANAGERS)) throw new Error('The room is full.');
   return { room_id: LOCAL_ID, user_id: `local-${Math.max(0, ...data.members.map((m) => Number(m.user_id.slice(6)))) + 1}`, display_name: display, franchise_code: team };
@@ -28,7 +28,7 @@ export function addManager(data: RoomData, name: string, team: string): RoomData
 /** In the lobby a manager may move to any free team. Their picks from the old team are dropped. */
 export function changeTeam(data: RoomData, userId: string, team: string): RoomData {
   if (data.room.status !== 'lobby') throw new Error('Teams are locked once the auction starts.');
-  if (!franchises.some((f) => f.short === team)) throw new Error('Choose a team.');
+  if (!teamsFor(data.room.kind).some((f) => f.short === team)) throw new Error('Choose a team.');
   if (data.members.some((m) => m.franchise_code === team && m.user_id !== userId)) throw new Error('That team is taken.');
   return { ...data, members: data.members.map((m) => (m.user_id === userId ? { ...m, franchise_code: team, retained: [] } : m)) };
 }

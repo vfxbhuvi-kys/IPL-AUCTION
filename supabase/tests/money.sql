@@ -228,3 +228,23 @@ do $$ begin assert (select team_name from public.room_members m join public.auct
 select refused(format('select set_team_name(%L,%L)', :'w', repeat('x',31)), 'team_name_length');
 select who('9'); select refused(format('select set_team_name(%L,''Spy'')', :'w'), 'You are not in this room');
 \echo ALL TEAM NAME CHECKS PASSED
+
+-- Marvel rooms seat 25; cricket stays at 15.
+\echo big rooms
+insert into auth.users(id,email) select ('10000000-0000-0000-0000-0000000000'||lpad(i::text,2,'0'))::uuid, 'big'||i||'@x' from generate_series(1,26) i;
+create or replace function big(i int) returns void language sql as $$ select set_config('test.uid','10000000-0000-0000-0000-0000000000'||lpad(i::text,2,'0'),false) $$;
+select big(1); select create_auction_room('big','Host','[{"id":"a","name":"A","base":1}]',50,7,8)->>'room_id' as g \gset
+select invite_code as gc from auction_rooms where id=:'g' \gset
+select refused(format('select set_room_limit(%L,25)', :'g'), 'max_managers');  -- still a cricket room
+select set_room_kind(:'g','marvel'); select set_room_limit(:'g',25);
+do $$
+declare codes text[]:=array['CSK','MI','RCB','KKR','SRH','RR','DC','PBKS','GT','LSG','DCH','PWI','RPS','KTK','GL','M16','M17','M18','M19','M20','M21','M22','M23','M24','M25'];
+        c text:=(select invite_code from public.auction_rooms where name='big');
+begin
+ for i in 1..25 loop perform big(i); perform public.join_auction_room(c,'P'||i,codes[i]); end loop;
+end $$;
+select big(26); select refused(format('select join_auction_room(%L,''Late'',''M25'')', :'gc'), 'already has 25 managers');
+select big(2); select change_my_team(:'g','MI');
+select refused(format('select change_my_team(%L,''M26'')', :'g'), 'valid franchise');
+select who('d'); select refused(format('select join_auction_room(%L,''D'',''M16'')', :'wc'), 'valid franchise');
+\echo ALL BIG ROOM CHECKS PASSED

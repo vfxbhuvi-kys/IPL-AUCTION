@@ -17,7 +17,7 @@ import { Trades } from './Trades';
 import { tier } from '../tier';
 import { cr, tagOf, teamOf, total, who } from '../format';
 import { heroById, heroScore } from '../heroes';
-import { MAX_MANAGERS } from '../settings';
+import { MAX_MANAGERS, VOICE_CHAT } from '../settings';
 import { isCards, noun, side, teamsFor, vehicleById } from '../vehicles';
 
 type Props = {
@@ -31,9 +31,6 @@ type Props = {
   /** Set when the auction runs on this one phone, with no internet. */
   local?: { onAddManager: (name: string, team: string) => void };
 };
-
-/** The Discord server where managers talk during an auction. */
-const VOICE_CHAT = 'https://discord.gg/WzGqG8w8T';
 
 export function Room(props: Props) {
   const { data, userId, onCopy, onExit } = props;

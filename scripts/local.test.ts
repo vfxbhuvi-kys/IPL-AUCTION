@@ -309,7 +309,7 @@ test('a marvel team is called by its manager’s name only', () => {
   assert.equal(team.tag, 'SR');
   assert.equal(who(g.members[0], 'marvel'), 'Siddharth Raja');
   assert.equal(who(g.members[0], 'car'), 'Siddharth Raja (RED)');
-  assert.deepEqual(teamsFor('marvel').map((t) => t.short), franchises.map((f) => f.short));
+  assert.deepEqual(teamsFor('marvel').slice(0, 15).map((t) => t.short), franchises.map((f) => f.short)); // the rest are Marvel-only seats
 });
 
 test('a marvel auction is won by the best five characters on their four scores', () => {
@@ -366,7 +366,7 @@ test('only MCU characters are drawn, while older rooms still know the rest', () 
   const names = new Set(heroes.map((h) => h.name));
   assert.ok(names.has('Iron Man') && names.has('Jean Grey') && names.has('Deadpool'));
   for (const name of ['Storm', 'Rogue', 'Venom', 'Morbius', 'Carnage', 'Apocalypse']) assert.ok(!names.has(name), name);
-  assert.equal(heroes.length, 150);
+  assert.equal(heroes.length, 175);
   assert.equal(heroById.get('hero-storm')?.name, 'Storm');
 });
 
@@ -500,4 +500,15 @@ test('a Marvel manager can name their team, and an empty name goes back to their
   assert.equal(who(g.members[0], 'marvel'), 'Avengers of Chennai (Asha)');
   assert.equal(who(setTeamName(g, a, '   ').members[0], 'marvel'), 'Asha');
   assert.equal(setTeamName(g, a, 'x'.repeat(50)).members[0].team_name!.length, 30);
+});
+
+test('a Marvel room seats up to 25 managers, other rooms 15', () => {
+  assert.equal(teamsFor('marvel').length, 25);
+  assert.equal(new Set(teamsFor('marvel').map((t) => t.short)).size, 25);
+  assert.equal(teamsFor('cricket').length, 15);
+  assert.equal(roomSettings('marvel', '', 99).maxManagers, 25);
+  assert.equal(roomSettings('car', '', 99).maxManagers, 15);
+  let g = newLocalGame('Test', 'M1', 'CSK', drawVehicles('marvel', 2).map(asEntry), null, 'marvel', { purse: 50, maxManagers: 25, squadLimit: 7 });
+  for (const seat of teamsFor('marvel').slice(1)) g = addManager(g, seat.name, seat.short);
+  assert.equal(g.members.length, 25);
 });
