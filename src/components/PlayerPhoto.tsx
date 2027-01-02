@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { heroById } from '../heroes';
+import heroPhotos from '../hero-photos.json';
 import mine from '../my-photos.json';
 import photos from '../photos.json';
 import type { LotPlayer } from '../types';
@@ -10,10 +11,10 @@ const byId = photos as Record<string, Photo>;
 const own = mine as Record<string, string>; // your own photos, by player name
 const ROLE_COLOR: Record<string, string> = { Batter: '#2633b4', Bowler: '#c11f2e', 'All-rounder': '#6b2fa0', 'WK-Batter': '#0f7a5a', Hero: '#1f4e9c', 'Anti-hero': '#4b2a6b', Villain: '#7a1420' };
 
-/** A credited Wikimedia photo where one exists, otherwise a drawn card in the role's colour. */
+/** A credited Wikimedia photo (for characters, of someone in costume) where one exists, otherwise a drawn card in the role's colour. */
 export function PlayerPhoto({ player }: { player: LotPlayer }) {
   const [failed, setFailed] = useState('');
-  const photo: Photo | undefined = own[player.player_name] ? { src: own[player.player_name] } : vehicleById.get(player.source_player_id)?.photo ?? byId[player.source_player_id];
+  const photo: Photo | undefined = own[player.player_name] ? { src: own[player.player_name] } : vehicleById.get(player.source_player_id)?.photo ?? byId[player.source_player_id] ?? (heroPhotos as Record<string, Photo>)[player.source_player_id];
   const initials = player.player_name.split(' ').map((word) => word[0]).slice(0, 2).join('');
   const hero = heroById.has(player.source_player_id);
   return (

@@ -1,0 +1,140 @@
+{
+ "hero-thor": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/10.13.12RaurenuByLuigiNovi1.jpg/500px-10.13.12RaurenuByLuigiNovi1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "page": "https://commons.wikimedia.org/wiki/File:10.13.12RaurenuByLuigiNovi1.jpg",
+  "author": "Nightscream",
+  "licence": "CC BY 3.0"
+ },
+ "hero-black-panther": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/Black_Panther_cosplay.jpg/500px-Black_Panther_cosplay.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "page": "https://commons.wikimedia.org/wiki/File:Black_Panther_cosplay.jpg",
+  "author": "tinyfroglet",
+  "licence": "CC BY 2.0"
+ },
+ "hero-doctor-strange": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/DragonCon_2012_-_Marvel_and_Avengers_photoshoot_%288082156630%29.jpg/500px-DragonCon_2012_-_Marvel_and_Avengers_photoshoot_%288082156630%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "page": "https://commons.wikimedia.org/wiki/File:DragonCon_2012_-_Marvel_and_Avengers_photoshoot_(8082156630).jpg",
+  "author": "Kyle Nishioka from Kaneohe, USA",
+  "licence": "CC BY 2.0"
+ },
+ "hero-rocket-raccoon": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Dragon_Con_2012_-_Rocket_Raccoon_cosplay_%288082150426%29.jpg/500px-Dragon_Con_2012_-_Rocket_Raccoon_cosplay_%288082150426%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "page": "https://commons.wikimedia.org/wiki/File:Dragon_Con_2012_-_Rocket_Raccoon_cosplay_(8082150426).jpg",
+  "author": "Kyle Nishioka from Kaneohe, USA",
+  "licence": "CC BY 2.0"
+ },
+ "hero-war-machine": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Anime_Expo_2011_-_Iron_Man_and_War_Machine_%285893319658%29.jpg/500px-Anime_Expo_2011_-_Iron_Man_and_War_Machine_%285893319658%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "page": "https://commons.wikimedia.org/wiki/File:Anime_Expo_2011_-_Iron_Man_and_War_Machine_(5893319658).jpg",
+  "author": "The Conmunity -  Pop Culture Geek from Los Angeles, CA, USA",
+  "licence": "CC BY 2.0"
+ },
+ "hero-iron-fist": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/Iron_fist_%283262394608%29.jpg/500px-Iron_fist_%283262394608%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "page": "https://commons.wikimedia.org/wiki/File:Iron_fist_(3262394608).jpg",
+  "author": "istolethetv from Hong Kong, China",
+  "licence": "CC BY 2.0"
+ },
+ "hero-cyclops": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/Cyclops_cosplay.jpg/500px-Cyclops_cosplay.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "page": "https://commons.wikimedia.org/wiki/File:Cyclops_cosplay.jpg",
+  "author": "pop culture geek",
+  "licence": "CC BY 2.0"
+ },
+ "hero-beast": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/Beast_cosplayer.jpg/500px-Beast_cosplayer.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "page": "https://commons.wikimedia.org/wiki/File:Beast_cosplayer.jpg",
+  "author": "greyloch from Washington, DC, area, U.S.A.",
+  "licence": "CC BY-SA 2.0"
+ },
+ "hero-nick-fury": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/DragonCon_2012_-_Marvel_and_Avengers_photoshoot_%288082141198%29.jpg/500px-DragonCon_2012_-_Marvel_and_Avengers_photoshoot_%288082141198%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "page": "https://commons.wikimedia.org/wiki/File:DragonCon_2012_-_Marvel_and_Avengers_photoshoot_(8082141198).jpg",
+  "author": "Kyle Nishioka from Kaneohe, USA",
+  "licence": "CC BY 2.0"
+ },
+ "hero-okoye": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/San_Diego_Comic-Con_2018_-_Okoye_cosplay_%2829723987478%29.jpg/500px-San_Diego_Comic-Con_2018_-_Okoye_cosplay_%2829723987478%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "page": "https://commons.wikimedia.org/wiki/File:San_Diego_Comic-Con_2018_-_Okoye_cosplay_(29723987478).jpg",
+  "author": "Gage Skidmore from Peoria, AZ, United States of America",
+  "licence": "CC BY-SA 2.0"
+ },
+ "hero-peggy-carter": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/2014_Dragon_Con_Cosplay_-_Agent_Peggy_Carter_%2815120745681%29.jpg/500px-2014_Dragon_Con_Cosplay_-_Agent_Peggy_Carter_%2815120745681%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "page": "https://commons.wikimedia.org/wiki/File:2014_Dragon_Con_Cosplay_-_Agent_Peggy_Carter_(15120745681).jpg",
+  "author": "Amy from United States",
+  "licence": "CC BY 2.0"
+ },
+ "hero-yondu": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/Awesome_Con_2017_-_Yondu_cosplay_%2835417030311%29.jpg/500px-Awesome_Con_2017_-_Yondu_cosplay_%2835417030311%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "page": "https://commons.wikimedia.org/wiki/File:Awesome_Con_2017_-_Yondu_cosplay_(35417030311).jpg",
+  "author": "S Pakhrin from DC, USA",
+  "licence": "CC BY 2.0"
+ },
+ "hero-korg": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/NYCC_Friday_2022_by_Curlyrnd_32.jpg/500px-NYCC_Friday_2022_by_Curlyrnd_32.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "page": "https://commons.wikimedia.org/wiki/File:NYCC_Friday_2022_by_Curlyrnd_32.jpg",
+  "author": "Curlyrnd",
+  "licence": "CC BY-SA 4.0"
+ },
+ "hero-america-chavez": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/C2E2_2013_-_Miss_America_%288689069484%29.jpg/500px-C2E2_2013_-_Miss_America_%288689069484%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "page": "https://commons.wikimedia.org/wiki/File:C2E2_2013_-_Miss_America_(8689069484).jpg",
+  "author": "Pat Loika",
+  "licence": "CC BY 2.0"
+ },
+ "hero-red-guardian": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/Japan_Expo_2023_-_Red_Guardian_cosplay_%2853196443960%29.jpg/500px-Japan_Expo_2023_-_Red_Guardian_cosplay_%2853196443960%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "page": "https://commons.wikimedia.org/wiki/File:Japan_Expo_2023_-_Red_Guardian_cosplay_(53196443960).jpg",
+  "author": "Kiri Karma",
+  "licence": "CC BY-SA 2.0"
+ },
+ "hero-elektra": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/Elektra_natchios_%283262441742%29.jpg/500px-Elektra_natchios_%283262441742%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "page": "https://commons.wikimedia.org/wiki/File:Elektra_natchios_(3262441742).jpg",
+  "author": "istolethetv from Hong Kong, China",
+  "licence": "CC BY 2.0"
+ },
+ "hero-x-23": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/Anime_Expo_2011_-_X-23_from_the_X-Men_%285917940184%29.jpg/500px-Anime_Expo_2011_-_X-23_from_the_X-Men_%285917940184%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "page": "https://commons.wikimedia.org/wiki/File:Anime_Expo_2011_-_X-23_from_the_X-Men_(5917940184).jpg",
+  "author": "The Conmunity -  Pop Culture Geek from Los Angeles, CA, USA",
+  "licence": "CC BY 2.0"
+ },
+ "hero-magneto": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/Gen_Con_Indy_2008_-_costumes_208.JPG/500px-Gen_Con_Indy_2008_-_costumes_208.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "page": "https://commons.wikimedia.org/wiki/File:Gen_Con_Indy_2008_-_costumes_208.JPG",
+  "author": "myself (User:Piotrus)",
+  "licence": "CC BY-SA 3.0"
+ },
+ "hero-galactus": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Cosplayers_Mr._Fantastic_and_The_Thing_vs._Galactus_%40London_Super_Comic_Convention.jpg/500px-Cosplayers_Mr._Fantastic_and_The_Thing_vs._Galactus_%40London_Super_Comic_Convention.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "page": "https://commons.wikimedia.org/wiki/File:Cosplayers_Mr._Fantastic_and_The_Thing_vs._Galactus_@London_Super_Comic_Convention.jpg",
+  "author": "Gaviin Nansoong",
+  "licence": "CC BY-SA 2.0"
+ },
+ "hero-doctor-doom": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/Doctor_Doom_%285134636014%29.jpg/500px-Doctor_Doom_%285134636014%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "page": "https://commons.wikimedia.org/wiki/File:Doctor_Doom_(5134636014).jpg",
+  "author": "The Conmunity -  Pop Culture Geek from Los Angeles, CA, USA",
+  "licence": "CC BY 2.0"
+ },
+ "hero-thanos": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/Gender-swapped_Thanos.jpg/500px-Gender-swapped_Thanos.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "page": "https://commons.wikimedia.org/wiki/File:Gender-swapped_Thanos.jpg",
+  "author": "istolethetv from NYC, USA",
+  "licence": "CC BY 2.0"
+ },
+ "hero-ultron": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Cosplay_Ultron_Dragon_Con_2013.jpg/500px-Cosplay_Ultron_Dragon_Con_2013.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "page": "https://commons.wikimedia.org/wiki/File:Cosplay_Ultron_Dragon_Con_2013.jpg",
+  "author": "Pat Loika",
+  "licence": "CC BY 2.0"
+ },
+ "hero-iron-man": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/Cosplay_of_Iron_Man_and_War_Machine_at_Brussels_Comic_Con_2019_%2846385621295%29.jpg/500px-Cosplay_of_Iron_Man_and_War_Machine_at_Brussels_Comic_Con_2019_%2846385621295%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "page": "https://commons.wikimedia.org/wiki/File:Cosplay_of_Iron_Man_and_War_Machine_at_Brussels_Comic_Con_2019_(46385621295).jpg",
+  "author": "Miguel Discart",
+  "licence": "CC BY-SA 2.0"
+ }
+}
