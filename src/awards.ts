@@ -9,7 +9,7 @@ export const TEAM_SIZE = 11;
 export const GARAGE_SIZE = 5;
 
 export type Scored = { player: LotPlayer; batting: number; bowling: number; points: number };
-export type TeamAwards = {
+type TeamAwards = {
   member: Member; points: number; left: number;
   batter?: Scored; bowler?: Scored; allRounder?: Scored; best?: Scored;
 };

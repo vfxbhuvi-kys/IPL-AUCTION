@@ -1,0 +1,28 @@
+# A daily copy of the database. This repository is public, so the copy is encrypted before it is stored.
+name: Database backup
+on:
+  schedule:
+    - cron: '17 21 * * *' # 02:47 in India
+  workflow_dispatch:
+permissions: {}
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    env:
+      DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+      PASSPHRASE: ${{ secrets.BACKUP_PASSPHRASE }}
+    steps:
+      - name: Dump and encrypt
+        run: |
+          set -o pipefail
+          if [ -z "$DB_URL" ] || [ ${#PASSPHRASE} -lt 20 ]; then
+            echo "Set the SUPABASE_DB_URL secret and a BACKUP_PASSPHRASE of 20 characters or more."; exit 1
+          fi
+          docker run --rm -e DB_URL postgres:17 sh -c 'pg_dump "$DB_URL" --schema=public --schema=private --schema=auth' \
+            | gzip | gpg --batch --symmetric --cipher-algo AES256 --passphrase-fd 3 3<<<"$PASSPHRASE" > backup.sql.gz.gpg
+      - uses: actions/upload-artifact@v4
+        with:
+          name: database-backup
+          path: backup.sql.gz.gpg
+          retention-days: 14
+          compression-level: 0

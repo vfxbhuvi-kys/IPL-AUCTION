@@ -135,3 +135,28 @@ select be(1); select create_auction_room('new','Host','[{"id":"z","name":"Z","ba
 select refused(format('select 1/count(*) from auction_rooms where id=%L', :'t'), 'division by zero');
 do $$ begin assert exists(select 1 from public.auction_rooms where name='money'), 'a 29 day old room was removed'; end $$;
 \echo ALL MONEY CHECKS PASSED
+
+-- Lockdown: outsiders see nothing, nobody writes directly, long text and room floods are refused.
+\echo lockdown
+insert into auth.users(id,email) values ('00000000-0000-0000-0000-000000000009','out@x');
+select be(9);
+set role authenticated;
+do $$ begin
+ assert (select count(*) from public.auction_rooms)=0 and (select count(*) from public.room_members)=0 and (select count(*) from public.auction_players)=0
+   and (select count(*) from public.auction_bids)=0 and (select count(*) from public.auction_trades)=0, 'an outsider can read a room';
+end $$;
+reset role;
+do $$ declare t text; r text; begin
+ foreach t in array array['auction_rooms','room_members','auction_players','auction_bids','auction_trades','player_prices'] loop
+  foreach r in array array['anon','authenticated'] loop
+   assert not has_table_privilege(r,'public.'||t,'insert') and not has_table_privilege(r,'public.'||t,'update') and not has_table_privilege(r,'public.'||t,'delete') and not has_table_privilege(r,'public.'||t,'truncate'), r||' can write '||t;
+  end loop;
+ end loop;
+end $$;
+select refused(format('select create_auction_room(%L,''H'',''[{"id":"a","name":"A","base":1}]'')', repeat('x',61)), 'room_name_length');
+select refused(format('select create_auction_room(''t'',''H'',''[{"id":"a","name":"%s","base":1}]'')', repeat('x',81)), 'player_text_length');
+do $$ begin
+ for i in 1..20 loop perform public.create_auction_room('flood','H','[{"id":"a","name":"A","base":1}]'); end loop;
+end $$;
+select refused($q$select create_auction_room('flood','H','[{"id":"a","name":"A","base":1}]')$q$, 'Too many rooms');
+\echo ALL LOCKDOWN CHECKS PASSED

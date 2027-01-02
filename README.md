@@ -14,6 +14,10 @@ The account named `bhuvanesh` is shown with an owner badge (migration `0021_owne
 
 From the start of a cricket or Marvel auction, managers can trade: one player for another, plus money if the offer includes it. Rooms untouched for 30 days are deleted when someone creates a new room. After refreshing `src/players.json`, run `node scripts/price-migration.cjs <next number>`.
 
+## Security
+
+Browsers can only read the tables their own rooms are in; every change goes through a checked database function. `vercel.json` forces HTTPS and limits what the page may load. A daily encrypted database backup runs from `.github/workflows/backup.yml` once the repository secrets `SUPABASE_DB_URL` (the session pooler connection string) and `BACKUP_PASSPHRASE` are set. Restore with `gpg -d backup.sql.gz.gpg | gunzip | psql`.
+
 ## Multiplayer features
 
 - Private rooms with 4-character invite codes (letters and numbers).

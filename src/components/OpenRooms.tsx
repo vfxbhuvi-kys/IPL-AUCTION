@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { supabase } from '../supabase';
 
-export type OpenRoom = { code: string; name: string; host: string; managers: number; status: 'lobby' | 'live'; mine: boolean; max?: number; kind?: 'cricket' | 'car' | 'bike' | 'marvel' };
+type OpenRoom = { code: string; name: string; host: string; managers: number; status: 'lobby' | 'live'; mine: boolean; max?: number; kind?: 'cricket' | 'car' | 'bike' | 'marvel' };
 
 /** Auctions their hosts chose to show, newest first. Choosing one fills in the join form. */
 export function OpenRooms({ onPick }: { onPick: (code: string) => void }) {

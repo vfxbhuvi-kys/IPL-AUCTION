@@ -33,7 +33,8 @@ Deno.serve(async (request) => {
 
   const admin = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!);
   // If the limit cannot be checked, sign-up still works.
-  const ip = request.headers.get('x-forwarded-for')?.split(',')[0].trim() || 'unknown';
+  // Set by Cloudflare in front of the function, so a visitor cannot fake it as they can x-forwarded-for.
+  const ip = request.headers.get('cf-connecting-ip') || 'unknown';
   const { data: allowed } = await admin.rpc('allow_signup', { p_ip: ip });
   if (allowed === false) return reply(429, { error: 'Too many new accounts from this network. Try again in an hour.' });
 

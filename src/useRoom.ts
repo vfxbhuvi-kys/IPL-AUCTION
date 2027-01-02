@@ -24,7 +24,7 @@ export function useRoom(roomId: string, userId: string, onError: (message: strin
   const lastClose = useRef(0);
   const lastNext = useRef(0);
   const [reactions, setReactions] = useState<Reaction[]>([]);
-  const room = useRef<ReturnType<NonNullable<typeof supabase>['channel']>>();
+  const room = useRef<ReturnType<NonNullable<typeof supabase>['channel']>>(undefined);
 
   const refresh = useMemo(() => coalesce(async () => {
     if (!supabase || !roomId) return;
