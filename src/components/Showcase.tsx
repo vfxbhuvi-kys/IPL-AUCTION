@@ -8,7 +8,7 @@ const pictured = (kind: 'car' | 'bike', name: string) => (vehicles.find((v) => v
 const star = (photos as Record<string, { src: string; page: string; author: string; licence: string }>)[allPlayers.find((p) => p.name === 'Virat Kohli')?.id ?? allPlayers[0].id];
 
 const count = (kind: Kind) => vehicles.filter((v) => v.kind === kind).length;
-const CATEGORIES: { kind: Kind; title: string; amount: string; color: string; heading: string; text: string; photo?: { src: string; page: string; author: string; licence: string } }[] = [
+export const CATEGORIES: { kind: Kind; title: string; amount: string; color: string; heading: string; text: string; photo?: { src: string; page: string; author: string; licence: string } }[] = [
   { kind: 'bike', title: 'Bikes', amount: `${count('bike')} motorbikes`, color: '#6a35e0', photo: pictured('bike', 'S1000RR').photo, heading: 'Bike auction', text: 'Fill your garage before the money runs out. Your best five bikes decide who wins.' },
   { kind: 'car', title: 'Cars', amount: `${count('car')} cars`, color: '#d92c3e', photo: pictured('car', 'SF90').photo, heading: 'Car auction', text: 'The host sets the money and the number of seats. Your best five cars decide who wins.' },
   { kind: 'cricket', title: 'Cricket', amount: `${allPlayers.length} players`, color: '#0a62f0', photo: star, heading: 'Cricket auction', text: 'Every player from the IPL 2027 squads. Keep up to eight of your own, then fight for the rest.' },
@@ -82,7 +82,7 @@ export function Tour({ onPick }: { onPick: (kind: Kind) => void }) {
   return (
     <div className="tour" ref={root}>
       {CATEGORIES.map((c) => (
-        <section key={c.kind} style={{ '--c': c.color } as React.CSSProperties}>
+        <section key={c.kind} id={`tour-${c.kind}`} style={{ '--c': c.color } as React.CSSProperties}>
           <div className="tour-panel">
             <div>
               <h2>{c.heading}</h2>

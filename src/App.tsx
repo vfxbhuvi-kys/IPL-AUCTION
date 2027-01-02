@@ -3,6 +3,7 @@ import { drawPool, keptBy, withReserves } from './auction';
 import { asEntry, drawVehicles, isCards, noun, type PoolEntry } from './vehicles';
 import { Logo, OwnerBadge, OwnerContext } from './components/Brand';
 import { useOwnerId } from './useOwnerId';
+import { SiteFooter } from './components/Footer';
 import { Home, type Entry } from './components/Home';
 import { Splash } from './components/Intro';
 import { Room } from './components/Room';
@@ -115,7 +116,7 @@ export default function App() {
       // The room is set up in several calls. If one fails, remove it rather than leave it half made.
       try {
         if (entry.kind !== 'cricket') await call('set_room_kind', { p_room_id: created.room_id, p_kind: entry.kind });
-        if (entry.maxManagers < MAX_MANAGERS) await call('set_room_limit', { p_room_id: created.room_id, p_max: entry.maxManagers });
+        if (entry.maxManagers !== MAX_MANAGERS) await call('set_room_limit', { p_room_id: created.room_id, p_max: entry.maxManagers });
         if (entry.listed) await call('set_room_listed', { p_room_id: created.room_id, p_listed: true });
         if (entry.retain) await call('set_room_retention', { p_room_id: created.room_id, p_pool_size: entry.poolSize });
       } catch (e) {
@@ -226,7 +227,8 @@ export default function App() {
       </main>
 
       {notice && <div className="notice" role="alert">{notice}<button onClick={() => setNotice('')} aria-label="Dismiss">×</button></div>}
-      <footer>A fan-made game, not affiliated with the IPL, BCCI, any franchise or Marvel. Player data from <a href="https://iplt20players.com/data">iplt20players.com</a> (CC BY 4.0) and <a href="https://cricsheet.org">Cricsheet</a>.</footer>
+      {/* The big footer would crowd a running auction, so a room keeps only the small print. */}
+      {roomId ? <footer>A fan-made game, not affiliated with the IPL, BCCI, any franchise or Marvel. Player data from <a href="https://iplt20players.com/data">iplt20players.com</a> (CC BY 4.0) and <a href="https://cricsheet.org">Cricsheet</a>.</footer> : <SiteFooter />}
     </div>
     </OwnerContext.Provider>
   );

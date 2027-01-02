@@ -56,7 +56,13 @@ const GARAGES: [string, string, string, string][] = [
 export const garages: Franchise[] = GARAGES.map(([name, tag, color, ink], i) => ({ short: franchises[i].short, tag, name, color, ink }));
 
 // A Marvel team is named after its manager, so a free seat is known only by its colour.
-const COLOURS = ['Gold', 'Blue', 'Crimson', 'Indigo', 'Orange', 'Pink', 'Cobalt', 'Scarlet', 'Carbon', 'Teal', 'Navy', 'Sky', 'Violet', 'Purple', 'Amber'];
-const seats: Franchise[] = garages.map((g, i) => ({ ...g, name: COLOURS[i], tag: String(i + 1) }));
+const COLOURS = ['Gold', 'Blue', 'Crimson', 'Indigo', 'Orange', 'Pink', 'Cobalt', 'Scarlet', 'Carbon', 'Teal', 'Navy', 'Sky', 'Violet', 'Purple', 'Amber',
+  'Lime', 'Maroon', 'Olive', 'Bronze', 'Slate', 'Magenta', 'Forest', 'Coral', 'Steel', 'Plum'];
+// Seats 16 to 25 have no franchise behind them; their codes match private.seat_ok in the database.
+const EXTRA = ['#6fae1f', '#8c1c2c', '#7a7a1c', '#a66a2c', '#5b6675', '#c21c9c', '#1f6b3a', '#f2685f', '#4a7fa5', '#6d2e63'];
+const seats: Franchise[] = COLOURS.map((name, i) => {
+  const base = garages[i] ?? { short: `M${i + 1}`, color: EXTRA[i - garages.length], ink: '#FFFFFF' };
+  return { ...base, name, tag: String(i + 1) };
+});
 
 export const teamsFor = (kind?: Kind) => (kind === 'marvel' ? seats : isCards(kind) ? garages : franchises);

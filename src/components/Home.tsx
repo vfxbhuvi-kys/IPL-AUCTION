@@ -4,7 +4,7 @@ import { supabase } from '../supabase';
 import { heroes } from '../heroes';
 import { isCards, noun, teamsFor, vehicles, type Kind } from '../vehicles';
 import type { Credentials } from '../useAuth';
-import { defaultPurse, MARVEL_SQUAD, MAX_MANAGERS, MIN_PURSE, roomSettings, TOP_PURSE } from '../settings';
+import { defaultPurse, MARVEL_SQUAD, MAX_MANAGERS, MIN_PURSE, roomSettings, maxManagersFor, TOP_PURSE } from '../settings';
 import { OpenRooms } from './OpenRooms';
 import { Paddle, teamStyle } from './Paddle';
 import { Welcome } from './Intro';
@@ -69,7 +69,7 @@ export function Home({ signedIn, offline, onResume, accountName, busy, lastCode,
     <div className="home">
       <section className="pitch">
         <h1>Raise your paddle</h1>
-        <p>A private cricket, car, bike or Marvel auction for up to {MAX_MANAGERS} friends, each on their own phone or laptop. {count} {kind === 'marvel' ? 'Marvel characters' : cards ? `${noun(kind)}s with photos` : 'real IPL players'}, ₹{mode === 'create' ? purse : defaultPurse(kind)} Cr a purse, 7 seconds to answer every bid.</p>
+        <p>A private cricket, car, bike or Marvel auction for up to {maxManagersFor(kind)} friends, each on their own phone or laptop. {count} {kind === 'marvel' ? 'Marvel characters' : cards ? `${noun(kind)}s with photos` : 'real IPL players'}, ₹{mode === 'create' ? purse : defaultPurse(kind)} Cr a purse, 7 seconds to answer every bid.</p>
         <Fan onPick={choose} />
       </section>
 
@@ -119,8 +119,8 @@ export function Home({ signedIn, offline, onResume, accountName, busy, lastCode,
                     onChange={(e) => setAmount(e.target.value)} onBlur={() => setAmount(String(purse))} />
                 </label>
                 <label>Number of managers
-                  <select value={managers} onChange={(e) => setManagers(Number(e.target.value))}>
-                    {Array.from({ length: MAX_MANAGERS - 1 }, (_, i) => i + 2).map((n) => <option key={n} value={n}>{n} managers</option>)}
+                  <select value={maxManagers} onChange={(e) => setManagers(Number(e.target.value))}>
+                    {Array.from({ length: maxManagersFor(kind) - 1 }, (_, i) => i + 2).map((n) => <option key={n} value={n}>{n} managers</option>)}
                   </select>
                 </label>
                 {kind === 'marvel' && <label>Characters per team
