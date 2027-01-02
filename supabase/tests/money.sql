@@ -200,3 +200,31 @@ select end_auction(:'o');
 select close_auction_room(:'o');
 do $$ begin assert not exists(select 1 from public.auction_rooms where name='own'), 'owner could not close the room'; end $$;
 \echo ALL OWNER CHECKS PASSED
+
+-- Watching: sees the room, cannot bid, takes no seat, and is allowed in when joins are stopped.
+\echo watching
+insert into auth.users(id,email) values ('00000000-0000-0000-0000-00000000000d','ud@x'),('00000000-0000-0000-0000-00000000000e','ue@x'),('00000000-0000-0000-0000-00000000000f','uf@x');
+select who('d'); select create_auction_room('watch','Host','[{"id":"a","name":"A","base":1},{"id":"b","name":"B","base":1}]',50,7,8)->>'room_id' as w \gset
+select invite_code as wc from auction_rooms where id=:'w' \gset
+select join_auction_room(:'wc','Host','CSK'); select set_room_limit(:'w',2);
+select who('e'); select watch_auction_room(:'wc','Viewer');
+select who('f'); select join_auction_room(:'wc','Two','MI');  -- the watcher took no seat
+select who('d'); select start_auction(:'w'); select set_room_locked(:'w',true);
+select who('e'); select refused(format('select place_auction_bid(%L,%L,1)', :'w', lot(:'w')), 'Choose a franchise');
+select refused(format('select join_auction_room(%L,''Viewer'',''RCB'')', :'wc'), 'not letting new managers');
+select refused(format('select change_my_team(%L,''RCB'')', :'w'), 'locked once');
+select who('c'); select watch_auction_room(:'wc','Late viewer');
+set role authenticated;
+do $$ begin assert (select count(*) from public.auction_players where room_id in (select id from public.auction_rooms where name='watch'))=2, 'a watcher cannot see the players'; end $$;
+reset role;
+select who('d'); select set_room_locked(:'w',false);
+select who('e'); select refused(format('select join_auction_room(%L,''Viewer'',''RCB'')', :'wc'), 'already has 2 managers');
+\echo ALL WATCHING CHECKS PASSED
+
+-- Team names: each manager names only their own, up to 30 characters.
+\echo team names
+select who('d'); select set_team_name(:'w','  Earth Defenders  ');
+do $$ begin assert (select team_name from public.room_members m join public.auction_rooms r on r.id=m.room_id where r.name='watch' and m.user_id='00000000-0000-0000-0000-00000000000d')='Earth Defenders', 'not saved'; end $$;
+select refused(format('select set_team_name(%L,%L)', :'w', repeat('x',31)), 'team_name_length');
+select who('9'); select refused(format('select set_team_name(%L,''Spy'')', :'w'), 'You are not in this room');
+\echo ALL TEAM NAME CHECKS PASSED

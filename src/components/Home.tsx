@@ -4,13 +4,13 @@ import { supabase } from '../supabase';
 import { heroes } from '../heroes';
 import { isCards, noun, teamsFor, vehicles, type Kind } from '../vehicles';
 import type { Credentials } from '../useAuth';
-import { DEFAULT_PURSE, MAX_MANAGERS, MIN_PURSE, roomSettings, TOP_PURSE } from '../settings';
+import { defaultPurse, MARVEL_SQUAD, MAX_MANAGERS, MIN_PURSE, roomSettings, TOP_PURSE } from '../settings';
 import { OpenRooms } from './OpenRooms';
 import { Paddle, teamStyle } from './Paddle';
 import { Welcome } from './Intro';
 import { Fan, Tour } from './Showcase';
 
-export type Entry = { mode: 'create' | 'join'; kind: Kind; name: string; team: string; roomName: string; code: string; poolSize: number; retain: boolean; listed: boolean; purse: number; maxManagers: number };
+export type Entry = { mode: 'create' | 'join' | 'watch'; kind: Kind; name: string; team: string; roomName: string; code: string; poolSize: number; retain: boolean; listed: boolean; purse: number; maxManagers: number; squadLimit: number };
 
 type Props = {
   signedIn: boolean; offline: boolean; onResume?: () => void; accountName: string; busy: boolean; lastCode: string;
@@ -18,7 +18,7 @@ type Props = {
 };
 
 export function Home({ signedIn, offline, onResume, accountName, busy, lastCode, onSignIn, onSubmit }: Props) {
-  const [mode, setMode] = useState<Entry['mode']>(lastCode ? 'join' : 'create');
+  const [mode, setMode] = useState<'create' | 'join'>(lastCode ? 'join' : 'create');
   const [name, setName] = useState(() => localStorage.getItem('auction-display-name') || accountName);
   const [team, setTeam] = useState(() => localStorage.getItem('auction-team') ?? 'CSK');
   const [roomName, setRoomName] = useState('Saturday night auction');
@@ -28,7 +28,8 @@ export function Home({ signedIn, offline, onResume, accountName, busy, lastCode,
   const [joinKind, setJoinKind] = useState<Kind>('cricket');
   const [retain, setRetain] = useState(true);
   const [listed, setListed] = useState(true);
-  const [amount, setAmount] = useState(String(DEFAULT_PURSE));
+  const [typed, setAmount] = useState<string | null>(null); // null until the host types a figure
+  const [squad, setSquad] = useState(MARVEL_SQUAD);
   const [managers, setManagers] = useState(MAX_MANAGERS);
   useEffect(() => { setName((current) => current || accountName); }, [accountName]);
   // A joiner sees the teams or garages of the room whose code they typed.
@@ -54,12 +55,13 @@ export function Home({ signedIn, offline, onResume, accountName, busy, lastCode,
   const poolSize = sizeChoice === 0 ? count : sizeChoice;
   const teams = teamsFor(kind);
   const chosen = teams.find((f) => f.short === team) ?? teams[0];
-  const { purse, maxManagers } = roomSettings(kind, amount, managers);
+  const amount = typed ?? String(defaultPurse(kind));
+  const { purse, maxManagers, squadLimit } = roomSettings(kind, amount, managers, squad);
   const ready = (offline ? mode === 'create' : signedIn) && !busy && name.trim() && (mode === 'create' || code.length >= 4);
 
   const submit = (event: FormEvent) => {
     event.preventDefault();
-    if (ready) onSubmit({ mode, kind, name: name.trim(), team: chosen.short, roomName, code, poolSize, retain: retain && !cards, listed, purse, maxManagers });
+    if (ready) onSubmit({ mode, kind, name: name.trim(), team: chosen.short, roomName, code, poolSize, retain: retain && !cards, listed, purse, maxManagers, squadLimit });
   };
 
   return (
@@ -67,7 +69,7 @@ export function Home({ signedIn, offline, onResume, accountName, busy, lastCode,
     <div className="home">
       <section className="pitch">
         <h1>Raise your paddle</h1>
-        <p>A private cricket, car, bike or Marvel auction for up to {MAX_MANAGERS} friends, each on their own phone or laptop. {count} {kind === 'marvel' ? 'Marvel characters' : cards ? `${noun(kind)}s with photos` : 'real IPL players'}, ₹{mode === 'create' ? purse : DEFAULT_PURSE} Cr a purse, 7 seconds to answer every bid.</p>
+        <p>A private cricket, car, bike or Marvel auction for up to {MAX_MANAGERS} friends, each on their own phone or laptop. {count} {kind === 'marvel' ? 'Marvel characters' : cards ? `${noun(kind)}s with photos` : 'real IPL players'}, ₹{mode === 'create' ? purse : defaultPurse(kind)} Cr a purse, 7 seconds to answer every bid.</p>
         <Fan onPick={choose} />
       </section>
 
@@ -121,6 +123,11 @@ export function Home({ signedIn, offline, onResume, accountName, busy, lastCode,
                     {Array.from({ length: MAX_MANAGERS - 1 }, (_, i) => i + 2).map((n) => <option key={n} value={n}>{n} managers</option>)}
                   </select>
                 </label>
+                {kind === 'marvel' && <label>Characters per team
+                  <select value={squad} onChange={(e) => setSquad(Number(e.target.value))}>
+                    {[5, MARVEL_SQUAD, 10, 15, 20, 25].map((n) => <option key={n} value={n}>{n} characters</option>)}
+                  </select>
+                </label>}
               </>}
               <label className="check">
                 <input type="checkbox" checked={listed} onChange={(e) => setListed(e.target.checked)} />
@@ -153,6 +160,10 @@ export function Home({ signedIn, offline, onResume, accountName, busy, lastCode,
           <button className="primary" disabled={!ready}>
             {busy ? 'One moment' : mode === 'create' ? 'Start the room' : 'Join the room'}
           </button>
+          {mode === 'join' && <button type="button" className="secondary" disabled={!ready}
+            onClick={() => onSubmit({ mode: 'watch', kind, name: name.trim(), team: chosen.short, roomName, code, poolSize, retain: false, listed, purse, maxManagers, squadLimit })}>
+            Just watch
+          </button>}
         </form>
         )}
       </div>

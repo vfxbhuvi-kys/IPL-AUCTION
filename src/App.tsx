@@ -6,7 +6,7 @@ import { useOwnerId } from './useOwnerId';
 import { Home, type Entry } from './components/Home';
 import { Splash } from './components/Intro';
 import { Room } from './components/Room';
-import { addManager, answerTrade, bid, offerTrade, changeTeam, closeLot, endAuction, LOCAL_ID, newLocalGame, pickNext, removeManager, setPaused, setRetained, start } from './local';
+import { addManager, answerTrade, bid, offerTrade, changeTeam, closeLot, endAuction, LOCAL_ID, newLocalGame, pickNext, removeManager, setPaused, setRetained, setTeamName, start } from './local';
 import { supabase } from './supabase';
 import { useAuth } from './useAuth';
 import { useConnection } from './useConnection';
@@ -97,9 +97,9 @@ export default function App() {
     localStorage.setItem('auction-display-name', entry.name);
     localStorage.setItem('auction-team', entry.team);
     if (!connected) {
-      if (entry.mode === 'join') throw new Error('Joining with a code needs internet.');
+      if (entry.mode !== 'create') throw new Error('Joining with a code needs internet.');
       phone.create(newLocalGame(entry.roomName, entry.name, entry.team, pool(entry), entry.retain ? entry.poolSize : null, entry.kind,
-        { purse: entry.purse, maxManagers: entry.maxManagers }));
+        { purse: entry.purse, maxManagers: entry.maxManagers, squadLimit: entry.squadLimit }));
       openLocal();
       return;
     }
@@ -110,7 +110,7 @@ export default function App() {
         return { ...p, id: String(p.id), retainedBy: entry.retain ? keptBy(player as Extract<PoolEntry, { how: string }>) : null };
       });
       const created = await call<{ invite_code: string; room_id: string }>('create_auction_room', {
-        p_name: entry.roomName, p_display_name: entry.name, p_players: players, p_purse: entry.purse, p_squad_limit: 25, p_overseas_limit: 8,
+        p_name: entry.roomName, p_display_name: entry.name, p_players: players, p_purse: entry.purse, p_squad_limit: entry.squadLimit, p_overseas_limit: 8,
       });
       // The room is set up in several calls. If one fails, remove it rather than leave it half made.
       try {
@@ -123,6 +123,12 @@ export default function App() {
         throw e;
       }
       code = created.invite_code;
+    }
+    if (entry.mode === 'watch') {
+      const watched = await call<{ room_id: string }>('watch_auction_room', { p_code: code, p_display_name: entry.name });
+      localStorage.setItem('auction-room-id', watched.room_id);
+      setRoomId(watched.room_id);
+      return;
     }
     const joined = await call<{ room_id: string }>('join_auction_room', {
       p_code: code, p_display_name: entry.name, p_franchise_code: entry.team,
@@ -181,6 +187,7 @@ export default function App() {
             onPause={(paused) => phone.change((game, now) => setPaused(game, paused, now))}
             onStart={() => phone.change(start)}
             onLock={() => {}}
+            onName={(memberId, name) => phone.change((game) => setTeamName(game, memberId, name))}
             onEnd={() => phone.change(endAuction)}
             onPickNext={(playerId) => phone.change((game) => pickNext(game, playerId))}
             onKick={(memberId) => phone.change((game, now) => removeManager(game, memberId, now))}
@@ -195,6 +202,7 @@ export default function App() {
             reactions={reactions} onReact={react} onPause={(paused) => act('set_auction_paused', { p_paused: paused })}
             onStart={() => act('start_auction')}
             onLock={(locked) => act('set_room_locked', { p_locked: locked })}
+            onName={(_, name) => act('set_team_name', { p_name: name })}
             onEnd={() => act('end_auction')}
             onPickNext={(playerId) => act('pick_next_player', { p_player_id: playerId })}
             onKick={(memberId) => act('kick_manager', { p_user_id: memberId })}

@@ -52,6 +52,13 @@ const HEROES: Row[] = [
   ['Hank Pym', 'Pym particles', 45, 40, 100, 50], ['Sersi', 'Transmutation', 75, 65, 85, 68],
   ['Ikaris', 'Cosmic flight', 95, 92, 75, 85], ['Thena', 'Cosmic weapons', 82, 80, 75, 98],
   ['Makkari', 'Eternal speed', 55, 100, 75, 75], ['Hercules', 'God of strength', 98, 72, 55, 90],
+  ['Mighty Thor', 'Mjolnir', 95, 82, 85, 85], ['Ancient One', 'Sorcerer Supreme', 60, 65, 98, 90],
+  ['Mordo', 'Mystic arts', 55, 60, 82, 84], ['Clea', 'Dark magic', 70, 65, 88, 70],
+  ['Ajak', 'Healing', 60, 60, 92, 70], ['Gilgamesh', 'Crushing fists', 96, 55, 60, 92],
+  ['Kingo', 'Energy bolts', 60, 65, 70, 80], ['Phastos', 'Invention', 55, 50, 100, 65],
+  ['Druig', 'Mind control', 45, 50, 90, 60], ['Sprite', 'Illusions', 30, 55, 82, 45],
+  ['Ayo', 'Dora Milaje', 45, 65, 75, 94], ['Khonshu', 'Moon god', 90, 80, 92, 70],
+  ['Wonder Man', 'Ionic power', 88, 72, 55, 62],
 ];
 
 const ANTI_HEROES: Row[] = [
@@ -63,6 +70,7 @@ const ANTI_HEROES: Row[] = [
   ['Emma Frost', 'Diamond skin', 72, 45, 92, 58], ['Sentry', 'Golden power', 100, 98, 70, 65],
   ['US Agent', 'Super soldier', 74, 65, 55, 90], ['Ghost', 'Phasing', 55, 70, 75, 85],
   ['Agatha Harkness', 'Witchcraft', 72, 55, 95, 65], ['Sylvie', 'Enchantment', 68, 70, 88, 84],
+  ['Attuma', 'Talokan warrior', 85, 65, 60, 92], ['Skaar', 'Gamma blood', 90, 60, 45, 60], ['Titania', 'Super strength', 86, 55, 40, 58],
 ];
 
 const VILLAINS: Row[] = [
@@ -87,11 +95,16 @@ const VILLAINS: Row[] = [
   ['Cassandra Nova', 'Telekinesis', 88, 65, 96, 70], ['Ulysses Klaue', 'Sonic cannon', 60, 45, 72, 68],
   ['Iron Monger', 'Giant armour', 90, 45, 88, 55], ['Whiplash', 'Energy whips', 65, 55, 92, 72],
   ['Malekith', 'Dark elf', 82, 62, 82, 78], ['Yellowjacket', 'Stinger suit', 60, 75, 90, 62],
+  ['Kaecilius', 'Dark sorcery', 60, 62, 85, 82], ['Ebony Maw', 'Telekinesis', 70, 55, 96, 55],
+  ['Proxima Midnight', 'Spear of the void', 80, 82, 70, 94], ['Corvus Glaive', 'Deathless blade', 78, 80, 75, 92],
+  ['Cull Obsidian', 'Giant brute', 94, 45, 35, 80], ['Arthur Harrow', 'Judging staff', 50, 45, 88, 65],
+  ['Ayesha', 'Golden rule', 45, 50, 85, 40], ['Korath', 'Cyber hunter', 62, 55, 68, 78],
+  ['Dar-Benn', 'Quantum band', 82, 70, 70, 80],
 ];
 
 const slug = (name: string) => name.toLowerCase().replace(/[^a-z0-9]+/g, '-');
-/** The best open at 1 crore; middle and lower ranked characters open in lakhs. */
-const price = (total: number) => (total >= 320 ? 1 : total >= 280 ? 0.5 : 0.2);
+/** Most open at 1 crore; only the weaker characters open in lakhs. */
+const price = (total: number) => (total >= 255 ? 1 : total >= 225 ? 0.5 : 0.2);
 
 const build = (side: Side, rows: Row[]) => rows.map(([name, power, strength, speed, intelligence, fighting]): Hero => ({
   id: `hero-${slug(name)}`, kind: 'marvel', name, side, power, strength, speed, intelligence, fighting,

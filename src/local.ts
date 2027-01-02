@@ -1,11 +1,10 @@
 // The auction run on one phone, for when there is no internet. Mirrors the rules in supabase/migrations.
 import { BID_SECONDS, franchises, jumpBid, JUMPS, keptBy, nextBid, RETAIN_LIMIT, RESULT_SECONDS, type Player } from './auction';
-import { DEFAULT_PURSE, MAX_MANAGERS } from './settings';
+import { DEFAULT_PURSE, MAX_MANAGERS, SQUAD_LIMIT } from './settings';
 import type { Kind, PoolEntry } from './vehicles';
 import type { LotPlayer, Member, RoomData, Trade } from './types';
 
 export const LOCAL_ID = 'local';
-const SQUAD_LIMIT = 25;
 const OVERSEAS_LIMIT = 8;
 
 const iso = (ms: number) => new Date(ms).toISOString();
@@ -32,6 +31,12 @@ export function changeTeam(data: RoomData, userId: string, team: string): RoomDa
   if (!franchises.some((f) => f.short === team)) throw new Error('Choose a team.');
   if (data.members.some((m) => m.franchise_code === team && m.user_id !== userId)) throw new Error('That team is taken.');
   return { ...data, members: data.members.map((m) => (m.user_id === userId ? { ...m, franchise_code: team, retained: [] } : m)) };
+}
+
+/** Mirrors set_team_name, trimmed to the same length. */
+export function setTeamName(data: RoomData, userId: string, name: string): RoomData {
+  const team_name = name.trim().slice(0, 30) || null;
+  return { ...data, members: data.members.map((m) => (m.user_id === userId ? { ...m, team_name } : m)) };
 }
 
 /** The host removes a manager. Their bids are dropped and their players leave the auction with them. */
@@ -64,11 +69,11 @@ export function setRetained(data: RoomData, userId: string, ids: string[]): Room
 
 /** `pool` is already in lot order. */
 export function newLocalGame(roomName: string, hostName: string, team: string, pool: PoolEntry[], retainSize: number | null = null, kind: Kind = 'cricket',
-  { purse, maxManagers } = { purse: DEFAULT_PURSE, maxManagers: MAX_MANAGERS }): RoomData {
+  { purse, maxManagers, squadLimit = SQUAD_LIMIT }: { purse: number; maxManagers: number; squadLimit?: number } = { purse: DEFAULT_PURSE, maxManagers: MAX_MANAGERS }): RoomData {
   const empty: RoomData = {
     room: {
       id: LOCAL_ID, kind, invite_code: 'LOCAL', name: roomName.trim() || 'Auction Arena', host_user_id: 'local-1', status: 'lobby',
-      purse_cr: purse, max_managers: maxManagers, squad_limit: SQUAD_LIMIT, overseas_limit: OVERSEAS_LIMIT,
+      purse_cr: purse, max_managers: maxManagers, squad_limit: squadLimit, overseas_limit: OVERSEAS_LIMIT,
       pool_size: retainSize, current_player_id: null, bid_deadline: null, next_lot_at: null, paused_at: null,
     },
     members: [], bids: [],

@@ -1,5 +1,5 @@
 import { budgetWarning, SQUAD_TARGET } from '../budget';
-import { cr, teamOf, total } from '../format';
+import { cr, teamOf, total, who } from '../format';
 import type { Member, RoomData } from '../types';
 import { isCards, noun, side } from '../vehicles';
 import { Face, HostBadge, OwnerBadge, useIsOwner } from './Brand';
@@ -22,7 +22,7 @@ export function MyTeam({ data, userId }: { data: RoomData; userId: string }) {
   const cards = isCards(kind);
   const team = teamOf(me, kind);
   const yours = `Your ${side(kind)}`;
-  if (!me || !team) return <aside className="panel mine"><h3>{yours}</h3><p className="empty">You have no {cards ? side(kind) : 'franchise'}.</p></aside>;
+  if (!me || !team) return <aside className="panel mine"><h3>{yours}</h3><p className="empty">{data.watchers?.some((m) => m.user_id === userId) ? 'You are watching.' : `You have no ${cards ? side(kind) : 'franchise'}.`}</p></aside>;
   const { squad, left, percent } = standing(data, me);
   const warning = cards ? null : budgetWarning(squad.length, left);
   const groups = cards ? [...new Set(squad.map((p) => p.role))].map((role) => [role, role]) : ROLES;
@@ -78,7 +78,7 @@ export function Rivals({ data, userId, leaderId, onKick, busy }: {
               <Paddle team={team} />
               {member.user_id === data.room.host_user_id && <HostBadge />}
               <OwnerBadge userId={member.user_id} />
-              <span className="who"><b>{member.display_name}</b><small>{squad.length} {noun(kind)}s{!isCards(kind) && `, ${squad.filter((p) => p.is_overseas).length} overseas`}</small></span>
+              <span className="who"><b>{kind === 'marvel' ? who(member, kind) : member.display_name}</b><small>{squad.length} {noun(kind)}s{!isCards(kind) && `, ${squad.filter((p) => p.is_overseas).length} overseas`}</small></span>
               <strong>{cr(left)}</strong>
             </div>
             <span className="meter"><i style={{ width: `${percent}%` }} /></span>

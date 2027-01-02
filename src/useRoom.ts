@@ -51,7 +51,8 @@ export function useRoom(roomId: string, userId: string, onError: (message: strin
     squad.current.seen = seen;
     setData({
       room: room.data as Room,
-      members: members.data as Member[],
+      members: (members.data as Member[]).filter((m) => m.franchise_code),
+      watchers: (members.data as Member[]).filter((m) => !m.franchise_code),
       players: squad.current.players,
       trades: offers,
       bids: bids.data as Bid[],

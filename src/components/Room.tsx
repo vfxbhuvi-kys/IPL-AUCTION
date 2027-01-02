@@ -16,13 +16,13 @@ import { Trades } from './Trades';
 
 import { tier } from '../tier';
 import { cr, tagOf, teamOf, total, who } from '../format';
-import { heroById } from '../heroes';
+import { heroById, heroScore } from '../heroes';
 import { MAX_MANAGERS } from '../settings';
 import { isCards, noun, side, teamsFor, vehicleById } from '../vehicles';
 
 type Props = {
   data: RoomData; userId: string; msLeft: number | null; msToNext: number | null; busy: boolean;
-  onLock: (locked: boolean) => void;
+  onLock: (locked: boolean) => void; onName: (memberId: string, name: string) => void;
   onStart: () => void; onRetain: (memberId: string, ids: string[]) => void;
   onTeam: (memberId: string, team: string) => void; onKick: (memberId: string) => void; onEnd: () => void; onBid: (playerId: string, amount: number, bidderId?: string) => void;
   onUnsold: () => void; onPause: (paused: boolean) => void; onPickNext: (playerId: string) => void;
@@ -49,7 +49,7 @@ export function Room(props: Props) {
       <div className="room-bar">
         <div className="room-title">
           <h1>{room.name}</h1>
-          <p>{members.length} of {room.max_managers ?? MAX_MANAGERS} managers. {room.host_user_id === userId && <HostBadge />}</p>
+          <p>{members.length} of {room.max_managers ?? MAX_MANAGERS} managers{data.watchers?.length ? `, ${data.watchers.length} watching` : ''}. {room.host_user_id === userId && <HostBadge />}</p>
         </div>
         {!props.local && (
           <button className="ticket" onClick={onCopy}>
@@ -95,7 +95,7 @@ export function Room(props: Props) {
   );
 }
 
-function Lobby({ data, userId, busy, onStart, onRetain, onTeam, local }: Props) {
+function Lobby({ data, userId, busy, onStart, onRetain, onTeam, onName, local }: Props) {
   const { room, members } = data;
   const isHost = useRunsRoom(room, userId);
   const seated = members.filter((m) => m.franchise_code).length;
@@ -116,6 +116,9 @@ function Lobby({ data, userId, busy, onStart, onRetain, onTeam, local }: Props) 
           <span><b>You are {myTeam.name}</b><small>Tap any free {room.kind === 'marvel' ? 'colour' : side(room.kind)} to switch.</small></span>
         </div>
       )}
+      {room.kind === 'marvel' && (local ? members : members.filter((m) => m.user_id === userId)).map((m) => (
+        <TeamName key={m.user_id} label={local ? `${m.display_name}’s team name` : 'Your team name'} saved={m.team_name ?? ''} busy={busy} onSave={(name) => onName(m.user_id, name)} />
+      ))}
       <ul className="seats">
         {teams.map((f) => {
           const member = members.find((m) => m.franchise_code === f.short);
@@ -124,7 +127,7 @@ function Lobby({ data, userId, busy, onStart, onRetain, onTeam, local }: Props) 
             <b>{member ? member.display_name : me ? 'Free' : 'Open'}</b>
             {member?.user_id === room.host_user_id && <HostBadge />}
             <OwnerBadge userId={member?.user_id} />
-            <small>{member && room.kind === 'marvel' ? '' : f.name}</small>
+            <small>{member && room.kind === 'marvel' ? member.team_name : f.name}</small>
           </>;
           return (
             <li key={`${f.short}-${member?.user_id ?? 'open'}`} className={member ? (member === me ? 'taken mine-seat' : 'taken') : ''}>
@@ -153,8 +156,18 @@ function Lobby({ data, userId, busy, onStart, onRetain, onTeam, local }: Props) 
       ))}
       {isHost
         ? <button className="primary" disabled={busy || seated < 2} onClick={onStart}>{seated < 2 ? 'Waiting for one more manager' : 'Start the auction'}</button>
-        : <p className="hint">The host starts the auction once everyone is in.</p>}
+        : <p className="hint">{data.watchers?.some((m) => m.user_id === userId) ? 'You are watching. ' : ''}The host starts the auction once everyone is in.</p>}
     </section>
+  );
+}
+
+function TeamName({ label, saved, busy, onSave }: { label: string; saved: string; busy: boolean; onSave: (name: string) => void }) {
+  const [name, setName] = useState(saved);
+  return (
+    <form className="team-name" onSubmit={(e) => { e.preventDefault(); onSave(name); }}>
+      <label>{label}<input value={name} maxLength={30} placeholder="For example, Earth Defenders" onChange={(e) => setName(e.target.value)} /></label>
+      <button className="control" disabled={busy || name.trim() === saved}>{name.trim() === saved && saved ? 'Saved' : 'Save'}</button>
+    </form>
   );
 }
 
@@ -266,7 +279,7 @@ function Lot({ player, data, userId, msLeft, busy, onBid, onUnsold, local }: Pro
       <div className="showcase">
         <div className="tcard">
           <PlayerPhoto player={player} />
-          <span className="tcard-tier">{tier(Number(player.base_price_cr), room.kind)}</span>
+          <span className="tcard-tier">{tier(Number(player.base_price_cr), hero && heroScore(hero))}</span>
           <span className="tcard-badge" aria-hidden="true">{BADGE[room.kind ?? 'cricket']}</span>
           <span className="tcard-price">{cr(player.base_price_cr)}</span>
         </div>
@@ -357,6 +370,7 @@ function Lot({ player, data, userId, msLeft, busy, onBid, onUnsold, local }: Pro
             </div>
           );
         })}
+        {data.watchers?.some((m) => m.user_id === userId) && <p className="hint">You are watching.</p>}
         {runs && !leader && <button className="quiet" disabled={busy || !!room.paused_at} onClick={onUnsold}>Skip: mark unsold</button>}
       </div>
 
@@ -416,7 +430,7 @@ function Awards({ data }: { data: RoomData }) {
             <div key={t.member.user_id} className={`place-${teams.indexOf(t) + 1}`} style={teamStyle(team)}>
               <Paddle team={team} />
               <strong>{t.points}</strong>
-              <span>{t.member.display_name}</span>
+              <span>{(kind === 'marvel' && t.member.team_name) || t.member.display_name}</span>
             </div>
           );
         })}
