@@ -192,6 +192,8 @@ select id as nextup from auction_players where room_id=:'o' and source_player_id
 select pick_next_player(:'o',:'nextup');
 select close_auction_lot(:'o',true);
 select set_room_locked(:'o',false);
+select who('b'); select refused(format('select kick_manager(%L,%L)', :'o', '00000000-0000-0000-0000-00000000000a'), 'owner cannot be removed');
+select who('a');
 select refused(format('select kick_manager(%L,%L)', :'o', '00000000-0000-0000-0000-00000000000b'), 'host cannot be removed');
 select kick_manager(:'o','00000000-0000-0000-0000-00000000000c');
 select end_auction(:'o');
