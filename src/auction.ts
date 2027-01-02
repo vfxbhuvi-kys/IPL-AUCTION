@@ -75,7 +75,7 @@ export function withReserves(drawn: Player[], random: () => number = Math.random
 }
 
 /** A few of each kind at a time. Keeps the incoming order inside each group; which group opens is random. */
-export function auctionOrder(pool: Player[], random: () => number = Math.random) {
+function auctionOrder(pool: Player[], random: () => number = Math.random) {
   const queues = shuffled(GROUPS, random).map((fits) => pool.filter(fits));
   const ordered: Player[] = [];
   while (queues.some((q) => q.length)) for (const q of queues) ordered.push(...q.splice(0, SET_SIZE));

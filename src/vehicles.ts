@@ -4,7 +4,7 @@ import { heroes, type Hero } from './heroes';
 import data from './vehicles.json';
 
 export type Kind = 'cricket' | 'car' | 'bike' | 'marvel';
-export type Vehicle = {
+type Vehicle = {
   id: string; kind: 'car' | 'bike'; name: string; brand: string; country: string; type: string;
   /** Approximate engine or motor power and top speed (km/h). */
   hp: number; speed: number;
@@ -57,6 +57,6 @@ export const garages: Franchise[] = GARAGES.map(([name, tag, color, ink], i) => 
 
 // A Marvel team is named after its manager, so a free seat is known only by its colour.
 const COLOURS = ['Gold', 'Blue', 'Crimson', 'Indigo', 'Orange', 'Pink', 'Cobalt', 'Scarlet', 'Carbon', 'Teal', 'Navy', 'Sky', 'Violet', 'Purple', 'Amber'];
-export const seats: Franchise[] = garages.map((g, i) => ({ ...g, name: COLOURS[i], tag: String(i + 1) }));
+const seats: Franchise[] = garages.map((g, i) => ({ ...g, name: COLOURS[i], tag: String(i + 1) }));
 
 export const teamsFor = (kind?: Kind) => (kind === 'marvel' ? seats : isCards(kind) ? garages : franchises);

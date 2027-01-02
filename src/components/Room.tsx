@@ -22,6 +22,7 @@ import { isCards, noun, side, teamsFor, vehicleById } from '../vehicles';
 
 type Props = {
   data: RoomData; userId: string; msLeft: number | null; msToNext: number | null; busy: boolean;
+  onLock: (locked: boolean) => void;
   onStart: () => void; onRetain: (memberId: string, ids: string[]) => void;
   onTeam: (memberId: string, team: string) => void; onKick: (memberId: string) => void; onEnd: () => void; onBid: (playerId: string, amount: number, bidderId?: string) => void;
   onUnsold: () => void; onPause: (paused: boolean) => void; onPickNext: (playerId: string) => void;
@@ -61,6 +62,10 @@ export function Room(props: Props) {
           <button className="control" disabled={props.busy} onClick={() => {
             if (window.confirm(`End the auction now and show the final results? A ${noun(room.kind)} with a bid goes to the top bidder. This cannot be undone.`)) props.onEnd();
           }}>End auction</button>
+        )}
+        {isHost && !props.local && room.status !== 'completed' && (
+          <button className="control" disabled={props.busy} aria-pressed={!!room.locked} title={room.locked ? 'New managers cannot join' : 'New managers can join'}
+            onClick={() => props.onLock(!room.locked)}>{room.locked ? '🔒' : '🔓'}<span> {room.locked ? 'Allow joins' : 'Stop joins'}</span></button>
         )}
         {room.status !== 'lobby' && !props.local && (
           <a className="control discord" target="_blank" rel="noreferrer" href={VOICE_CHAT} aria-label="Join voice chat on Discord">🎙️<span className="wide"> Voice chat</span></a>
@@ -258,7 +263,7 @@ function Lot({ player, data, userId, msLeft, busy, onBid, onUnsold, local }: Pro
       <div className="showcase">
         <div className="tcard">
           <PlayerPhoto player={player} />
-          <span className="tcard-tier">{tier(Number(player.base_price_cr))}</span>
+          <span className="tcard-tier">{tier(Number(player.base_price_cr), room.kind)}</span>
           <span className="tcard-badge" aria-hidden="true">{BADGE[room.kind ?? 'cricket']}</span>
           <span className="tcard-price">{cr(player.base_price_cr)}</span>
         </div>

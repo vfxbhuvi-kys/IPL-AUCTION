@@ -135,3 +135,41 @@ select be(1); select create_auction_room('new','Host','[{"id":"z","name":"Z","ba
 select refused(format('select 1/count(*) from auction_rooms where id=%L', :'t'), 'division by zero');
 do $$ begin assert exists(select 1 from public.auction_rooms where name='money'), 'a 29 day old room was removed'; end $$;
 \echo ALL MONEY CHECKS PASSED
+
+-- Lockdown: outsiders see nothing, nobody writes directly, long text and room floods are refused.
+\echo lockdown
+insert into auth.users(id,email) values ('00000000-0000-0000-0000-000000000009','out@x');
+select be(9);
+set role authenticated;
+do $$ begin
+ assert (select count(*) from public.auction_rooms)=0 and (select count(*) from public.room_members)=0 and (select count(*) from public.auction_players)=0
+   and (select count(*) from public.auction_bids)=0 and (select count(*) from public.auction_trades)=0, 'an outsider can read a room';
+end $$;
+reset role;
+do $$ declare t text; r text; begin
+ foreach t in array array['auction_rooms','room_members','auction_players','auction_bids','auction_trades','player_prices'] loop
+  foreach r in array array['anon','authenticated'] loop
+   assert not has_table_privilege(r,'public.'||t,'insert') and not has_table_privilege(r,'public.'||t,'update') and not has_table_privilege(r,'public.'||t,'delete') and not has_table_privilege(r,'public.'||t,'truncate'), r||' can write '||t;
+  end loop;
+ end loop;
+end $$;
+select refused(format('select create_auction_room(%L,''H'',''[{"id":"a","name":"A","base":1}]'')', repeat('x',61)), 'room_name_length');
+select refused(format('select create_auction_room(''t'',''H'',''[{"id":"a","name":"%s","base":1}]'')', repeat('x',81)), 'player_text_length');
+do $$ begin
+ for i in 1..20 loop perform public.create_auction_room('flood','H','[{"id":"a","name":"A","base":1}]'); end loop;
+end $$;
+select refused($q$select create_auction_room('flood','H','[{"id":"a","name":"A","base":1}]')$q$, 'Too many rooms');
+\echo ALL LOCKDOWN CHECKS PASSED
+
+-- The host can stop new managers coming in. People already in the room can still rejoin.
+\echo locking
+insert into auth.users(id,email) values ('00000000-0000-0000-0000-000000000006','u6@x'),('00000000-0000-0000-0000-000000000007','u7@x'),('00000000-0000-0000-0000-000000000008','u8@x');
+select be(6); select create_auction_room('door','Host','[{"id":"a","name":"A","base":1},{"id":"b","name":"B","base":1}]')->>'room_id' as d \gset
+select invite_code as dc from auction_rooms where id=:'d' \gset
+select join_auction_room(:'dc','Host','CSK'); select be(7); select join_auction_room(:'dc','Seven','MI');
+select refused(format('select set_room_locked(%L,true)', :'d'), 'Only the host');
+select be(6); select start_auction(:'d'); select set_room_locked(:'d',true);
+select be(8); select refused(format('select join_auction_room(%L,''Eight'',''RCB'')', :'dc'), 'not letting new managers');
+select be(7); select join_auction_room(:'dc','Seven','MI');
+select be(6); select set_room_locked(:'d',false); select be(8); select join_auction_room(:'dc','Eight','RCB');
+\echo ALL LOCKING CHECKS PASSED

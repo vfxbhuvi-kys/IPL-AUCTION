@@ -4,6 +4,8 @@ export type Room = {
   purse_cr: number; squad_limit: number; overseas_limit: number;
   /** Set by car, bike and Marvel hosts. Rooms without it take 15. */
   max_managers?: number;
+  /** The host has stopped new managers joining. */
+  locked?: boolean;
   updated_at?: string;
   pool_size?: number | null;
   kind?: 'cricket' | 'car' | 'bike' | 'marvel';
