@@ -424,9 +424,9 @@ test('a rejected trade changes nothing', () => {
   assert.throws(() => answerTrade(done, done.trades![0].id, true), /no longer open/);
 });
 
-test('trades are for finished cricket and marvel auctions, within the purse', () => {
+test('trades are for started cricket and marvel auctions, within the purse', () => {
   const { g, a, mine, theirs } = traded();
-  assert.throws(() => offerTrade({ ...g, room: { ...g.room, status: 'live' } }, a, mine, theirs, 0), /after the auction/);
+  assert.throws(() => offerTrade({ ...g, room: { ...g.room, status: 'lobby' } }, a, mine, theirs, 0), /once the auction starts/);
   assert.throws(() => offerTrade(traded('car').g, a, mine, theirs, 0), /cricket and Marvel/);
   assert.throws(() => offerTrade(g, a, theirs, mine, 0), /own player/);
   assert.throws(() => offerTrade(g, a, mine, theirs, 5.01), /more than was paid/);
@@ -437,4 +437,38 @@ test('trades are for finished cricket and marvel auctions, within the purse', ()
 
 test('players bought at the real auction can be retained too', () => {
   assert.equal(keptBy(player(1, { how: 'auction', actualTeam: 'MI' })), 'MI');
+});
+
+/** Mid-auction: Asha and Ravi own one player each and the third lot is open. */
+const midway = () => {
+  let g = newLocalGame('Test', 'Asha', 'CSK', [player(1), player(2, { base: 5 }), player(3, { base: 6, overseas: true })], null, 'cricket', { purse: 10, maxManagers: 15 });
+  g = start(addManager(g, 'Ravi', 'MI'), 0);
+  const [a, b] = ids(g);
+  g = tick(tick(bid(g, a, g.room.current_player_id!, 2, 100), 8000), 12000);
+  g = tick(tick(bid(g, b, g.room.current_player_id!, 5, 12100), 20000), 24000);
+  return { g, a, b };
+};
+
+test('managers can trade while the auction is running, and pause does not stop it', () => {
+  const { g, a, b } = midway();
+  const offered = offerTrade(setPaused(g, true, 24100), a, 'lot-1', 'lot-2', 1);
+  const done = answerTrade(offered, offered.trades![0].id, true);
+  assert.equal(done.players.find((p) => p.id === 'lot-2')!.sold_to, a);
+  assert.equal(spent(done, b), 4);
+});
+
+test('money and places held by a leading bid cannot be traded away', () => {
+  const { g, a } = midway();
+  const leading = bid(g, a, 'lot-3', 6, 24100); // 2 spent and 6 bid leaves 2 of 10
+  assert.throws(() => offerTrade(leading, a, 'lot-1', 'lot-2', 2.5), /purse/);
+  assert.equal(offerTrade(leading, a, 'lot-1', 'lot-2', 2).trades!.length, 1);
+  // Accepted later, after more of the purse has gone on the open lot, the old offer is refused.
+  const offered = offerTrade(g, a, 'lot-1', 'lot-2', 3);
+  assert.throws(() => answerTrade(bid(offered, a, 'lot-3', 6, 24100), 'trade-1', true), /purse/);
+});
+
+test('removing a manager also removes the offers about their players', () => {
+  const { g, a, b } = midway();
+  const offered = offerTrade(g, a, 'lot-1', 'lot-2', 0);
+  assert.deepEqual(removeManager(offered, b, 24100).trades, []);
 });

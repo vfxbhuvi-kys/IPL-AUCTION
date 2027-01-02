@@ -45,6 +45,7 @@ export function removeManager(data: RoomData, userId: string, now: number): Room
     members: data.members.filter((m) => m.user_id !== userId),
     bids: data.bids.filter((b) => b.bidder_user_id !== userId),
     players: data.players.filter((p) => p.sold_to !== userId),
+    trades: data.trades?.filter((t) => t.from_user !== userId && t.to_user !== userId),
   };
 }
 
@@ -231,7 +232,7 @@ export function reopen(data: RoomData, now: number): RoomData {
 /** Mirrors private.check_trade: raises if the trade is not allowed. */
 function checkTrade(data: RoomData, from: string, give: string, get: string, cash: number) {
   const { room, players } = data;
-  if (room.status !== 'completed') throw new Error('Trades open after the auction.');
+  if (room.status === 'lobby') throw new Error('Trades open once the auction starts.');
   if (room.kind === 'car' || room.kind === 'bike') throw new Error('Only cricket and Marvel auctions have trades.');
   const mine = players.find((p) => p.id === give && p.sold_to === from);
   if (!mine) throw new Error('You can only give your own player.');
@@ -239,10 +240,13 @@ function checkTrade(data: RoomData, from: string, give: string, get: string, cas
   if (!theirs) throw new Error('Choose a player from another manager.');
   if (!(cash >= 0)) throw new Error('Enter the money as zero or more.');
   if (paise(cash) > paise(theirs.sold_price_cr!)) throw new Error('You cannot add more than was paid for their player.');
+  // The leading bid on the open lot already has its money and place spoken for.
+  const open = players.find((p) => p.id === room.current_player_id);
+  const lead = open && topBid(data, open);
   const spent = players.filter((p) => p.sold_to === from).reduce((sum, p) => sum + p.sold_price_cr!, 0);
-  if (paise(spent + cash) > paise(room.purse_cr)) throw new Error('Not enough purse remaining.');
+  if (paise(spent + cash + (lead?.bidder_user_id === from ? lead.amount_cr : 0)) > paise(room.purse_cr)) throw new Error('Not enough purse remaining.');
   for (const [who, leaving, arrives] of [[from, mine, theirs], [theirs.sold_to!, theirs, mine]] as const) {
-    if (arrives.is_overseas && players.filter((p) => p.sold_to === who && p.is_overseas && p !== leaving).length >= room.overseas_limit) {
+    if (arrives.is_overseas && players.filter((p) => p.sold_to === who && p.is_overseas && p !== leaving).length + (lead?.bidder_user_id === who && open!.is_overseas ? 1 : 0) >= room.overseas_limit) {
       throw new Error('That would break the overseas limit.');
     }
   }

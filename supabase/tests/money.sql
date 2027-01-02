@@ -79,7 +79,29 @@ do $$ begin
 end $$;
 
 
--- Trading: after the auction only, and money moves from one purse to the other.
+-- Trading mid-auction: money held by a leading bid cannot be spent again.
+\echo live trading
+select be(1);
+insert into auth.users(id,email) values ('00000000-0000-0000-0000-000000000005','u5@x');
+select create_auction_room('mid','Host','[{"id":"x","name":"X","base":2},{"id":"y","name":"Y","base":5},{"id":"z","name":"Z","base":6}]',10,25,8)->>'room_id' as m \gset
+select invite_code as mc from auction_rooms where id=:'m' \gset
+select join_auction_room(:'mc','Host','CSK'); select be(5); select join_auction_room(:'mc','Five','MI');
+select be(1); select start_auction(:'m');
+select place_auction_bid(:'m', lot(:'m'), 2); select finish_lot(:'m');
+select be(5); select place_auction_bid(:'m', lot(:'m'), 5); select be(1); select finish_lot(:'m');
+select id as x from auction_players where room_id=:'m' and source_player_id='x' \gset
+select id as y from auction_players where room_id=:'m' and source_player_id='y' \gset
+select place_auction_bid(:'m', lot(:'m'), 6);
+select refused(format('select offer_trade(%L,%L,%L,2.5)', :'m', :'x', :'y'), 'Not enough purse');
+select offer_trade(:'m', :'x', :'y', 2);
+select id as midoffer from auction_trades where room_id=:'m' \gset
+select be(5); select answer_trade(:'m', :'midoffer', true);
+select be(1); select finish_lot(:'m');
+do $$ begin
+ assert (select sum(sold_price_cr) from public.auction_players p join public.auction_rooms r on r.id=p.room_id where r.name='mid' and p.sold_to='00000000-0000-0000-0000-000000000001') = 10, 'spent more than the purse, or less than expected';
+end $$;
+
+-- Trading after the auction: money moves from one purse to the other.
 \echo trading
 select be(1);
 insert into auth.users(id,email) values ('00000000-0000-0000-0000-000000000004','u4@x');
@@ -92,7 +114,6 @@ select be(4); select place_auction_bid(:'t', lot(:'t'), 5);
 select be(1);
 select id as p from auction_players where room_id=:'t' and source_player_id='p' \gset
 select id as q from auction_players where room_id=:'t' and source_player_id='q' \gset
-select refused(format('select offer_trade(%L,%L,%L,0)', :'t', :'p', :'q'), 'after the auction');
 select finish_lot(:'t');
 select refused(format('select offer_trade(%L,%L,%L,0)', :'t', :'q', :'p'), 'own player');
 select refused(format('select offer_trade(%L,%L,%L,5.01)', :'t', :'p', :'q'), 'more than was paid');

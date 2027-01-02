@@ -186,3 +186,7 @@ input, select { background: #f7f8fc; }
 .trades li { display: grid; gap: 8px; padding: 10px 12px; border-radius: 14px; background: #f2f4f9; font-size: 14px; }
 .trades li .primary, .trades li .secondary { padding: 8px 18px; font-size: 14px; }
 .trades em { font-style: normal; font-weight: 800; }
+details.trades { display: block; padding: 12px 16px; text-align: left; }
+details.trades summary { cursor: pointer; font-weight: 800; }
+details.trades summary b { color: var(--leather); }
+details.trades form, details.trades ul { margin-top: 12px; }

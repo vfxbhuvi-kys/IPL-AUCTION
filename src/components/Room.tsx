@@ -194,6 +194,9 @@ function Floor(props: Props) {
           <UpNext data={data} lastPlayer={players.find((p) => p.id === lastLive.current)} />
           {live ? <Lot key={`${live.id}-${live.reauction_count}`} player={live} {...props} />
             : room.status === 'completed' ? <Finished {...props} /> : <Between {...props} lastId={lastLive.current} />}
+          {room.status === 'live' && (room.kind ?? 'cricket') !== 'car' && room.kind !== 'bike' && (
+            <Trades data={data} userId={userId} shared={!!props.local} busy={props.busy} onOffer={props.onOffer} onAnswer={props.onAnswer} />
+          )}
           {room.status !== 'completed' && !props.local && <Reactions data={data} reactions={props.reactions} onReact={props.onReact} />}
         </div>
         <Rivals data={data} userId={userId} leaderId={leaderId}

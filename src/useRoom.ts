@@ -20,7 +20,7 @@ export function useRoom(roomId: string, userId: string, onError: (message: strin
   const wanted = useRef(roomId);
   wanted.current = roomId;
   // The player list is large and only changes when a lot opens or closes, so it is kept between downloads.
-  const squad = useRef<{ seen: Seen | null; players: LotPlayer[]; trades: Trade[] }>({ seen: null, players: [], trades: [] });
+  const squad = useRef<{ seen: Seen | null; players: LotPlayer[] }>({ seen: null, players: [] });
   const lastClose = useRef(0);
   const lastNext = useRef(0);
   const [reactions, setReactions] = useState<Reaction[]>([]);
@@ -28,41 +28,39 @@ export function useRoom(roomId: string, userId: string, onError: (message: strin
 
   const refresh = useMemo(() => coalesce(async () => {
     if (!supabase || !roomId) return;
-    const [room, members, bids] = await Promise.all([
+    const [room, members, bids, trades] = await Promise.all([
       supabase.from('auction_rooms').select('*').eq('id', roomId).maybeSingle(),
       supabase.from('room_members').select('*').eq('room_id', roomId).order('joined_at'),
       supabase.from('auction_bids').select('id,player_id,bidder_user_id,amount_cr,round_no').eq('room_id', roomId).order('created_at', { ascending: false }).limit(60),
+      supabase.from('auction_trades').select('*').eq('room_id', roomId).order('created_at'),
     ]);
+    const offers = (trades.data ?? []) as Trade[];
     const failed = room.error || members.error || bids.error;
     if (failed) throw new Error(failed.message);
     if (wanted.current !== roomId) return;
     if (!room.data) { onGone(); return; }
     const { status, current_player_id, next_lot_at, updated_at = '' } = room.data as Room;
-    const key = [roomId, status, current_player_id, next_lot_at, members.data!.map((m) => m.user_id).join()].join('|');
+    const key = [roomId, status, current_player_id, next_lot_at, members.data!.map((m) => m.user_id).join(), offers.map((t) => t.status).join()].join('|');
     const seen = { key, updatedAt: updated_at, bidId: bids.data![0]?.id ?? '' };
     if (needsPlayers(squad.current.seen, seen)) {
       const players = await supabase.from('auction_players').select('*').eq('room_id', roomId).order('player_order');
       if (players.error) throw new Error(players.error.message);
       if (wanted.current !== roomId) return;
       squad.current.players = players.data as LotPlayer[];
-      // Offers only exist once the auction is over. Every offer and answer touches the room row.
-      squad.current.trades = status === 'completed'
-        ? ((await supabase.from('auction_trades').select('*').eq('room_id', roomId).order('created_at')).data ?? []) as Trade[]
-        : [];
     }
     squad.current.seen = seen;
     setData({
       room: room.data as Room,
       members: members.data as Member[],
       players: squad.current.players,
-      trades: squad.current.trades,
+      trades: offers,
       bids: bids.data as Bid[],
     });
   }), [roomId, onGone]);
 
   useEffect(() => {
     setData(null);
-    squad.current = { seen: null, players: [], trades: [] };
+    squad.current = { seen: null, players: [] };
     if (!supabase || !roomId || !userId) return;
     const client = supabase;
     const sync = () => { refresh().catch(() => {}); };

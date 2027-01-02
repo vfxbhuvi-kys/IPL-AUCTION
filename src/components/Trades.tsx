@@ -25,15 +25,16 @@ export function Trades({ data, userId, busy, shared, onOffer, onAnswer }: Props)
   const mine = players.filter((p) => p.sold_to === from);
   const others = players.filter((p) => p.sold_to && p.sold_to !== from);
   if (!member(from) || !players.some((p) => p.sold_to)) return null;
+  const waiting = (data.trades ?? []).filter((t) => t.status === 'pending' && (shared || t.to_user === userId)).length;
 
   const submit = (event: FormEvent) => {
     event.preventDefault();
     onOffer(from, give, get, Number(cash || 0));
   };
 
-  return (
-    <section className="trades">
-      <h3>Trade {item}s</h3>
+  const title = `Trade ${item}s`;
+  const body = (
+    <>
       <form onSubmit={submit}>
         {shared && <label>Offer from
           <select value={from} onChange={(e) => { setPicked(e.target.value); setGive(''); setGet(''); }}>
@@ -69,6 +70,11 @@ export function Trades({ data, userId, busy, shared, onOffer, onAnswer }: Props)
           </li>
         ))}
       </ul>
-    </section>
+    </>
   );
+
+  // During the auction it stays folded away, so the bidding is not pushed off the screen.
+  return room.status === 'completed'
+    ? <section className="trades"><h3>{title}</h3>{body}</section>
+    : <details className="trades sheet"><summary>{title}{waiting > 0 && <b> ({waiting} waiting for an answer)</b>}</summary>{body}</details>;
 }
