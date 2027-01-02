@@ -61,6 +61,12 @@ export function useRunsRoom(room: { host_user_id: string }, userId: string) {
   return room.host_user_id === userId || (!!owner && owner === userId);
 }
 
+/** Nobody can remove the site owner from a room. */
+export function useIsOwner() {
+  const owner = useContext(OwnerContext);
+  return (userId: string) => !!owner && owner === userId;
+}
+
 /** A crown and stars beside the site owner's name. Shows nothing for anyone else. */
 export function OwnerBadge({ userId }: { userId?: string }) {
   const owner = useContext(OwnerContext);

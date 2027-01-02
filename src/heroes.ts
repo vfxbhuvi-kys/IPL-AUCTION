@@ -40,6 +40,18 @@ const HEROES: Row[] = [
   ['Adam Warlock', 'Cosmic being', 92, 88, 85, 68], ['Quicksilver', 'Super speed', 40, 100, 60, 58],
   ['Okoye', 'Spear master', 40, 60, 72, 95], ['Shuri', 'Inventor', 40, 55, 98, 68],
   ['Wong', 'Sorcery', 40, 40, 82, 72], ['Valkyrie', 'Asgardian warrior', 82, 65, 65, 94],
+  ['Yelena Belova', 'Widow training', 40, 62, 82, 94], ['Red Guardian', 'Soviet super soldier', 78, 50, 55, 85],
+  ['Kate Bishop', 'Trick arrows', 30, 52, 72, 86], ['Echo', 'Copies movement', 45, 60, 72, 92],
+  ['America Chavez', 'Star portals', 80, 75, 60, 62], ['Monica Rambeau', 'Light form', 72, 95, 85, 66],
+  ['Ironheart', 'Home-built armour', 78, 74, 96, 55], ['Rescue', 'Rescue armour', 74, 70, 90, 55],
+  ['Heimdall', 'All-seeing', 80, 55, 90, 85], ['Odin', 'All-father', 99, 70, 95, 85],
+  ['Sif', 'Asgardian blade', 78, 70, 70, 95], ['M’Baku', 'Mountain warrior', 82, 55, 75, 90],
+  ['Nakia', 'War Dog', 38, 62, 85, 88], ['Korg', 'Rock body', 88, 30, 50, 65],
+  ['Yondu', 'Whistle arrow', 55, 55, 75, 85], ['Maria Hill', 'Agent', 30, 42, 85, 78],
+  ['Phil Coulson', 'Field agent', 28, 40, 85, 70], ['Peggy Carter', 'Founding agent', 35, 50, 90, 88],
+  ['Hank Pym', 'Pym particles', 45, 40, 100, 50], ['Sersi', 'Transmutation', 75, 65, 85, 68],
+  ['Ikaris', 'Cosmic flight', 95, 92, 75, 85], ['Thena', 'Cosmic weapons', 82, 80, 75, 98],
+  ['Makkari', 'Eternal speed', 55, 100, 75, 75], ['Hercules', 'God of strength', 98, 72, 55, 90],
 ];
 
 const ANTI_HEROES: Row[] = [
@@ -49,6 +61,8 @@ const ANTI_HEROES: Row[] = [
   ['Namor', 'Ruler of the sea', 92, 80, 72, 80], ['Black Cat', 'Bad luck', 35, 68, 72, 78],
   ['Morbius', 'Living vampire', 65, 75, 85, 55], ['X-23', 'Twin claws', 60, 68, 68, 94],
   ['Emma Frost', 'Diamond skin', 72, 45, 92, 58], ['Sentry', 'Golden power', 100, 98, 70, 65],
+  ['US Agent', 'Super soldier', 74, 65, 55, 90], ['Ghost', 'Phasing', 55, 70, 75, 85],
+  ['Agatha Harkness', 'Witchcraft', 72, 55, 95, 65], ['Sylvie', 'Enchantment', 68, 70, 88, 84],
 ];
 
 const VILLAINS: Row[] = [
@@ -67,6 +81,12 @@ const VILLAINS: Row[] = [
   ['Sabretooth', 'Feral claws', 75, 62, 50, 85], ['Dormammu', 'Dark dimension', 100, 70, 90, 60],
   ['Ego', 'Living planet', 96, 60, 85, 45], ['Ronan', 'Hammer of justice', 90, 55, 72, 84],
   ['Abomination', 'Gamma monster', 97, 55, 50, 75], ['Taskmaster', 'Copies any move', 45, 65, 75, 98],
+  ['Zemo', 'Planner', 30, 45, 97, 75], ['Crossbones', 'Mercenary', 68, 50, 55, 88],
+  ['Wenwu', 'Ten Rings', 92, 82, 88, 98], ['Gorr', 'God slayer', 95, 80, 75, 88],
+  ['Surtur', 'Fire demon', 100, 45, 65, 75], ['High Evolutionary', 'Genetic science', 70, 55, 99, 60],
+  ['Cassandra Nova', 'Telekinesis', 88, 65, 96, 70], ['Ulysses Klaue', 'Sonic cannon', 60, 45, 72, 68],
+  ['Iron Monger', 'Giant armour', 90, 45, 88, 55], ['Whiplash', 'Energy whips', 65, 55, 92, 72],
+  ['Malekith', 'Dark elf', 82, 62, 82, 78], ['Yellowjacket', 'Stinger suit', 60, 75, 90, 62],
 ];
 
 const slug = (name: string) => name.toLowerCase().replace(/[^a-z0-9]+/g, '-');

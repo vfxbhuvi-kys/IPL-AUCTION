@@ -2,7 +2,7 @@ import { useRef, useState, type FormEvent } from 'react';
 import { awards, GARAGE_SIZE, TEAM_SIZE, type Scored } from '../awards';
 import { BID_SECONDS, jumpBid, JUMPS, lotCount, nextBid, playerById, RESULT_SECONDS } from '../auction';
 import type { LotPlayer, Member, RoomData } from '../types';
-import { HostBadge, OwnerBadge, useRunsRoom } from './Brand';
+import { HostBadge, OwnerBadge, useIsOwner, useRunsRoom } from './Brand';
 import { Confetti, Gavel } from './Effects';
 import { Paddle, teamStyle } from './Paddle';
 import { PlayerPhoto } from './PlayerPhoto';
@@ -40,6 +40,7 @@ export function Room(props: Props) {
   const { room, members } = data;
   const sound = useSounds(data, props.msLeft);
   const isHost = useRunsRoom(room, userId);
+  const isOwner = useIsOwner();
   const close = () => {
     if (window.confirm(props.local ? 'End this auction and delete it from this phone?' : 'Close the room? Everyone is removed and the auction is deleted.')) props.onClose();
   };
@@ -78,7 +79,7 @@ export function Room(props: Props) {
         <details className="manage">
           <summary>Remove a manager</summary>
           <ul>
-            {members.filter((m) => m.user_id !== room.host_user_id && m.user_id !== userId).map((m) => (
+            {members.filter((m) => m.user_id !== room.host_user_id && m.user_id !== userId && !isOwner(m.user_id)).map((m) => (
               <li key={m.user_id}>
                 <span>{who(m, room.kind)}</span>
                 <button className="control danger" disabled={props.busy} onClick={() => {
